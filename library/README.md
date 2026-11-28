@@ -144,7 +144,9 @@ preview, quality line and limitations:
 | S56-O36 Justice Institute / British Columbia roundel | `supplied/jibc-bridge-roundel/`: the atlas roundel with the fan-badge package's JIBC monogram in place of its schematic bridge, and JUSTICE INSTITUTE set over the top (`compose.mjs`) |
 | S56-O47 British Columbia / Police College roundel | `supplied/bc-police-college/`: a manual reconstruction from a supplied 500 × 666 photograph, with custom lower-case letter outlines and a two-colour centre emblem (`compose.py`, Python standard library only) |
 | S56-O48 Simon Fraser University / Security Services fan | `supplied/sfu-security-fan/`: the atlas fan with the university's supplied arms and its captions reset along the edges (`compose.mjs`) |
-| S56-O57 University / British Columbia / Patrol | `supplied/ubc-patrol-shield/`: the atlas shield with a straight base and the UBC arms from Wikimedia Commons (`compose.mjs`) |
+| S56-O57 University / British Columbia / Patrol | `supplied/ubc-patrol-shield/`: measured from a 1588 × 1191 photograph of the patch (outline, edge, lettering positions), with a supplied redrawing of the embroidered arms (`review/fit_photo.py`, `compose.mjs`) |
+| fish-culturist Fish Culturist / BC Environment | `supplied/bc-environment-fish-culturist/`: the BC Environment compact shield (MC30-O01) recoloured green and white, with the Fish Culturist heading and a sans-serif BC set from a supplied photograph (`compose.mjs`) |
+| Named outlines (56 drawings: 47 from the atlas, 9 supplied) | `supplied/outline-shapes/`: shields, rockers, flashes, tabs and title bars built from named measurements by `src/shapes.js`, applied through geometry profiles and compose scripts |
 | S56-O59 Campus Security / University of Victoria | `supplied/uvic-campus-security/`: the atlas shield with the UVic shield and its lower captions reset (`compose.mjs`) |
 | MC27-O01, MC28-O01, MC29-O01 compact Conservation Officer shields | `supplied/co-compact-shields-review/`: restores the photographed curved heading divider and refits the British Columbia row; other components remain under review |
 

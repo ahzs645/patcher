@@ -1,0 +1,172 @@
+{
+ "photo": {
+  "file": "source/reference-1999.webp",
+  "sha256": "78d190d98d944c61ae56820b4dcee0df769492062534456b1579929446748bda",
+  "pixels": [
+   1588,
+   1191
+  ],
+  "rotateDegrees": 0.6,
+  "rotateCentre": [
+   768,
+   600
+  ],
+  "axisPx": 762.0,
+  "unitsPerPixel": 0.09033423667570009,
+  "originPx": [
+   209.0,
+   44.0
+  ]
+ },
+ "method": "Thread classes by hue in the straightened photograph; drawing classes by colour. Gold and white thread only: the navy cloth is everything else. Regions are boxes in the straightened photograph within the patch silhouette; the gold edge is the band of the measured edge width inside it.",
+ "previous": {
+  "svg": "review/previous-S56-O57.svg",
+  "fit": {
+   "sx": 16.661080627557016,
+   "sy": 18.310039976889406,
+   "tx": 93.22335320362065,
+   "ty": 3.477570653484557
+  },
+  "scores": {
+   "whole patch": {
+    "gold": {
+     "iou": 0.283,
+     "recall": 0.528,
+     "precision": 0.379
+    },
+    "white": {
+     "iou": 0.061,
+     "recall": 0.087,
+     "precision": 0.17
+    }
+   },
+   "gold edge": {
+    "gold": {
+     "iou": 0.606,
+     "recall": 0.783,
+     "precision": 0.729
+    }
+   },
+   "UNIVERSITY": {
+    "gold": {
+     "iou": 0.124,
+     "recall": 0.225,
+     "precision": 0.217
+    }
+   },
+   "OF": {
+    "gold": {
+     "iou": 0.061,
+     "recall": 0.169,
+     "precision": 0.087
+    }
+   },
+   "BRITISH COLUMBIA": {
+    "gold": {
+     "iou": 0.076,
+     "recall": 0.11,
+     "precision": 0.193
+    }
+   },
+   "shield": {
+    "gold": {
+     "iou": 0.083,
+     "recall": 0.198,
+     "precision": 0.125
+    },
+    "white": {
+     "iou": 0.062,
+     "recall": 0.088,
+     "precision": 0.177
+    }
+   },
+   "PATROL": {
+    "gold": {
+     "iou": 0.102,
+     "recall": 0.271,
+     "precision": 0.14
+    }
+   },
+   "silhouette IoU": 0.968
+  }
+ },
+ "new": {
+  "svg": "composed/S56-O57.svg",
+  "scores": {
+   "whole patch": {
+    "gold": {
+     "iou": 0.517,
+     "recall": 0.86,
+     "precision": 0.565
+    },
+    "white": {
+     "iou": 0.599,
+     "recall": 0.793,
+     "precision": 0.71
+    }
+   },
+   "gold edge": {
+    "gold": {
+     "iou": 0.707,
+     "recall": 0.974,
+     "precision": 0.72
+    }
+   },
+   "UNIVERSITY": {
+    "gold": {
+     "iou": 0.411,
+     "recall": 0.638,
+     "precision": 0.536
+    }
+   },
+   "OF": {
+    "gold": {
+     "iou": 0.445,
+     "recall": 0.619,
+     "precision": 0.614
+    }
+   },
+   "BRITISH COLUMBIA": {
+    "gold": {
+     "iou": 0.329,
+     "recall": 0.57,
+     "precision": 0.438
+    }
+   },
+   "shield": {
+    "gold": {
+     "iou": 0.315,
+     "recall": 0.782,
+     "precision": 0.346
+    },
+    "white": {
+     "iou": 0.599,
+     "recall": 0.794,
+     "precision": 0.71
+    }
+   },
+   "PATROL": {
+    "gold": {
+     "iou": 0.362,
+     "recall": 0.852,
+     "precision": 0.387
+    }
+   },
+   "silhouette IoU": 0.9879
+  }
+ },
+ "offsetsPx": {
+  "OF": 2.0,
+  "BRITISH COLUMBIA": 4.0,
+  "PATROL": -3.0,
+  "shield": -7.360531189563744,
+  "UNIVERSITY (degrees)": 0.11535710847438096
+ },
+ "fit": {
+  "outline silhouette IoU": 0.9917594565644167,
+  "edge (px)": 40.5,
+  "shield silhouette IoU": 0.9752006022894721,
+  "shield height/width change": 0.9836429738708206,
+  "UNIVERSITY arc residual (px)": 6.363908953445526
+ }
+}

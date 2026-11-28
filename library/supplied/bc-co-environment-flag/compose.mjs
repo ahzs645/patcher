@@ -4,7 +4,8 @@
 //
 //   node library/supplied/bc-co-environment-flag/compose.mjs   (then npm run library:import)
 //
-// The border, the provincial mark and all three captions are the atlas's reconstruction. Its two
+// The outline is the named compact shield (outline-shapes/outlines.json, compact-co-shield); the
+// border's colours, the provincial mark and all three captions are the atlas's reconstruction. Its two
 // stroked paths for the flag give way to the waving flag's twelve shapes from PofBC's flag badge
 // (../bc-parks-flag-badge/source/pofbc-flag-badge-ink.svg), in the patch's cream thread.
 
@@ -13,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { strFromU8 } from 'fflate';
 import { readSnapshot, snapshotPath } from '../../../scripts/atlas-snapshot.mjs';
+import { fittedTo, replaceOutline } from '../../../scripts/outlines.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THREAD = '#e9e7dc';
@@ -35,7 +37,9 @@ const flag =
   `<g data-component="pofbc-bc-parks-flag" transform="translate(60.2 74.2) scale(${scale.toFixed(6)})">${shapes}</g>`;
 
 let first = true;
-const svg = atlas.replace(FLAG, () => (first ? ((first = false), flag) : ''));
+// The outline is the compact Conservation Officer shield's named measurements (outline-shapes).
+const svg = replaceOutline(atlas.replace(FLAG, () => (first ? ((first = false), flag) : '')),
+  fittedTo('compact-co-shield'), 'compact-co-shield');
 
 mkdirSync(join(HERE, 'composed'), { recursive: true });
 writeFileSync(join(HERE, 'composed/MC30-O01.svg'), svg);

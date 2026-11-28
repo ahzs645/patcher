@@ -10,6 +10,8 @@
 //   (each .tgz's files/ folder holds the .woff files)
 //
 // and TeX Gyre Heros Regular is PofBC's src/fonts/generated/regular.ttf (scripts/build-fonts.mjs).
+// TeX Gyre Heros Bold is PofBC's src/fonts/stand-in/texgyreheros-bold.ttf (never generated/bold.ttf,
+// which is Helvetica where that is installed). One table alone: add --only <name>.
 //
 // Each table keeps the letters the patch captions use, in the font's own units with y pointing up,
 // as the atlas's outlined lettering stores them: an outline is drawn with
@@ -45,6 +47,13 @@ const FACES = [
     note: "The atlas's light caption face (UNIVERSITY, CAMPUS, SECURITY): the same outlines.",
   },
   {
+    name: 'heros-bold',
+    file: 'texgyreheros-bold.ttf',
+    font: "TeX Gyre Heros Bold (PofBC's src/fonts/stand-in/texgyreheros-bold.ttf)",
+    licence: 'GUST Font License',
+    note: 'A bold grotesque for embroidered titles in that weight (Fish Culturist, BC Environment).',
+  },
+  {
     name: 'poppins-semibold',
     file: 'poppins-latin-600-normal.woff',
     font: 'Poppins SemiBold (Fontsource @fontsource/poppins 5.1.0)',
@@ -68,7 +77,9 @@ function pathData(glyph) {
   }).join('');
 }
 
-for (const face of FACES) {
+// --only <name> rebuilds one table, from a <fonts-dir> holding just its file.
+const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
+for (const face of FACES.filter((f) => !only || f.name === only)) {
   const bytes = readFileSync(join(dir, face.file));
   const font = opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
   const glyphs = {};

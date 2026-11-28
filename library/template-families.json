@@ -180,14 +180,15 @@
     },
     {
       "id": "conservation-compact-shoulder",
-      "label": "Conservation Officer compact shoulder shield",
-      "description": "Compact shield with an upper role heading, small arms and ministry footer. The BC Environment edition changes the footer.",
+      "label": "Compact shoulder shield with a role heading",
+      "description": "Compact shield with an upper role heading, small arms and ministry footer: the Conservation Officer editions, and Fish Culturist, the BC Environment edition in green and white.",
       "basis": "Shared bc-co-compact-integrated atlas family. Historical wording and source-edition dates remain separate; the 1992 flag footer is a distinct edition.",
       "members": [
         "MC27-O01",
         "MC28-O01",
         "MC29-O01",
-        "MC30-O01"
+        "MC30-O01",
+        "fish-culturist"
       ]
     },
     {

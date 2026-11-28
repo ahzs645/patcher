@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { outlinePath } from '../../../src/shapes.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const geometry = JSON.parse(readFileSync(join(HERE, 'geometry.json'), 'utf8'));
@@ -29,9 +30,7 @@ const { ink, cloth } = geometry.colours;
 
 // Filled paths rather than stroked rings: vector exporters and the stitch digitizer see
 // exactly the same two silhouettes. The cross is one closed polygon with no overlap seams.
-function circle(radius) {
-  return `M ${n(cx - radius)} ${cy} A ${radius} ${radius} 0 1 0 ${n(cx + radius)} ${cy} A ${radius} ${radius} 0 1 0 ${n(cx - radius)} ${cy} Z`;
-}
+const circle = (radius) => outlinePath({ shape: 'ellipse', cx, cy, rx: radius });
 
 function cross() {
   const { width, bar, centreY } = geometry.cross;

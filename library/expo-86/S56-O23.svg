@@ -2,8 +2,8 @@
   <title id="expo-emergency-title">Emergency Service / Expo 86 — shield</title>
   <desc id="expo-emergency-description">Reference-based reconstruction of S56-O23. EMERGENCY follows the visible upper caption; SERVICE is a provisional reading of the blurred second line. The gold stacked Expo 86 logo reuses PofBC's collected third-party vector, not an official manufacturing master.</desc>
   <g data-component="base-border" stroke-linejoin="round">
-    <path d="M3.6 11.3 Q37.5 -7 71.4 11.3 Q72.4 12 71.6 14.1 L57.1 51.7 Q56.4 53.5 54.2 53.5 L20.8 53.5 Q18.6 53.5 17.9 51.7 L3.4 14.1 Q2.6 12 3.6 11.3 Z" fill="#214986" stroke="#352e29" stroke-width="2.6"/>
-    <path d="M5.5 12.5 Q37.5 -3.3 69.5 12.5 L55.2 50.5 Q54.8 51.1 53.7 51.1 L21.3 51.1 Q20.2 51.1 19.8 50.5 Z" fill="none" stroke="#c19a4f" stroke-width="1.15"/>
+    <path d="M3.68 11.256 Q37.5 -6.956 71.32 11.256 Q72.46 11.88 71.564 14.203 L57.098 51.71 Q56.4 53.52 54.1 53.52 L20.9 53.52 Q18.6 53.52 17.902 51.71 L3.436 14.203 Q2.54 11.88 3.68 11.256 Z" data-outline="expo-shield" fill="#214986" stroke="#352e29" stroke-width="2.6"/>
+    <path d="M5.5 12.5 Q37.5 -3.3 69.5 12.5 L55.227 50.427 Q54.97 51.11 53.51 51.11 L21.49 51.11 Q20.03 51.11 19.773 50.427 Z" data-outline="expo-shield-inner" fill="none" stroke="#c19a4f" stroke-width="1.15"/>
   </g>
   <g data-caption="EMERGENCY" fill="#b83969">
     <path d="M229 314H578V439H229V604H606V729H79V0H624V125H229Z" transform="translate(13.841411 15.658517) rotate(-21.344718) scale(0.006859 -0.006859) translate(-333.5 0)"/>

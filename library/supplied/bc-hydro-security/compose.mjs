@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { strFromU8 } from 'fflate';
 import { readSnapshot, snapshotPath } from '../../../scripts/atlas-snapshot.mjs';
+import { fittedTo, replaceOutline } from '../../../scripts/outlines.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const POFBC = process.argv[2] ?? join(HERE, '../../../../PofBC');
@@ -43,7 +44,9 @@ const art =
   `${symbolMarkup(placed, 'bc-hydro-symbol')}</g>`;
 
 let first = true;
-const svg = atlas.replace(CENTRE, () => (first ? ((first = false), art) : ''));
+// The outline is the named campus shield (outline-shapes/outlines.json).
+const svg = replaceOutline(atlas, fittedTo('campus-shield'), 'campus-shield')
+  .replace(CENTRE, () => (first ? ((first = false), art) : ''));
 
 mkdirSync(join(HERE, 'composed'), { recursive: true });
 writeFileSync(join(HERE, 'composed/S56-O21.svg'), svg);

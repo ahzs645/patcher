@@ -24,6 +24,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { strFromU8 } from 'fflate';
 import { readSnapshot, snapshotPath } from '../../../scripts/atlas-snapshot.mjs';
+import { insetPath, outlinePath } from '../../../src/shapes.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** Radius of the semicircle and its border width, in the atlas's master units (its 96-unit-wide patches). */
@@ -36,13 +37,12 @@ const SCALE = 5;
 const n = (v) => (Math.abs(v) < 1e-9 ? '0' : Number(v.toFixed(4)).toString());
 const deg = (rad) => (rad * 180) / Math.PI;
 
-/** The edge and the field: the semicircle, and its exact inset by the border width. */
+/** The edge and the field: the semicircle, and its exact inset by the border width (src/shapes.js). */
 function base(border, colours) {
-  const ri = R - border;
-  const x0 = Math.sqrt(ri * ri - border * border);
+  const edge = { shape: 'semicircle', cx: 0, cy: 0, r: R };
   return (
-    `<path data-component="edge" d="M ${-R} 0 A ${R} ${R} 0 0 1 ${R} 0 Z" fill="${colours.border}"/>` +
-    `<path data-component="field" d="M ${n(-x0)} ${-border} A ${ri} ${ri} 0 0 1 ${n(x0)} ${-border} Z" fill="${colours.field}"/>`
+    `<path data-component="edge" d="${outlinePath(edge)}" fill="${colours.border}"/>` +
+    `<path data-component="field" d="${insetPath(edge, border)}" fill="${colours.field}"/>`
   );
 }
 

@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { strFromU8 } from 'fflate';
 import { readSnapshot, snapshotPath } from '../../../scripts/atlas-snapshot.mjs';
+import { fittedTo, replaceOutline } from '../../../scripts/outlines.mjs';
 import { arc, face, trackingFor } from '../lettering/lettering.mjs';
 import { embed } from '../lettering/embed.mjs';
 
@@ -55,7 +56,8 @@ const university = arc(rc, U_TEXT, {
 // 3.7 clear of UNIVERSITY OF VICTORIA.
 const services = arc(rc, 'SERVICES', { ...about, radius: 30.5, capHeight: 4.8, tracking: 0.7 });
 
-const svg = atlas
+// The outline is the named campus shield (outline-shapes/outlines.json).
+const svg = replaceOutline(atlas, fittedTo('campus-shield'), 'campus-shield')
   .replace(CENTRE, shield.svg)
   .replace(LOWER, university + services)
   .replace(/<title>[^<]*<\/title>/, '<title>Campus Security / University of Victoria — shield</title>' +

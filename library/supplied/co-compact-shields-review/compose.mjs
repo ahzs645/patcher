@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fittedTo, replaceOutline } from '../../../scripts/outlines.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const baseline = JSON.parse(readFileSync(join(ROOT, 'source/baseline.json'), 'utf8'));
@@ -34,6 +35,8 @@ for (const item of baseline.patches) {
   let svg = readFileSync(join(ROOT, 'source', `${item.id}-original.svg`), 'utf8');
   if (sha(svg) !== item.sha256) throw new Error(`${item.id}: baseline hash changed`);
   const original = svg;
+  // The outline is the compact Conservation Officer shield's named measurements (outline-shapes).
+  svg = replaceOutline(svg, fittedTo('compact-co-shield'), 'compact-co-shield');
   const ink = /data-component="bc-framed-provincial-mark"[\s\S]*?<g[^>]*fill="([^"]+)"/.exec(svg)?.[1];
   if (!ink) throw new Error(`${item.id}: cannot read unchanged ink palette`);
   const anchor = '<g data-component="bc-framed-provincial-mark"';
@@ -67,7 +70,7 @@ for (const item of baseline.patches) {
   const metadata = {
     id: item.id, review: 'co-compact-heading-review-v1', source: sources[item.id],
     baselinePatcherCommit: baseline.patcherCommit, baselineSvgSha256: item.sha256,
-    operations: ['Add authored curved heading divider', 'Move and rotate unchanged British Columbia glyph outlines on an independent arc with uniform glyph scaling'],
+    operations: ['Build the outline from the named compact-co-shield measurements', 'Add authored curved heading divider', 'Move and rotate unchanged British Columbia glyph outlines on an independent arc with uniform glyph scaling'],
     settings, glyphPositions: glyphs, limits: description,
   };
   svg = svg.replace(/<metadata>[\s\S]*?<\/metadata>/, `<metadata>${esc(JSON.stringify(metadata))}</metadata>`);

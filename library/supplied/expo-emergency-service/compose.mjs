@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Rebuild S56-O23 from the retained Expo logo and outlined atlas-style letters.
-// No fonts, atlas download, image tracing or external SVG references are needed.
+// No fonts, atlas download, image tracing or external SVG references are needed; the outline is
+// built by scripts/outlines.mjs.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { namedOutlinePath } from '../../../scripts/outlines.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const logo = readFileSync(join(HERE, 'source/expo86-symbol.svg'));
@@ -46,13 +48,14 @@ const logoX = (75 - logoWidth) / 2;
 const logoY = 18.4;
 
 // Constructed, symmetric version of the photograph's broad crown and tapered
-// sides. A separate narrow gold border follows inside the dark cloth edging.
+// sides (outline-shapes/outlines.json: expo-shield). A separate narrow gold border
+// (expo-shield-inner) follows inside the dark cloth edging.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75 57" role="img" aria-labelledby="expo-emergency-title expo-emergency-description">
   <title id="expo-emergency-title">Emergency Service / Expo 86 — shield</title>
   <desc id="expo-emergency-description">Reference-based reconstruction of S56-O23. EMERGENCY follows the visible upper caption; SERVICE is a provisional reading of the blurred second line. The gold stacked Expo 86 logo reuses PofBC's collected third-party vector, not an official manufacturing master.</desc>
   <g data-component="base-border" stroke-linejoin="round">
-    <path d="M3.6 11.3 Q37.5 -7 71.4 11.3 Q72.4 12 71.6 14.1 L57.1 51.7 Q56.4 53.5 54.2 53.5 L20.8 53.5 Q18.6 53.5 17.9 51.7 L3.4 14.1 Q2.6 12 3.6 11.3 Z" fill="${palette.field}" stroke="${palette.edge}" stroke-width="2.6"/>
-    <path d="M5.5 12.5 Q37.5 -3.3 69.5 12.5 L55.2 50.5 Q54.8 51.1 53.7 51.1 L21.3 51.1 Q20.2 51.1 19.8 50.5 Z" fill="none" stroke="${palette.gold}" stroke-width="1.15"/>
+    <path d="${namedOutlinePath('expo-shield')}" data-outline="expo-shield" fill="${palette.field}" stroke="${palette.edge}" stroke-width="2.6"/>
+    <path d="${namedOutlinePath('expo-shield-inner')}" data-outline="expo-shield-inner" fill="none" stroke="${palette.gold}" stroke-width="1.15"/>
   </g>
 ${caption('EMERGENCY', 5.0, 1.1, 11.2, 65)}
 ${caption('SERVICE', 3.2, 0.45, 17.3, 100, true)}

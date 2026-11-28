@@ -1,0 +1,160 @@
+{
+  "notConverted": "Outlines of this family left as drawn, because no symmetric outline covers them at 0.99 or better without a visible change: S56-O60 (0.986, its base corners uneven), S56-O61 (0.984, a slanted base), S56-O44 (0.985), MC39-O01 and MC40-O01 (0.987, deeply rounded shoulders). S56-O20 is drawn in cubic curves traced from its photograph; S56-O22 is a gabled tab; S56-O24's Security shield is built by compose-security.py.",
+  "$comment": "The library's named outlines. Each is a spec for outlinePath in src/shapes.js (an 'arched' outline unless it says otherwise): top and base are the y of the corners, half and baseHalf their half-widths about x = 50, arch the top edge's rise, sag the base's drop (negative bows it up, a rocker), rTop and rBase the corner rounding ([along the edge into the right-hand corner, along the edge out of it]; the left-hand corners mirror it). `inset` makes the entry that outline moved inward. fittedTo is the literal atlas path the entry replaced, and overlap how closely the built outline covers it (shared area over combined area; 1 is identical). Profiles (outline-shapes/profiles.json, patch-adjustments/profiles.json) and compose scripts name these; scripts/outlines.mjs builds them; scripts/fit-outline.mjs fits a new one.",
+  "outlines": {
+    "campus-shield": {
+      "about": "The campus security shield (University of Victoria, B.C. Hydro): an arched top, sides narrowing to a slightly bowed base, sharp corners. The atlas's master was not quite symmetric (its centre sits at x = 50.5); this keeps that centre.",
+      "patches": "S56-O59, S56-O21",
+      "cx": 50.54, "top": 16.09, "half": 43.58, "arch": 10.83, "base": 91.99, "baseHalf": 29.5, "sag": 3.02,
+      "fittedTo": "M7 16 Q49 -6 94 17 L80 92 Q49 98 21 92 Z",
+      "overlap": 0.9941
+    },
+    "expo-shield": {
+      "about": "The Expo 86 Emergency Service shield: a broad arched crown over tapered sides, in a 75-unit frame.",
+      "patches": "S56-O23",
+      "cx": 37.5, "top": 11.88, "half": 34.96, "arch": 9.73, "base": 53.52, "baseHalf": 18.9, "rTop": [1.3, 2.49], "rBase": [1.94, 2.3],
+      "fittedTo": "M3.6 11.3 Q37.5 -7 71.4 11.3 Q72.4 12 71.6 14.1 L57.1 51.7 Q56.4 53.5 54.2 53.5 L20.8 53.5 Q18.6 53.5 17.9 51.7 L3.4 14.1 Q2.6 12 3.6 11.3 Z",
+      "overlap": 0.9996
+    },
+    "expo-shield-inner": {
+      "about": "Its narrow gold inner border: sharp shoulders, softly rounded lower corners.",
+      "patches": "S56-O23",
+      "cx": 37.5, "top": 12.5, "half": 32, "arch": 7.9, "base": 51.11, "baseHalf": 17.47, "rBase": [0.73, 1.46],
+      "fittedTo": "M5.5 12.5 Q37.5 -3.3 69.5 12.5 L55.2 50.5 Q54.8 51.1 53.7 51.1 L21.3 51.1 Q20.2 51.1 19.8 50.5 Z",
+      "overlap": 1
+    },
+    "ministry-shield": {
+      "about": "The provincial ministry shield: an arched top, sides narrowing to a flat base, all four corners rounded.",
+      "patches": "S25-O03, S25-O05, S25-O06, S30-O03, S49-O02, S56-O07, S56-O09, S56-O10, S56-O14, S56-O16, S56-O18, S56-O27, S56-O28, S56-O30, S56-O41, S56-O56",
+      "top": 13.65, "half": 47.54, "arch": 10.15, "base": 85.98, "baseHalf": 30.04, "rTop": [1.77, 6.3], "rBase": [4.85, 3.81],
+      "fittedTo": "M4 13 Q50 -6 96 13 Q98 14 96 20 L81 82 Q80 86 76 86 H24 Q20 86 19 82 L4 20 Q2 14 4 13 Z",
+      "overlap": 0.9992
+    },
+    "compact-co-shield": {
+      "about": "The compact Conservation Officer shield: the ministry shield's outline, taller and with a lower arch.",
+      "patches": "MC27-O01, MC28-O01, MC29-O01, MC30-O01, MC31-O02, MC31-O03",
+      "top": 13.42, "half": 47.11, "arch": 8.92, "base": 97.02, "baseHalf": 32.98, "rTop": [0.33, 6.7], "rBase": [6, 6.16],
+      "fittedTo": "M4 13 Q50 -4 96 13 Q98 14 96 20 L84 91 Q83 97 77 97 H23 Q17 97 16 91 L4 20 Q2 14 4 13 Z",
+      "overlap": 0.9993
+    },
+    "branch-shield": {
+      "about": "The Fish & Game / Fish & Wildlife Branch shield: a high arch, sides narrowing steeply, a gently bowed base and broad rounded corners.",
+      "patches": "MC16-O01, MC17-O01, MC18-O01, MC19-O01, MC20-O01, MC22-O01, MC23-O01, S56-O42",
+      "top": 14.19, "half": 47.65, "arch": 11.68, "base": 73.72, "baseHalf": 24.8, "sag": 2.3, "rTop": [5.66, 6], "rBase": [7.41, 7.32],
+      "fittedTo": "M5 20 Q2 15 7 12 Q49 -7 93 12 Q99 16 95 22 L77 68 Q74 74 67 75 Q50 77 33 75 Q26 74 23 68 Z",
+      "overlap": 0.9945
+    },
+    "branch-shield-inner": {
+      "about": "The branch shield's inner gold border. The atlas drew it by hand, not at a constant distance (the best constant inset of branch-shield, 4 units, covers it at 0.982), so it keeps its own measurements.",
+      "patches": "MC16-O01, MC17-O01, MC18-O01, MC19-O01, MC20-O01, MC22-O01, MC23-O01, S56-O42",
+      "top": 15.65, "half": 43.01, "arch": 9.16, "base": 69.39, "baseHalf": 22.25, "sag": 3.5, "rTop": [3.97, 2.99], "rBase": [4.5, 11.24],
+      "fittedTo": "M9 19 Q6 16 11 14 Q50 -1 89 14 Q94 16 91 21 L74 65 Q71 70 64 71 Q50 75 36 71 Q29 70 26 65 Z",
+      "overlap": 0.9937
+    },
+    "rocker": {
+      "about": "The detached rocker with square ends: an arched band whose lower edge rises with it.",
+      "patches": "S56-O13, S56-O15, S56-O17, S56-O26, S56-O29, S56-O62",
+      "top": 10, "half": 47, "arch": 7, "base": 25, "baseHalf": 43, "sag": -8,
+      "fittedTo": "M3 10 Q50 -4 97 10 L93 25 Q50 9 7 25 Z",
+      "overlap": 1
+    },
+    "rounded-rocker": {
+      "about": "The single-line rocker with rounded ends and a fuller band (Parks Branch, Fire Control).",
+      "patches": "S25-O02, S56-O55, S49-O01",
+      "top": 9.7, "half": 47.98, "arch": 8.7, "base": 27.02, "baseHalf": 43.14, "sag": -8.52, "rTop": [2.35, 3.48], "rBase": [2.13, 4.7],
+      "fittedTo": "M4 9 Q50 -7 96 9 Q98 10 97 13 L94 24 Q93.5 27 90.5 26 Q50 11 9.5 26 Q6.5 27 6 24 L3 13 Q2 10 4 9 Z",
+      "overlap": 0.9988
+    },
+    "parks-recreation-rocker": {
+      "about": "The two-line Parks / Outdoor Recreation rocker: rounded ends and a deeper band.",
+      "patches": "S25-O04, S56-O54",
+      "top": 10.99, "half": 47.48, "arch": 9.5, "base": 37.23, "baseHalf": 43.33, "sag": -8.23, "rTop": [1.68, 2.78], "rBase": [3.92, 4.16],
+      "fittedTo": "M5 10 Q50 -7 95 10 Q98 11 97 14 L94 33 Q93.5 37 90 36 Q50 22 10 36 Q6.5 37 6 33 L3 14 Q2 11 5 10 Z",
+      "overlap": 0.9993
+    },
+    "deputy-sheriff-rocker": {
+      "about": "The Deputy Sheriff rocker: a lower arch and small rounded ends.",
+      "patches": "S56-O06, S56-O08",
+      "top": 10.34, "half": 47.03, "arch": 7.84, "base": 25.73, "baseHalf": 43.48, "sag": -8.23, "rTop": [0.91, 3.7], "rBase": [1.8, 1.98],
+      "fittedTo": "M4 10 Q50 -5 96 10 Q97 10.5 96.5 12.5 L94 23.5 Q93.5 26 91.5 25 Q50 10 8.5 25 Q6.5 26 6 23.5 L3.5 12.5 Q3 10.5 4 10 Z",
+      "overlap": 0.9994
+    },
+    "highway-enforcement-rocker": {
+      "about": "A deep rocker whose base bows down: Enforcement of Highways / Patrol.",
+      "patches": "S56-O19",
+      "top": 15, "half": 47, "arch": 10, "base": 36, "baseHalf": 34, "sag": 3.5,
+      "fittedTo": "M3 15 Q50 -5 97 15 L84 36 Q50 43 16 36 Z",
+      "overlap": 1
+    },
+    "two-line-flash": {
+      "about": "The early two-line flash: a steep arch over a band that rises with it (Game Commission, Fish & Game Branch).",
+      "patches": "MC09-O01, MC14-O01, MC09-O02 (with a tab)",
+      "top": 25, "half": 48, "arch": 23.5, "base": 43, "baseHalf": 36, "sag": -17,
+      "fittedTo": "M2 25 Q50 -22 98 25 L86 43 Q50 9 14 43 Z",
+      "overlap": 1
+    },
+    "two-line-flash-inner": {
+      "about": "The two-line flash's inner border.",
+      "patches": "MC09-O01, MC14-O01, MC09-O02 (with a tab)",
+      "top": 25, "half": 43, "arch": 20, "base": 38, "baseHalf": 35, "sag": -15,
+      "fittedTo": "M7 25 Q50 -15 93 25 L85 38 Q50 8 15 38 Z",
+      "overlap": 1
+    },
+    "felt-cap-tab": {
+      "about": "The felt cap tab: an arched top over square sides and a flat base (Game Commissioner, Game Inspector).",
+      "patches": "MC06-O01, MC07-O01",
+      "top": 14, "half": 48, "arch": 10.5, "base": 44,
+      "fittedTo": "M2 14 Q50 -7 98 14 L98 44 L2 44 Z",
+      "overlap": 1
+    },
+    "felt-cap-tab-inner": {
+      "about": "The felt cap tab's inner border.",
+      "patches": "MC06-O01, MC07-O01",
+      "top": 16, "half": 44, "arch": 9, "base": 40,
+      "fittedTo": "M6 16 Q50 -2 94 16 L94 40 L6 40 Z",
+      "overlap": 1
+    },
+    "game-dept-title": {
+      "about": "The B.C. Game Dept. rectangular felt title.",
+      "patches": "MC11-O01",
+      "top": 2, "half": 48, "base": 24,
+      "fittedTo": "M2 2H98V24H2Z",
+      "overlap": 1
+    },
+    "game-dept-title-inner": {
+      "about": "Its inner border.",
+      "patches": "MC11-O01",
+      "top": 6, "half": 43, "base": 20,
+      "fittedTo": "M7 6H93V20H7Z",
+      "overlap": 1
+    },
+    "fish-game-title": {
+      "about": "The British Columbia / Fish & Game Branch rectangular title.",
+      "patches": "MC11-O02",
+      "top": 2, "half": 48, "base": 31,
+      "fittedTo": "M2 2H98V31H2Z",
+      "overlap": 1
+    },
+    "fish-game-title-inner": {
+      "about": "Its inner border.",
+      "patches": "MC11-O02",
+      "top": 6, "half": 43, "base": 27,
+      "fittedTo": "M7 6H93V27H7Z",
+      "overlap": 1
+    },
+    "inspector-tab": {
+      "about": "The Inspector rectangular felt tab.",
+      "patches": "MC15-O01",
+      "top": 2, "half": 48, "base": 39,
+      "fittedTo": "M2 2H98V39H2Z",
+      "overlap": 1
+    },
+    "inspector-tab-inner": {
+      "about": "Its inner border.",
+      "patches": "MC15-O01",
+      "top": 6, "half": 43, "base": 35,
+      "fittedTo": "M7 6H93V35H7Z",
+      "overlap": 1
+    }
+  }
+}

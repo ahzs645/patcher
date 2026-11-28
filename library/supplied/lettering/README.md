@@ -15,6 +15,7 @@ Shared helpers for `compose.mjs` scripts that need to set new wording or place s
 |---|---|---|---|
 | `roboto-condensed-bold` | Roboto Condensed Bold (Fontsource 5.1.0) | SIL OFL 1.1 | The atlas's bold caption face, outline for outline |
 | `heros-regular` | TeX Gyre Heros Regular (PofBC's build) | GUST Font License | The atlas's light caption face, outline for outline |
+| `heros-bold` | TeX Gyre Heros Bold (PofBC's stand-in) | GUST Font License | Bold grotesque titles (Fish Culturist, BC Environment) |
 | `poppins-semibold` | Poppins SemiBold (Fontsource 5.1.0) | SIL OFL 1.1 | A geometric stand-in for lower-case lettering (S56-O47) |
 
 The tables hold A–Z, a–z, 0–9 and a little punctuation, so new captions need no font installed.

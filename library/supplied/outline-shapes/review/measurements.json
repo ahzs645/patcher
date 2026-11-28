@@ -1,0 +1,240 @@
+{
+ "method": "Before is the drawing the library held; after is the profile with its named outline. Both rendered 440 pixels wide. silhouetteOverlap: shared opaque area over combined; pixelsChanged: share of the combined area whose colour changed by more than 60 (summed over RGBA).",
+ "patches": {
+  "MC06-O01": {
+   "profile": "felt-cap-tab-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "MC07-O01": {
+   "profile": "felt-cap-tab-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "MC09-O01": {
+   "profile": "two-line-flash-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "MC11-O01": {
+   "profile": "game-dept-title-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "MC11-O02": {
+   "profile": "fish-game-title-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "MC14-O01": {
+   "profile": "two-line-flash-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "MC15-O01": {
+   "profile": "inspector-tab-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "MC16-O01": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9946,
+   "pixelsChanged": 0.0234
+  },
+  "MC17-O01": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9946,
+   "pixelsChanged": 0.0212
+  },
+  "MC18-O01": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9946,
+   "pixelsChanged": 0.0234
+  },
+  "MC19-O01": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9947,
+   "pixelsChanged": 0.021
+  },
+  "MC20-O01": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9947,
+   "pixelsChanged": 0.022
+  },
+  "MC22-O01": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9947,
+   "pixelsChanged": 0.0218
+  },
+  "MC23-O01": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9947,
+   "pixelsChanged": 0.0219
+  },
+  "MC31-O02": {
+   "profile": "compact-co-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0012
+  },
+  "MC31-O03": {
+   "profile": "compact-co-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0013
+  },
+  "S25-O02": {
+   "profile": "single-line-rocker",
+   "silhouetteOverlap": 0.9986,
+   "pixelsChanged": 0.004
+  },
+  "S25-O03": {
+   "profile": "framed-ministry-crest + ministry-shield-outline",
+   "silhouetteOverlap": 0.9995,
+   "pixelsChanged": 0.0035
+  },
+  "S25-O04": {
+   "profile": "parks-recreation-rocker",
+   "silhouetteOverlap": 0.9995,
+   "pixelsChanged": 0.002
+  },
+  "S25-O05": {
+   "profile": "framed-ministry-crest + ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S25-O06": {
+   "profile": "framed-ministry-crest + ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0017
+  },
+  "S30-O03": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0034
+  },
+  "S49-O01": {
+   "profile": "fire-control-rocker",
+   "silhouetteOverlap": 0.9988,
+   "pixelsChanged": 0.0043
+  },
+  "S49-O02": {
+   "profile": "framed-ministry-crest + ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0035
+  },
+  "S56-O06": {
+   "profile": "deputy-sheriff-rocker",
+   "silhouetteOverlap": 0.9993,
+   "pixelsChanged": 0.0015
+  },
+  "S56-O07": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O08": {
+   "profile": "deputy-sheriff-rocker",
+   "silhouetteOverlap": 0.9993,
+   "pixelsChanged": 0.0007
+  },
+  "S56-O09": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0014
+  },
+  "S56-O10": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O13": {
+   "profile": "rocker-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "S56-O14": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O15": {
+   "profile": "rocker-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "S56-O16": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O17": {
+   "profile": "rocker-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "S56-O18": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O19": {
+   "profile": "highway-enforcement-rocker-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "S56-O26": {
+   "profile": "rocker-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "S56-O27": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O28": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0012
+  },
+  "S56-O29": {
+   "profile": "rocker-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  },
+  "S56-O30": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0014
+  },
+  "S56-O41": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O42": {
+   "profile": "branch-shield-outline",
+   "silhouetteOverlap": 0.9947,
+   "pixelsChanged": 0.021
+  },
+  "S56-O54": {
+   "profile": "parks-recreation-rocker",
+   "silhouetteOverlap": 0.9992,
+   "pixelsChanged": 0.0025
+  },
+  "S56-O55": {
+   "profile": "single-line-rocker",
+   "silhouetteOverlap": 0.9988,
+   "pixelsChanged": 0.0046
+  },
+  "S56-O56": {
+   "profile": "ministry-shield-outline",
+   "silhouetteOverlap": 0.9994,
+   "pixelsChanged": 0.0016
+  },
+  "S56-O62": {
+   "profile": "rocker-outline",
+   "silhouetteOverlap": 1.0,
+   "pixelsChanged": 0.0
+  }
+ }
+}

@@ -7,9 +7,9 @@
   "note": "Reference-based vector reconstructions, not authenticated issue artwork. See each patch's limitations."
  },
  "summary": {
-  "designs": 165,
+  "designs": 166,
   "byCollection": {
-   "patches": 151,
+   "patches": 152,
    "badges": 14
   },
   "excluded": 111,
@@ -17,8 +17,8 @@
   "absorbed": 24,
   "orgs": 23,
   "unsorted": 0,
-  "sourceBytes": 28856355,
-  "storedBytes": 8400313,
+  "sourceBytes": 28865891,
+  "storedBytes": 8388004,
   "sharedBlocks": 53,
   "sharedPaths": 299
  },
@@ -82,7 +82,7 @@
     "id": "bc-framed-provincial-mark-3b841c1ba2",
     "file": "shared/bc-framed-provincial-mark-3b841c1ba2.svg",
     "bytes": 2570,
-    "usedBy": 18
+    "usedBy": 19
    },
    {
     "id": "bc-provincial-mark-356f812fb6",
@@ -414,18 +414,18 @@
     "usedBy": 16
    },
    {
+    "name": "paths-743fb1f056",
+    "file": "shared/paths-743fb1f056.json",
+    "bytes": 5080,
+    "paths": 1,
+    "usedBy": 26
+   },
+   {
     "name": "paths-7cbd77ceaf",
     "file": "shared/paths-7cbd77ceaf.json",
     "bytes": 13937,
     "paths": 2,
     "usedBy": 3
-   },
-   {
-    "name": "paths-8395d04aa2",
-    "file": "shared/paths-8395d04aa2.json",
-    "bytes": 5080,
-    "paths": 1,
-    "usedBy": 25
    },
    {
     "name": "paths-93ff36b976",
@@ -435,11 +435,11 @@
     "usedBy": 12
    },
    {
-    "name": "paths-a31172d96e",
-    "file": "shared/paths-a31172d96e.json",
+    "name": "paths-946be4a715",
+    "file": "shared/paths-946be4a715.json",
     "bytes": 14762,
     "paths": 11,
-    "usedBy": 24
+    "usedBy": 25
    },
    {
     "name": "paths-a88adfc261",
@@ -1579,8 +1579,8 @@
      "affiliation": "Forestry",
      "svg": "bc-forest-service/S49-O01.svg",
      "preview": "bc-forest-service/previews/S49-O01.webp",
-     "sha256": "19a899f30ab3d051964f06d40b4ca2177118b684fe73a4b0f0210899d2826259",
-     "bytes": 7091,
+     "sha256": "7b2a541b6084f3a336922a64eba9fa68156f76f03ebe122ccf38ee7beec27330",
+     "bytes": 7211,
      "sourceUrl": "https://drive.google.com/file/d/1kpXxoJ7pusJ9xnbztejVQixpxykHj-Og/view",
      "sightings": [
       {
@@ -1607,8 +1607,8 @@
      "affiliation": "Forestry",
      "svg": "bc-forest-service/S49-O02.svg",
      "preview": "bc-forest-service/previews/S49-O02.webp",
-     "sha256": "57baa1d963009acea3604a3bbd0538d192d1234fc5b26501a5a14fdd210fcd05",
-     "bytes": 32764,
+     "sha256": "d35c46bedcf4f812e409a871e3669473d490569bcb4d6ea4f3f11ad6824fca44",
+     "bytes": 32894,
      "sourceUrl": "https://drive.google.com/file/d/1kpXxoJ7pusJ9xnbztejVQixpxykHj-Og/view",
      "sightings": [
       {
@@ -1619,15 +1619,15 @@
      "merged": [],
      "limitations": "Clean geometry is interpreted from the supplied source; it is not an authenticated production master. Replacement outlined fonts approximate stitched/painted lettering; camera perspective, stitch texture and uncertain fine detail are not reproduced. Colors are selected from visual reference, without color calibration. The shared symmetric ministry border and fixed provincial crest replace the photographed skewed outline. Native source crop dimensions remain unchanged. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
      "outline": {
-      "profile": "framed-ministry-crest",
+      "profile": "framed-ministry-crest + ministry-shield-outline",
       "atlasSha256": "2f5ff5f1b8737b58c0034858b1e6e7edb8e4fbd5104764a943a0209690032108"
      },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -2236,8 +2236,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S25-O02.svg",
      "preview": "bc-parks/previews/S25-O02.webp",
-     "sha256": "9062d419a7410ba5d2dffaf19ad6b1b3aa46b90a0b2a93d660764d8ec7db8fcf",
-     "bytes": 6468,
+     "sha256": "79d1bd76157a29b6391564b999a1e138d5590135ef04cab4a01da5bb5c0217bf",
+     "bytes": 6588,
      "sourceUrl": "https://drive.google.com/file/d/1uNNWaONap2HJPUty99OHT13K7ovmrW0_/view",
      "sightings": [
       {
@@ -2268,8 +2268,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S25-O03.svg",
      "preview": "bc-parks/previews/S25-O03.webp",
-     "sha256": "75ff68889f9a4e396f1f2b3aad0f65e560635f9d68d7b4fd3e89ddc528939994",
-     "bytes": 36189,
+     "sha256": "f20beb548cbaa5da9782f20f0558d88ba0096c59d3f7871c2f1b87e655ff9e7b",
+     "bytes": 36319,
      "sourceUrl": "https://drive.google.com/file/d/1uNNWaONap2HJPUty99OHT13K7ovmrW0_/view",
      "sightings": [
       {
@@ -2284,7 +2284,7 @@
      "merged": [],
      "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
      "outline": {
-      "profile": "framed-ministry-crest",
+      "profile": "framed-ministry-crest + ministry-shield-outline",
       "atlasSha256": "971e7c5332e09050dfaf68551a36441a4ecb2c9f6531258229e372dd89aed3d2"
      },
      "blocks": [
@@ -2293,8 +2293,8 @@
       "ministry-of-2a474cee20"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -2307,8 +2307,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S25-O04.svg",
      "preview": "bc-parks/previews/S25-O04.webp",
-     "sha256": "11e1f54b43be0acc1eaa5d519a27782ce51a451b553646bbce3174ffac5f229d",
-     "bytes": 11911,
+     "sha256": "f61e2a32e0a50d276c4945eca3521ab2d9dd85dc7a7d4b3858800d6a8b333c91",
+     "bytes": 12050,
      "sourceUrl": "https://drive.google.com/file/d/1uNNWaONap2HJPUty99OHT13K7ovmrW0_/view",
      "sightings": [
       {
@@ -2339,8 +2339,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S25-O05.svg",
      "preview": "bc-parks/previews/S25-O05.webp",
-     "sha256": "5be9bafd0d6dde60fccc3ecc32a94514dd1cfdc4ffec06b24990c5876a1702ff",
-     "bytes": 34983,
+     "sha256": "bbb64db536a21fdff3428fc0b0bb03e7dd4e6e3caf4993e976ebe0d48d1ca63a",
+     "bytes": 35113,
      "sourceUrl": "https://drive.google.com/file/d/1uNNWaONap2HJPUty99OHT13K7ovmrW0_/view",
      "sightings": [
       {
@@ -2355,7 +2355,7 @@
      "merged": [],
      "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
      "outline": {
-      "profile": "framed-ministry-crest",
+      "profile": "framed-ministry-crest + ministry-shield-outline",
       "atlasSha256": "c151f9af00c8cc495215644d23353d8648f83cf5a7a00a2793b87d5dc0c136cc"
      },
      "blocks": [
@@ -2364,8 +2364,8 @@
       "ministry-of-2a474cee20"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -2378,8 +2378,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S25-O06.svg",
      "preview": "bc-parks/previews/S25-O06.webp",
-     "sha256": "97a1338e61a7d7961de650d8100dcff09e4dcd2dd4073dd0792e48c5a48134de",
-     "bytes": 31750,
+     "sha256": "4f9a857faaf8e57d05b43fefca00b3262944f2ab2400692f72df245a4bb56de4",
+     "bytes": 31880,
      "sourceUrl": "https://drive.google.com/file/d/1uNNWaONap2HJPUty99OHT13K7ovmrW0_/view",
      "sightings": [
       {
@@ -2394,7 +2394,7 @@
      "merged": [],
      "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
      "outline": {
-      "profile": "framed-ministry-crest",
+      "profile": "framed-ministry-crest + ministry-shield-outline",
       "atlasSha256": "54d5af866a9eec9d683177dd1a0f834125b44d28fd60769729e3380bb6dff312"
      },
      "blocks": [
@@ -2403,8 +2403,8 @@
       "ministry-of-5cfc02dee5"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -2486,8 +2486,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S29-O01.svg",
      "preview": "bc-parks/previews/S29-O01.webp",
-     "sha256": "4f181869a5963c2b8b6aec576c43c701e1b8ad1ff7a3eb2377f787be56dc45b5",
-     "bytes": 8072,
+     "sha256": "55f7f8e20cab212437294df6a63920b4e6acd64b3bdf3c6f8b153b1c7a864afa",
+     "bytes": 8062,
      "sourceUrl": "https://drive.google.com/file/d/1PCxnrSE3IXxEj5XL7paFiefSU-Kv07TM/view",
      "sightings": [
       {
@@ -2524,8 +2524,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S29-O02.svg",
      "preview": "bc-parks/previews/S29-O02.webp",
-     "sha256": "c6414cba69909a02cb3de011349077a83e74d4bc10489e7aa170f9b8ff76f913",
-     "bytes": 11686,
+     "sha256": "912a57ef3c797d0e6daaefa67dc1cb88e023535c53f01e06978f71c5cd8faa1a",
+     "bytes": 11676,
      "sourceUrl": "https://drive.google.com/file/d/1PCxnrSE3IXxEj5XL7paFiefSU-Kv07TM/view",
      "sightings": [
       {
@@ -2586,8 +2586,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S29-O04.svg",
      "preview": "bc-parks/previews/S29-O04.webp",
-     "sha256": "6e99c8b8921ac78ed3c5d683ad05d271d109f2f958f3be17b467752627b6077f",
-     "bytes": 8329,
+     "sha256": "68e461f18cd1cbd283db22a3a8c4050d4838f5dc39c04350f6ec9116a7eaa41d",
+     "bytes": 8319,
      "sourceUrl": "https://drive.google.com/file/d/1PCxnrSE3IXxEj5XL7paFiefSU-Kv07TM/view",
      "sightings": [
       {
@@ -2646,7 +2646,7 @@
       "block-940e48c769"
      ],
      "bundles": [
-      "paths-8395d04aa2"
+      "paths-743fb1f056"
      ]
     },
     {
@@ -2659,8 +2659,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S30-O02.svg",
      "preview": "bc-parks/previews/S30-O02.webp",
-     "sha256": "414544f955995b9a4f809b4a651e6739848b59cbbf6d99ddc19af343fd9c1194",
-     "bytes": 8424,
+     "sha256": "431166ab2c05fac9cbca8ca7f5b825c64edf9e293f7999b48b745f3124dbe07d",
+     "bytes": 8418,
      "sourceUrl": "https://drive.google.com/file/d/1w8DfpMTH4JvH58ynkHFbYYak94gR4rUJ/view",
      "sightings": [
       {
@@ -2698,8 +2698,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S30-O03.svg",
      "preview": "bc-parks/previews/S30-O03.webp",
-     "sha256": "06c71b03357f82e730a7c8f1c713022ea140f0ecfcae8a2374f3594be263e48a",
-     "bytes": 34109,
+     "sha256": "234ee613b7649e8f001b9733ce37e5f9590981b9681e063f213f80c58edf20c5",
+     "bytes": 34239,
      "sourceUrl": "https://drive.google.com/file/d/1w8DfpMTH4JvH58ynkHFbYYak94gR4rUJ/view",
      "sightings": [
       {
@@ -2717,14 +2717,18 @@
      ],
      "merged": [],
      "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "06c71b03357f82e730a7c8f1c713022ea140f0ecfcae8a2374f3594be263e48a"
+     },
      "blocks": [
       "bc-provincial-mark-356f812fb6",
       "british-columbia-a4998664d1",
       "ministry-of-5cfc02dee5"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -2838,8 +2842,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S56-O54.svg",
      "preview": "bc-parks/previews/S56-O54.webp",
-     "sha256": "741b9b56ee1d5a6188ad032f225e35783695e05fa2969f3692338cb0f80433da",
-     "bytes": 16191,
+     "sha256": "72b09d61093a56eb485ca33aef4394426ef57c5d63eb7cecc3af58f3f6014cda",
+     "bytes": 16330,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -2866,8 +2870,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S56-O55.svg",
      "preview": "bc-parks/previews/S56-O55.webp",
-     "sha256": "3c2cb41412dbe6a412a6111669b3067377645c8302cea0f4541d511a4ec1a977",
-     "bytes": 8923,
+     "sha256": "c0da1c6cf5a84c867217df446234df39c64b265d9c8f61bbe90743608f14b767",
+     "bytes": 9043,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -2894,8 +2898,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S56-O56.svg",
      "preview": "bc-parks/previews/S56-O56.webp",
-     "sha256": "a34e55ab4d18623f1a065fb691864811eb20fb46b0a5870ea44375a4dab03262",
-     "bytes": 38509,
+     "sha256": "3fb8b85d057653e54c191c14e58233c0f12655bc293fb62d8e768428d9ba2d82",
+     "bytes": 38639,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -2905,14 +2909,18 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "a34e55ab4d18623f1a065fb691864811eb20fb46b0a5870ea44375a4dab03262"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-45ce8c4409",
       "ministry-of-15f6331b36"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     }
    ]
@@ -3001,8 +3009,8 @@
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC27-O01.svg",
      "preview": "conservation-officer-service/previews/MC27-O01.webp",
-     "sha256": "d6593b9543e7a463bf60d0c2a32cc2e45e2bcc51652b275953bff6223b6c4e6e",
-     "bytes": 41346,
+     "sha256": "7f4756f5bd421ae39cf8d62d4a333df01f7144526bc373aa4ac46ca33482481f",
+     "bytes": 41552,
      "sourceUrl": "https://moosecop.net/History/BC_CO_Min_of_Env_1st_version.jpg",
      "sightings": [
       {
@@ -3020,8 +3028,8 @@
       "bc-framed-provincial-mark-3b841c1ba2"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -3034,8 +3042,8 @@
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC28-O01.svg",
      "preview": "conservation-officer-service/previews/MC28-O01.webp",
-     "sha256": "2669c66c81b11ef60b39b737543ee8650bfae7a7ceec512b5e340625fb21a35b",
-     "bytes": 43596,
+     "sha256": "78b469fe0784f1e130e1a1fe8cd89a23eb5f58a41e5ce56e2b6055206f1fd42f",
+     "bytes": 43802,
      "sourceUrl": "https://moosecop.net/History/BC_CO_Min_of_Env_Parks.jpg",
      "sightings": [
       {
@@ -3053,8 +3061,8 @@
       "bc-framed-provincial-mark-3b841c1ba2"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -3067,8 +3075,8 @@
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC29-O01.svg",
      "preview": "conservation-officer-service/previews/MC29-O01.webp",
-     "sha256": "309f230ff4ed90318f8f4c27b5999ba596e7fb46d1b4533c7bc90ad7fb3dcaf8",
-     "bytes": 41276,
+     "sha256": "32dd8af9aa4c4075180703652dc2890380dd80d781c1e6a5ff36224f4b47d194",
+     "bytes": 41482,
      "sourceUrl": "https://moosecop.net/History/BC_CO_Min_of_Env_2nd_version.jpg",
      "sightings": [
       {
@@ -3086,8 +3094,8 @@
       "bc-framed-provincial-mark-3b841c1ba2"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -3100,8 +3108,8 @@
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC30-O01.svg",
      "preview": "conservation-officer-service/previews/MC30-O01.webp",
-     "sha256": "bb38e3a4550eac15b6c7f5d882977e9679d051e1a294f7cd2b3775ccde18e759",
-     "bytes": 42501,
+     "sha256": "e4b5bf177ba8a5872e6753b799c6478a4c28f4f467e0307b5409a6c9c07e2a61",
+     "bytes": 42631,
      "sourceUrl": "https://moosecop.net/History/BC_CO_BC_Env.jpg",
      "sightings": [
       {
@@ -3119,8 +3127,8 @@
       "bc-framed-provincial-mark-3b841c1ba2"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -3159,8 +3167,8 @@
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC31-O02.svg",
      "preview": "conservation-officer-service/previews/MC31-O02.webp",
-     "sha256": "9f7a023f374a334df662449bc6a6ae96eb3318bd86615574f3bd4546ba2faac3",
-     "bytes": 40297,
+     "sha256": "d0e8351518e2ce3776b30e52250e9f8e9c9c278c6d2eb35fbe0e0cd85fc52830",
+     "bytes": 40427,
      "sourceUrl": "https://moosecop.net/History/BC_cap_crests.jpg",
      "sightings": [
       {
@@ -3170,12 +3178,16 @@
      ],
      "merged": [],
      "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. The visible footer reads ENVIROMENT, missing the first N in Environment; the photographed spelling is preserved.",
+     "outline": {
+      "profile": "compact-co-shield-outline",
+      "atlasSha256": "9f7a023f374a334df662449bc6a6ae96eb3318bd86615574f3bd4546ba2faac3"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -3188,8 +3200,8 @@
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC31-O03.svg",
      "preview": "conservation-officer-service/previews/MC31-O03.webp",
-     "sha256": "ed0874e63e97abc27c161f4618eed9cbfa5874a2c352ab3a4963832b7f5d7521",
-     "bytes": 40482,
+     "sha256": "2662a1121f79a29ed625fa0d7610938f08969a9d1f8755fd46429f7858c25ae0",
+     "bytes": 40612,
      "sourceUrl": "https://moosecop.net/History/BC_cap_crests.jpg",
      "sightings": [
       {
@@ -3199,12 +3211,16 @@
      ],
      "merged": [],
      "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. Shared older boxed-provincial-mark construction; this remains separate from the later full modern achievement.",
+     "outline": {
+      "profile": "compact-co-shield-outline",
+      "atlasSha256": "ed0874e63e97abc27c161f4618eed9cbfa5874a2c352ab3a4963832b7f5d7521"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -3674,8 +3690,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC06-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC06-O01.webp",
-     "sha256": "2b74fd42acce299e5cfe466093d3c7a9f234cc2076eb6b6d51020be264d4c69d",
-     "bytes": 10127,
+     "sha256": "96391eaddfca0891c782e9b6c75de2003e44fc4aa37da58920c8b218eb610436",
+     "bytes": 10189,
      "sourceUrl": "https://moosecop.net/History/BC_Game_Commissioner.jpg",
      "sightings": [
       {
@@ -3685,6 +3701,10 @@
      ],
      "merged": [],
      "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
+     "outline": {
+      "profile": "felt-cap-tab-outline",
+      "atlasSha256": "2b74fd42acce299e5cfe466093d3c7a9f234cc2076eb6b6d51020be264d4c69d"
+     },
      "blocks": [
       "british-columbia-e9a8932264"
      ],
@@ -3700,8 +3720,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC07-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC07-O01.webp",
-     "sha256": "4bc3dec138cd92a03eb606c1a24885ce37c2a93361c74c47f57f77ca154e09a5",
-     "bytes": 9107,
+     "sha256": "f10649cc91c8f932418d9582b3cf315c1a8932014a57bf500ed4380cc3cef198",
+     "bytes": 9169,
      "sourceUrl": "https://moosecop.net/History/BC_Game_Inspector.jpg",
      "sightings": [
       {
@@ -3711,6 +3731,10 @@
      ],
      "merged": [],
      "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
+     "outline": {
+      "profile": "felt-cap-tab-outline",
+      "atlasSha256": "4bc3dec138cd92a03eb606c1a24885ce37c2a93361c74c47f57f77ca154e09a5"
+     },
      "blocks": [
       "british-columbia-e9a8932264"
      ],
@@ -3726,8 +3750,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC09-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC09-O01.webp",
-     "sha256": "dbd12729b69fb4d1959e742667fab451a061674cbdf0c1ec5c303cb5b95d802a",
-     "bytes": 9571,
+     "sha256": "36b5b5e8cddf01cfac56e71f2be244da50351ebc57b14b4dfce414b74bba9164",
+     "bytes": 9637,
      "sourceUrl": "https://moosecop.net/History/BC_Game_Commission.jpg",
      "sightings": [
       {
@@ -3741,6 +3765,10 @@
      ],
      "merged": [],
      "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
+     "outline": {
+      "profile": "two-line-flash-outline",
+      "atlasSha256": "dbd12729b69fb4d1959e742667fab451a061674cbdf0c1ec5c303cb5b95d802a"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -3754,8 +3782,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC09-O02.svg",
      "preview": "fish-and-wildlife-branch/previews/MC09-O02.webp",
-     "sha256": "f9e172f9a69e15201df9e81f6ad06781c04c00ce87b87ec83f714a75a8b79d0e",
-     "bytes": 7310,
+     "sha256": "a8156827ce922a3cfb8c3ac2104751f1f46369281f8960a0e8468896d1d295d3",
+     "bytes": 7394,
      "sourceUrl": "https://moosecop.net/History/BC_Game_Commission.jpg",
      "sightings": [
       {
@@ -3790,8 +3818,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC11-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC11-O01.webp",
-     "sha256": "724e6415cee8bf08a797a88a3eacbf482fa6ee1ba69ed4d54d8e76aaa06b05f7",
-     "bytes": 4158,
+     "sha256": "37f9ce051c03f97bd3a3a7ac94057edc772a4b105fb45bbadbbd8a0e0582ce2a",
+     "bytes": 4250,
      "sourceUrl": "https://moosecop.net/History/BC_Game_Tabs.jpg",
      "sightings": [
       {
@@ -3801,6 +3829,10 @@
      ],
      "merged": [],
      "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
+     "outline": {
+      "profile": "game-dept-title-outline",
+      "atlasSha256": "724e6415cee8bf08a797a88a3eacbf482fa6ee1ba69ed4d54d8e76aaa06b05f7"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -3814,8 +3846,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC11-O02.svg",
      "preview": "fish-and-wildlife-branch/previews/MC11-O02.webp",
-     "sha256": "37076433a8d2822e51cad1d34f9b2ece4adafc571ee5c8da2b3597386f0c664f",
-     "bytes": 9856,
+     "sha256": "f1717e8612b41af98d9be9a6988a5dd1b58e0347ee66626aa8edd342081e8d48",
+     "bytes": 9948,
      "sourceUrl": "https://moosecop.net/History/BC_Game_Tabs.jpg",
      "sightings": [
       {
@@ -3825,6 +3857,10 @@
      ],
      "merged": [],
      "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
+     "outline": {
+      "profile": "fish-game-title-outline",
+      "atlasSha256": "37076433a8d2822e51cad1d34f9b2ece4adafc571ee5c8da2b3597386f0c664f"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -3898,8 +3934,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC14-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC14-O01.webp",
-     "sha256": "2175e9dcb94b881b720b07a4c19dbcf3a55a44a1cd0666656ae8dea45f9ada05",
-     "bytes": 9849,
+     "sha256": "101deff6f3493d3ae90e8621430a6785bd8187f0fb78d9349fd71714689c549c",
+     "bytes": 9915,
      "sourceUrl": "https://moosecop.net/History/BC_Fish_Game_old_cloth.jpg",
      "sightings": [
       {
@@ -3909,6 +3945,10 @@
      ],
      "merged": [],
      "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
+     "outline": {
+      "profile": "two-line-flash-outline",
+      "atlasSha256": "2175e9dcb94b881b720b07a4c19dbcf3a55a44a1cd0666656ae8dea45f9ada05"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -3922,8 +3962,8 @@
      "affiliation": "Fish and Game / Conservation history",
      "svg": "fish-and-wildlife-branch/MC15-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC15-O01.webp",
-     "sha256": "80d3615511b9a06f45c6bbb98dda84e8bcf4d56e5bc56d9fd97947dae50881bb",
-     "bytes": 3615,
+     "sha256": "62831f383c2efe1ece96b5cf2f28b6089b2e714593f734aecbfffb325ab03fbb",
+     "bytes": 3703,
      "sourceUrl": "https://moosecop.net/History/Inspector_tab.jpg",
      "sightings": [
       {
@@ -3933,6 +3973,10 @@
      ],
      "merged": [],
      "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
+     "outline": {
+      "profile": "inspector-tab-outline",
+      "atlasSha256": "80d3615511b9a06f45c6bbb98dda84e8bcf4d56e5bc56d9fd97947dae50881bb"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -3946,8 +3990,8 @@
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC16-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC16-O01.webp",
-     "sha256": "bd6918bc3b7a87bd0bdbb2fc7161b0a433a2efbb055103bdf9bcafa07c0e15c0",
-     "bytes": 14169,
+     "sha256": "49fd0f6a32f227f9b9cdd40a2495cc6e9d2ddeaeb3896cf01f91bbd2c9699668",
+     "bytes": 14448,
      "sourceUrl": "https://moosecop.net/History/BC_Fish_Game_old_felt2.jpg",
      "sightings": [
       {
@@ -3957,6 +4001,10 @@
      ],
      "merged": [],
      "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "bd6918bc3b7a87bd0bdbb2fc7161b0a433a2efbb055103bdf9bcafa07c0e15c0"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -3970,8 +4018,8 @@
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC17-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC17-O01.webp",
-     "sha256": "93be96ab695ac8148cf9f551c2694c092ee18bee27b88646ddbb570cc6b9abfc",
-     "bytes": 14244,
+     "sha256": "eb4123b4e5d7254788fce467ac2fd64263558424137fa3fe10870a78cddb7972",
+     "bytes": 14523,
      "sourceUrl": "https://moosecop.net/History/BC_Fish_Game_cloth.jpg",
      "sightings": [
       {
@@ -3981,6 +4029,10 @@
      ],
      "merged": [],
      "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "93be96ab695ac8148cf9f551c2694c092ee18bee27b88646ddbb570cc6b9abfc"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -3994,8 +4046,8 @@
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC18-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC18-O01.webp",
-     "sha256": "82c011b03a41ca03998165a843e136aaf81961f3d55707afe849015ce3d259c8",
-     "bytes": 15567,
+     "sha256": "6c1bc4e8a6b471a208e33f53bcea9bdd6509cc9be928731e36bf48ec93970c3f",
+     "bytes": 15846,
      "sourceUrl": "https://moosecop.net/History/BC_Fish_Wildlife_felt.jpg",
      "sightings": [
       {
@@ -4005,6 +4057,10 @@
      ],
      "merged": [],
      "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "82c011b03a41ca03998165a843e136aaf81961f3d55707afe849015ce3d259c8"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -4018,8 +4074,8 @@
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC19-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC19-O01.webp",
-     "sha256": "f2b0bd02ea65fafff2c3f988149208210a632aadc7058a2efd98ccf6ded9204e",
-     "bytes": 15474,
+     "sha256": "ad5cb7b0bda85ca294855ac49ec0a5f4026d62299589e20f041179cdf66b6f22",
+     "bytes": 15753,
      "sourceUrl": "https://moosecop.net/History/BC_Fish_Wildlife_cloth_CO.jpg",
      "sightings": [
       {
@@ -4029,6 +4085,10 @@
      ],
      "merged": [],
      "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "f2b0bd02ea65fafff2c3f988149208210a632aadc7058a2efd98ccf6ded9204e"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -4042,8 +4102,8 @@
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC20-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC20-O01.webp",
-     "sha256": "02ebbecbf1fed2485e403e5978bcd020a397634038be9b33f2173382cd0cb315",
-     "bytes": 15818,
+     "sha256": "c0a9eb3e16c2ba3b00b4cff3e9913410ad00ff8735aac391f2934e24f1907418",
+     "bytes": 16097,
      "sourceUrl": "https://moosecop.net/History/BC_Fish_Wildlife_cloth_light.jpg",
      "sightings": [
       {
@@ -4053,6 +4113,10 @@
      ],
      "merged": [],
      "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "02ebbecbf1fed2485e403e5978bcd020a397634038be9b33f2173382cd0cb315"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -4066,8 +4130,8 @@
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC22-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC22-O01.webp",
-     "sha256": "b1ac9b2098fe92fe333334aeaa2a2e935e044154ca135941243a774d9143745c",
-     "bytes": 15695,
+     "sha256": "81843d13ddaefb6f65c5a048256846661af07ad91722519f5d477e3cb221e153",
+     "bytes": 15974,
      "sourceUrl": "https://moosecop.net/History/BC_FW_06.jpg",
      "sightings": [
       {
@@ -4077,6 +4141,10 @@
      ],
      "merged": [],
      "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "b1ac9b2098fe92fe333334aeaa2a2e935e044154ca135941243a774d9143745c"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -4090,8 +4158,8 @@
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC23-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC23-O01.webp",
-     "sha256": "bbec0aa819db5c47283018ddc500db8493368d11756ed9cc0f0ba7d23622ff2b",
-     "bytes": 15561,
+     "sha256": "ed0b5cc0799c194f2d5807a8db2c4514b55b63918fb7972fa5bdf14b1da06044",
+     "bytes": 15840,
      "sourceUrl": "https://moosecop.net/History/BC_FW_07.jpg",
      "sightings": [
       {
@@ -4101,6 +4169,10 @@
      ],
      "merged": [],
      "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "bbec0aa819db5c47283018ddc500db8493368d11756ed9cc0f0ba7d23622ff2b"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -4166,8 +4238,8 @@
      "affiliation": "Other",
      "svg": "fish-and-wildlife-branch/S56-O42.svg",
      "preview": "fish-and-wildlife-branch/previews/S56-O42.webp",
-     "sha256": "a0e2ddf9d45b57ce9586e95e8d404d5aa037632856eab08f3ddef2d157202d24",
-     "bytes": 10411,
+     "sha256": "c01fc64c9cbd9bd4f539896da97206e1b008927205581a1adecd438baa0ad127",
+     "bytes": 10690,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4181,6 +4253,10 @@
      ],
      "merged": [],
      "limitations": "Clearer MC21 source supplies the same observed green/gold Fish & Wildlife Branch edition and literal shared trapezoid border. Typeface and thread calibration remain interpreted; no physical size or issue date inferred.",
+     "outline": {
+      "profile": "branch-shield-outline",
+      "atlasSha256": "a0e2ddf9d45b57ce9586e95e8d404d5aa037632856eab08f3ddef2d157202d24"
+     },
      "blocks": [],
      "bundles": []
     }
@@ -4192,10 +4268,38 @@
    "sector": "environment",
    "description": null,
    "counts": {
-    "patches": 1,
+    "patches": 2,
     "badges": 0
    },
    "patches": [
+    {
+     "id": "fish-culturist",
+     "label": "Fish Culturist / BC Environment — compact shield",
+     "collection": "patches",
+     "medium": "Cloth patch",
+     "quality": "Reference-based vector reconstruction",
+     "family": null,
+     "affiliation": null,
+     "svg": "ministry-of-environment/fish-culturist.svg",
+     "preview": "ministry-of-environment/previews/fish-culturist.webp",
+     "sha256": "04a5e5444eae122e7becc4e2d0969fd723d66d5c3d260a4a0e82a33e7751113f",
+     "bytes": 36813,
+     "sourceUrl": null,
+     "sightings": [],
+     "merged": [],
+     "limitations": "Built from the Conservation Officer / BC Environment shield (MC30-O01): its outline, boxed arms, flag and Environment are kept, recoloured green and white, with the Fish Culturist heading and a sans-serif BC set from a 400 × 300 photograph. The heading's face (TeX Gyre Heros Bold), the colours and the footer's proportions are approximate, and the layout is MC30-O01's: the photograph shows a lower heading, a higher footer, a larger arms frame and a squatter outline, which a larger photograph could measure; no issue date is known.",
+     "supplied": {
+      "svg": "supplied/bc-environment-fish-culturist/composed/fish-culturist.svg"
+     },
+     "absorbs": [],
+     "blocks": [
+      "bc-framed-provincial-mark-3b841c1ba2"
+     ],
+     "bundles": [
+      "paths-743fb1f056",
+      "paths-946be4a715"
+     ]
+    },
     {
      "id": "S56-O41",
      "label": "BC / Ministry of Environment — white shield",
@@ -4206,8 +4310,8 @@
      "affiliation": "Other",
      "svg": "ministry-of-environment/S56-O41.svg",
      "preview": "ministry-of-environment/previews/S56-O41.webp",
-     "sha256": "0926c9df9f86de9efe1ab4916b4e822a79fc407a1d5c6e4cacaded1e18524273",
-     "bytes": 34802,
+     "sha256": "1be777fae0ac3be29ff3e0abead6aebd954d9bc0e2a397c3704a170a4417ad74",
+     "bytes": 34932,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4221,13 +4325,17 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "0926c9df9f86de9efe1ab4916b4e822a79fc407a1d5c6e4cacaded1e18524273"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-45ce8c4409"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     }
    ]
@@ -4400,8 +4508,8 @@
      "affiliation": "Other",
      "svg": "bc-sheriff-service/S56-O06.svg",
      "preview": "bc-sheriff-service/previews/S56-O06.webp",
-     "sha256": "952dbd0d3cefc0a5d49e9e0ebcc68cd175e92c6305b491f632f627dbbd8a3a50",
-     "bytes": 8491,
+     "sha256": "128b4b48666bacf8c45a0f83fec8a4ba535e83dae76c7a8532eab6b54cd63d8c",
+     "bytes": 8607,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4428,8 +4536,8 @@
      "affiliation": "Other",
      "svg": "bc-sheriff-service/S56-O08.svg",
      "preview": "bc-sheriff-service/previews/S56-O08.webp",
-     "sha256": "4ce9dd3720999a3de1d3cf1efec9f238340ed41d0cba290880714f1f011be01c",
-     "bytes": 8489,
+     "sha256": "5f0d8f2bffd0cc7a6b11218e947a66fd77907ac43d139433c9a189ab6abd023b",
+     "bytes": 8605,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4500,8 +4608,8 @@
      "affiliation": "Other",
      "svg": "bc-corrections/S56-O26.svg",
      "preview": "bc-corrections/previews/S56-O26.webp",
-     "sha256": "e1363764102ff47ae142dd8660cac335db56b9e8c66c9a6a80c7032e99b0932a",
-     "bytes": 7286,
+     "sha256": "df3c9e9129147e14c02eb63874603e7dd50413e8a04e94271c24ef1174ef3876",
+     "bytes": 7308,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4511,6 +4619,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "rocker-outline",
+      "atlasSha256": "e1363764102ff47ae142dd8660cac335db56b9e8c66c9a6a80c7032e99b0932a"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -4524,8 +4636,8 @@
      "affiliation": "Other",
      "svg": "bc-corrections/S56-O27.svg",
      "preview": "bc-corrections/previews/S56-O27.webp",
-     "sha256": "39351646b461cab4a72f01c87de03e134bfd07ae1d32f4d3b79dde7ba2375e2b",
-     "bytes": 36247,
+     "sha256": "36746f7641fd86fa50d37d62c2320a12fc44209010fc39c4d2a5103c5bd8a727",
+     "bytes": 36377,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4535,14 +4647,18 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "39351646b461cab4a72f01c87de03e134bfd07ae1d32f4d3b79dde7ba2375e2b"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-45ce8c4409",
       "ministry-of-15f6331b36"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -4555,8 +4671,8 @@
      "affiliation": "Other",
      "svg": "bc-corrections/S56-O29.svg",
      "preview": "bc-corrections/previews/S56-O29.webp",
-     "sha256": "10230e0d2c43cae74ba45f27dd300ad9f80e847abd33853edf9384d6c68fbb9a",
-     "bytes": 7285,
+     "sha256": "f28c175fc96cd89ad5a6f50c6407197857b5a3161c239aaa536d1043faa2baf3",
+     "bytes": 7307,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4566,6 +4682,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "rocker-outline",
+      "atlasSha256": "10230e0d2c43cae74ba45f27dd300ad9f80e847abd33853edf9384d6c68fbb9a"
+     },
      "blocks": [
       "block-7088196603"
      ],
@@ -4581,8 +4701,8 @@
      "affiliation": "Other",
      "svg": "bc-corrections/S56-O30.svg",
      "preview": "bc-corrections/previews/S56-O30.webp",
-     "sha256": "b55c8d848c1066d0ce66e49e52b67f75931322546c9a9d4b2d5410b0c4134c34",
-     "bytes": 36245,
+     "sha256": "8bc2c147e5af1a4e308da53000e77b4ba4c1ea403193aa371164cf741797d184",
+     "bytes": 36375,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4592,14 +4712,18 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "b55c8d848c1066d0ce66e49e52b67f75931322546c9a9d4b2d5410b0c4134c34"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-4deddc4019",
       "ministry-of-1f10c2ae1f"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -4660,8 +4784,8 @@
      "affiliation": "Other",
      "svg": "bc-corrections/S56-O62.svg",
      "preview": "bc-corrections/previews/S56-O62.webp",
-     "sha256": "eeae32f55a4ecd6275bef66f285f0a86064fec8544770f8f22de7542adda76f7",
-     "bytes": 7617,
+     "sha256": "6e3ce937b0d3673ef222826ecb041ed63f5e048d8830e2bd32086dcc28557fcc",
+     "bytes": 7639,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4671,6 +4795,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. Separate green/gold upper rocker, not an integrated shield caption; rectangular photo crops overlap the adjacent shield.",
+     "outline": {
+      "profile": "rocker-outline",
+      "atlasSha256": "eeae32f55a4ecd6275bef66f285f0a86064fec8544770f8f22de7542adda76f7"
+     },
      "blocks": [
       "block-7088196603"
      ],
@@ -4698,8 +4826,8 @@
      "affiliation": "Other",
      "svg": "bcgs/S56-O33.svg",
      "preview": "bcgs/previews/S56-O33.webp",
-     "sha256": "5572839461658e30572c9008fcbeeb986161c430dafd3fd7c29e6427ff1fbd7a",
-     "bytes": 6884,
+     "sha256": "507c2b4f939a63f686bdd08e47cdfd780913e315c36a560a0690e5dbdb056a89",
+     "bytes": 6874,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4726,8 +4854,8 @@
      "affiliation": "Other",
      "svg": "bcgs/S56-O34.svg",
      "preview": "bcgs/previews/S56-O34.webp",
-     "sha256": "4be62912231d4ba54d9a9f52a18830ee380b1cb0a720e18f0b92e9081b655c5b",
-     "bytes": 4861,
+     "sha256": "e9a0674214fda9d404021114831117d2891b8fe1069366e874815b59324a642c",
+     "bytes": 4851,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4766,8 +4894,8 @@
      "affiliation": "Other",
      "svg": "ministry-of-attorney-general/S56-O07.svg",
      "preview": "ministry-of-attorney-general/previews/S56-O07.webp",
-     "sha256": "0675d7e4e3fdff34f6739233dcc476d87b3c24d3eb69f9116578beb9a802514b",
-     "bytes": 36780,
+     "sha256": "6a30c1a765a8058582dfbdc45336ecf36a44b212094eda6985ea9bdce25c21cf",
+     "bytes": 36910,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4777,13 +4905,17 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "0675d7e4e3fdff34f6739233dcc476d87b3c24d3eb69f9116578beb9a802514b"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-45ce8c4409"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -4796,8 +4928,8 @@
      "affiliation": "Other",
      "svg": "ministry-of-attorney-general/S56-O09.svg",
      "preview": "ministry-of-attorney-general/previews/S56-O09.webp",
-     "sha256": "13741b3f240b0b1603ad08912395909220c7effa8eff116e6abbd76bf914dd39",
-     "bytes": 36220,
+     "sha256": "18f946976e594fbf9d92fca199a253e21e9c8266d6e4e12d16b6b387e8d669bc",
+     "bytes": 36350,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4807,14 +4939,18 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "13741b3f240b0b1603ad08912395909220c7effa8eff116e6abbd76bf914dd39"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-4deddc4019",
       "ministry-of-1f10c2ae1f"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -4827,8 +4963,8 @@
      "affiliation": "Other",
      "svg": "ministry-of-attorney-general/S56-O10.svg",
      "preview": "ministry-of-attorney-general/previews/S56-O10.webp",
-     "sha256": "2b4e2506f085bb49385dc42289dc940ffc779751523d85dd0a90b062b29a578e",
-     "bytes": 36234,
+     "sha256": "653d300c48e114d39e9539f96286ee76d7d67e1214a5a4c8ae19982d0a245603",
+     "bytes": 36364,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4838,14 +4974,18 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "2b4e2506f085bb49385dc42289dc940ffc779751523d85dd0a90b062b29a578e"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-45ce8c4409",
       "ministry-of-15f6331b36"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -4858,8 +4998,8 @@
      "affiliation": "Other",
      "svg": "ministry-of-attorney-general/S56-O28.svg",
      "preview": "ministry-of-attorney-general/previews/S56-O28.webp",
-     "sha256": "d81878aa061b9e338234e64cce1a1fbd8a95b6cb4d9b6f66c784e82a39ec1438",
-     "bytes": 36495,
+     "sha256": "93e20ce5e0dd9491571cd6db370cc50a68b36e89a76e7c87f2f04538d1fa38ba",
+     "bytes": 36625,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -4869,14 +5009,18 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. Ministry of Attorney General is identified by the user; the separate upper Corrections rocker is indexed as S56-O62.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "d81878aa061b9e338234e64cce1a1fbd8a95b6cb4d9b6f66c784e82a39ec1438"
+     },
      "blocks": [
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-4deddc4019",
       "ministry-of-1f10c2ae1f"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     }
    ]
@@ -4916,8 +5060,8 @@
       "bc-provincial-mark-356f812fb6"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -4945,8 +5089,8 @@
       "bc-provincial-mark-356f812fb6"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     }
    ]
@@ -5187,8 +5331,8 @@
      "affiliation": "Other",
      "svg": "highways-and-motor-vehicles/S56-O13.svg",
      "preview": "highways-and-motor-vehicles/previews/S56-O13.webp",
-     "sha256": "d29bca3ec39cf40e6a66a670a62a97c61f4a7795959f7037b251aed963fc94f1",
-     "bytes": 6881,
+     "sha256": "54a3d2f31c2e43638549d9678a7fbd948a78fc567ba7269d74dc9536a45624a0",
+     "bytes": 6903,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5198,6 +5342,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "rocker-outline",
+      "atlasSha256": "d29bca3ec39cf40e6a66a670a62a97c61f4a7795959f7037b251aed963fc94f1"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -5211,8 +5359,8 @@
      "affiliation": "Other",
      "svg": "highways-and-motor-vehicles/S56-O14.svg",
      "preview": "highways-and-motor-vehicles/previews/S56-O14.webp",
-     "sha256": "5fb87cc056b086458b73a0e2011f622b46e8a25ac33b6c151aec43ca6aecbd3f",
-     "bytes": 39316,
+     "sha256": "f3ea4ba2e79c9ffa899a640613252023560b519b1382cbe68dfb8a17306772e5",
+     "bytes": 39446,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5222,6 +5370,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "5fb87cc056b086458b73a0e2011f622b46e8a25ac33b6c151aec43ca6aecbd3f"
+     },
      "blocks": [
       "and-highways-e1171261d7",
       "bc-framed-provincial-mark-3b841c1ba2",
@@ -5230,8 +5382,8 @@
       "transportation-031ef50c63"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -5244,8 +5396,8 @@
      "affiliation": "Other",
      "svg": "highways-and-motor-vehicles/S56-O15.svg",
      "preview": "highways-and-motor-vehicles/previews/S56-O15.webp",
-     "sha256": "0a2cbbaa55ca0347e2e9154463b40ecb98a2210d894fa4711a72a9bb412e8aba",
-     "bytes": 7009,
+     "sha256": "1fcbb31ae3932a4a77db754665fdc67de560b0667e0ef96f46a6a32b894d81af",
+     "bytes": 7031,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5255,6 +5407,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "rocker-outline",
+      "atlasSha256": "0a2cbbaa55ca0347e2e9154463b40ecb98a2210d894fa4711a72a9bb412e8aba"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -5268,8 +5424,8 @@
      "affiliation": "Other",
      "svg": "highways-and-motor-vehicles/S56-O16.svg",
      "preview": "highways-and-motor-vehicles/previews/S56-O16.webp",
-     "sha256": "9a585628d5fd727f574413021ea31d7c9ab47ce3366db8f288ee974ab2fb9192",
-     "bytes": 39330,
+     "sha256": "c8e725339f9d70239558d36b5007354d931d959ae1fe6881e68cade40bc16426",
+     "bytes": 39460,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5279,6 +5435,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "9a585628d5fd727f574413021ea31d7c9ab47ce3366db8f288ee974ab2fb9192"
+     },
      "blocks": [
       "and-highways-e1171261d7",
       "bc-framed-provincial-mark-3b841c1ba2",
@@ -5287,8 +5447,8 @@
       "transportation-031ef50c63"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -5301,8 +5461,8 @@
      "affiliation": "Other",
      "svg": "highways-and-motor-vehicles/S56-O17.svg",
      "preview": "highways-and-motor-vehicles/previews/S56-O17.webp",
-     "sha256": "d228b9302a88146787c09c9d339b50bb7e4e0eb88e36adbd8e8cac9c16ddb589",
-     "bytes": 6456,
+     "sha256": "e478b93bf8c37ebcac4ee1991213db7376b4ca8bb09e988a93d9421c35e5450b",
+     "bytes": 6478,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5312,6 +5472,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "rocker-outline",
+      "atlasSha256": "d228b9302a88146787c09c9d339b50bb7e4e0eb88e36adbd8e8cac9c16ddb589"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -5325,8 +5489,8 @@
      "affiliation": "Other",
      "svg": "highways-and-motor-vehicles/S56-O18.svg",
      "preview": "highways-and-motor-vehicles/previews/S56-O18.webp",
-     "sha256": "7ad374aba841a15ad0ba88813883ca5cb73c90daca0ef19af1353605a835a3af",
-     "bytes": 40771,
+     "sha256": "b78975a13beb1824381f8c912500b52e82800c31782b86230333d8e58c6d325c",
+     "bytes": 40901,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5336,14 +5500,18 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
+     "outline": {
+      "profile": "ministry-shield-outline",
+      "atlasSha256": "7ad374aba841a15ad0ba88813883ca5cb73c90daca0ef19af1353605a835a3af"
+     },
      "blocks": [
       "and-highways-e1171261d7",
       "bc-framed-provincial-mark-3b841c1ba2",
       "british-columbia-45ce8c4409"
      ],
      "bundles": [
-      "paths-8395d04aa2",
-      "paths-a31172d96e"
+      "paths-743fb1f056",
+      "paths-946be4a715"
      ]
     },
     {
@@ -5356,8 +5524,8 @@
      "affiliation": "Other",
      "svg": "highways-and-motor-vehicles/S56-O19.svg",
      "preview": "highways-and-motor-vehicles/previews/S56-O19.webp",
-     "sha256": "9fd7f07fad848ac0d8f3ccfa810231fdf0775fb97a0c9a4144dfbc0889846c6c",
-     "bytes": 10452,
+     "sha256": "5b3c5982cf3fd85a86cb0cf053bbcb48d7448a9b6f070c27bf810b7efe642cec",
+     "bytes": 10494,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5367,6 +5535,10 @@
      ],
      "merged": [],
      "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. The collector-board photograph shows a textile patrol title with a gold border.",
+     "outline": {
+      "profile": "highway-enforcement-rocker-outline",
+      "atlasSha256": "9fd7f07fad848ac0d8f3ccfa810231fdf0775fb97a0c9a4144dfbc0889846c6c"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -5416,8 +5588,8 @@
      "affiliation": "Other",
      "svg": "bc-ferries/S56-O37.svg",
      "preview": "bc-ferries/previews/S56-O37.webp",
-     "sha256": "5585542db3c54afa05d1751366e452aff842e6eeee2583533eb832d4f03070c0",
-     "bytes": 7065,
+     "sha256": "e974946fd91f0b1a62f03a3c415a73df4cb2d88dc172de8f45655c08905d8d4f",
+     "bytes": 7055,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5456,8 +5628,8 @@
      "affiliation": "Other",
      "svg": "bc-hydro/S56-O21.svg",
      "preview": "bc-hydro/previews/S56-O21.webp",
-     "sha256": "ca2cebcecfdf327676a17e324c6d31749e6c7350d6e775a4e2f783fd6b64c511",
-     "bytes": 6664,
+     "sha256": "3c68b1a280852fd99f4295ec51822ce7e9a92241c8c9f0ee323a8e9d4cf00cb0",
+     "bytes": 6729,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5515,13 +5687,13 @@
      "label": "University / British Columbia / Patrol — upper shield",
      "collection": "patches",
      "medium": "Cloth patch",
-     "quality": "Atlas shield with the UBC arms and a straight base",
+     "quality": "Measured from a photograph of the patch, with a supplied redrawing of its arms",
      "family": "ubc-patrol-upper",
      "affiliation": "Other",
      "svg": "ubc/S56-O57.svg",
      "preview": "ubc/previews/S56-O57.webp",
-     "sha256": "c7ea01970d11ed686a6f8c5573311696a954456350682c0a80e7620db63e8c67",
-     "bytes": 52163,
+     "sha256": "5f260de7b5acbe3cd970e848656df938f09bbd903af9b157af2abc890093c6e7",
+     "bytes": 17737,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5530,7 +5702,7 @@
       }
      ],
      "merged": [],
-     "limitations": "The navy field, gold edge and lettering are the atlas's reconstruction from an 80 × 65 collector-board crop. compose.mjs makes the base straight, as on the patch, and replaces the simplified centre with the University of British Columbia's arms (Wikimedia Commons, public domain, after the 1915 design in the UBC Archives), its gold matched to the patch's thread, at its own proportions. PATROL's tall condensed alphabet and the exact thread colours remain interpreted.",
+     "limitations": "Measured from a 1588 × 1191 photograph of the patch, listed as \"University of British Columbia patch - 1999\": the outline (silhouette IoU 0.99), the gold edge's width, and each letter's position and width. The arms are a supplied redrawing of the embroidered shield, fitted to its silhouette (IoU 0.975). The letter outlines are substitute faces (TeX Gyre Heros, Roboto Condensed Bold), thinner than the satin stitches; thread colours are approximate and the photograph has no scale. The year is the seller's, not a dated record. See the package README for the overlay analysis.",
      "replaced": {
       "svg": "supplied/ubc-patrol-shield/composed/S56-O57.svg",
       "atlasSha256": "e1a414e80d7961f45fa50f147991ba30af21b8b8b26b695cc09977fe8be26aba"
@@ -5588,8 +5760,8 @@
      "affiliation": "Other",
      "svg": "uvic/S56-O59.svg",
      "preview": "uvic/previews/S56-O59.webp",
-     "sha256": "c279a4b76ff1ceb78be8e188c5516605976eb9a2a18d69df8b157e220e909126",
-     "bytes": 67503,
+     "sha256": "7d012f0c294892772dd72d726963433cd671c67801aa17be826f82a3b2b09bdc",
+     "bytes": 67568,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5740,8 +5912,8 @@
      "affiliation": "Other",
      "svg": "expo-86/S56-O23.svg",
      "preview": "expo-86/previews/S56-O23.webp",
-     "sha256": "a0029b139562dd84c977497fe7aac8b1a39e73218b252d4c3d4ea59173832b96",
-     "bytes": 7688,
+     "sha256": "1a1968b2cc74dc0e19b627f11760974c80f2e33fd0eb1ebdec11547515756520",
+     "bytes": 7803,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {
@@ -5808,8 +5980,8 @@
      "affiliation": "Other",
      "svg": "bc-spca/S56-O38.svg",
      "preview": "bc-spca/previews/S56-O38.webp",
-     "sha256": "3fa5026931e576acd7853965f8e4bee64971d5771b3784bec26ba83946b57b6d",
-     "bytes": 6593,
+     "sha256": "2181c65a055cfa15d7127242fbfbfe94f4bcf3060aa2aad56f1018cb69ddf4d3",
+     "bytes": 6587,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {

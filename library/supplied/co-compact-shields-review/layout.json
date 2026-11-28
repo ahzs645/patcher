@@ -33,6 +33,7 @@
       "baselinePatcherCommit": "1e41f5e01a517d2232197ff57ba5b4f1c9d0636e",
       "baselineSvgSha256": "3cb9b71731b9adfbfbaa5d18660beadae8ebe44fb4e5311f0b9746a18ab907ad",
       "operations": [
+        "Build the outline from the named compact-co-shield measurements",
         "Add authored curved heading divider",
         "Move and rotate unchanged British Columbia glyph outlines on an independent arc with uniform glyph scaling"
       ],
@@ -142,8 +143,8 @@
         }
       ],
       "limits": "Partial source-based refinement: restored curved heading divider and independently fitted British Columbia row. Existing glyph outlines, outer cut, boxed arms, ministry captions and palette remain interpretations. Not authenticated issue artwork or an embroidery production master.",
-      "svgSha256": "d6593b9543e7a463bf60d0c2a32cc2e45e2bcc51652b275953bff6223b6c4e6e",
-      "bytes": 41346
+      "svgSha256": "7f4756f5bd421ae39cf8d62d4a333df01f7144526bc373aa4ac46ca33482481f",
+      "bytes": 41552
     },
     {
       "id": "MC28-O01",
@@ -165,6 +166,7 @@
       "baselinePatcherCommit": "1e41f5e01a517d2232197ff57ba5b4f1c9d0636e",
       "baselineSvgSha256": "5e66d7bc704a667970c3c08fe5dfdea6485f8edcb4c42eb93c7f452e67e73453",
       "operations": [
+        "Build the outline from the named compact-co-shield measurements",
         "Add authored curved heading divider",
         "Move and rotate unchanged British Columbia glyph outlines on an independent arc with uniform glyph scaling"
       ],
@@ -274,8 +276,8 @@
         }
       ],
       "limits": "Partial source-based refinement: restored curved heading divider and independently fitted British Columbia row. Existing glyph outlines, outer cut, boxed arms, ministry captions and palette remain interpretations. Not authenticated issue artwork or an embroidery production master.",
-      "svgSha256": "2669c66c81b11ef60b39b737543ee8650bfae7a7ceec512b5e340625fb21a35b",
-      "bytes": 43596
+      "svgSha256": "78b469fe0784f1e130e1a1fe8cd89a23eb5f58a41e5ce56e2b6055206f1fd42f",
+      "bytes": 43802
     },
     {
       "id": "MC29-O01",
@@ -297,6 +299,7 @@
       "baselinePatcherCommit": "1e41f5e01a517d2232197ff57ba5b4f1c9d0636e",
       "baselineSvgSha256": "e5599c52275da9c901f68795d95a31b2bc33520d892790430cbd89cbd35b3d74",
       "operations": [
+        "Build the outline from the named compact-co-shield measurements",
         "Add authored curved heading divider",
         "Move and rotate unchanged British Columbia glyph outlines on an independent arc with uniform glyph scaling"
       ],
@@ -406,8 +409,8 @@
         }
       ],
       "limits": "Partial source-based refinement: restored curved heading divider and independently fitted British Columbia row. Existing glyph outlines, outer cut, boxed arms, ministry captions and palette remain interpretations. Not authenticated issue artwork or an embroidery production master.",
-      "svgSha256": "309f230ff4ed90318f8f4c27b5999ba596e7fb46d1b4533c7bc90ad7fb3dcaf8",
-      "bytes": 41276
+      "svgSha256": "32dd8af9aa4c4075180703652dc2890380dd80d781c1e6a5ff36224f4b47d194",
+      "bytes": 41482
     }
   ]
 }
