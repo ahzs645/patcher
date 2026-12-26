@@ -2,7 +2,7 @@
  "version": 3,
  "source": {
   "name": "BC Forestry Patch Atlas",
-  "driveId": null,
+  "driveId": "1FttYbiCfmrQW4TbvcDD7lpVG9Y-gRzs4",
   "snapshotSha256": "02f524d650e28b12a9600bfcd220e492d0fcb2b7cdce039d97e6655ab231c563",
   "note": "Reference-based vector reconstructions, not authenticated issue artwork. See each patch's limitations."
  },
@@ -17,10 +17,10 @@
   "absorbed": 24,
   "orgs": 23,
   "unsorted": 0,
-  "sourceBytes": 28865891,
-  "storedBytes": 8388004,
-  "sharedBlocks": 53,
-  "sharedPaths": 299
+  "sourceBytes": 28422072,
+  "storedBytes": 8751688,
+  "sharedBlocks": 49,
+  "sharedPaths": 328
  },
  "collections": [
   {
@@ -115,12 +115,6 @@
     "usedBy": 5
    },
    {
-    "id": "block-45ef6e366a",
-    "file": "shared/block-45ef6e366a.svg",
-    "bytes": 3648,
-    "usedBy": 2
-   },
-   {
     "id": "block-66a9b75e94",
     "file": "shared/block-66a9b75e94.svg",
     "bytes": 3633,
@@ -136,12 +130,6 @@
     "id": "block-7bc2c318b5",
     "file": "shared/block-7bc2c318b5.svg",
     "bytes": 3889,
-    "usedBy": 2
-   },
-   {
-    "id": "block-898a7ec415",
-    "file": "shared/block-898a7ec415.svg",
-    "bytes": 210,
     "usedBy": 2
    },
    {
@@ -169,12 +157,6 @@
     "usedBy": 8
    },
    {
-    "id": "block-b1981ebd75",
-    "file": "shared/block-b1981ebd75.svg",
-    "bytes": 3337,
-    "usedBy": 2
-   },
-   {
     "id": "block-d267be55c0",
     "file": "shared/block-d267be55c0.svg",
     "bytes": 12877,
@@ -190,7 +172,7 @@
     "id": "block-fc0df7b2a8",
     "file": "shared/block-fc0df7b2a8.svg",
     "bytes": 5461,
-    "usedBy": 3
+    "usedBy": 2
    },
    {
     "id": "british-columbia-07921d9bf6",
@@ -232,12 +214,6 @@
     "id": "british-columbia-ec197ba42f",
     "file": "shared/british-columbia-ec197ba42f.svg",
     "bytes": 6459,
-    "usedBy": 2
-   },
-   {
-    "id": "conservation-officer-7c4e576644",
-    "file": "shared/conservation-officer-7c4e576644.svg",
-    "bytes": 5526,
     "usedBy": 2
    },
    {
@@ -382,7 +358,7 @@
     "id": "uploaded-bc-modern-arms-8491a6243c",
     "file": "shared/uploaded-bc-modern-arms-8491a6243c.svg",
     "bytes": 57464,
-    "usedBy": 14
+    "usedBy": 12
    },
    {
     "id": "uploaded-bc-modern-arms-da5d14bfd0",
@@ -392,6 +368,27 @@
    }
   ],
   "bundles": [
+   {
+    "name": "paths-0d21da94b7",
+    "file": "shared/paths-0d21da94b7.json",
+    "bytes": 115706,
+    "paths": 22,
+    "usedBy": 3
+   },
+   {
+    "name": "paths-0d9d159573",
+    "file": "shared/paths-0d9d159573.json",
+    "bytes": 16719,
+    "paths": 1,
+    "usedBy": 14
+   },
+   {
+    "name": "paths-123d0589f2",
+    "file": "shared/paths-123d0589f2.json",
+    "bytes": 8795,
+    "paths": 8,
+    "usedBy": 2
+   },
    {
     "name": "paths-1bc8c20315",
     "file": "shared/paths-1bc8c20315.json",
@@ -409,8 +406,8 @@
    {
     "name": "paths-73e0faed1f",
     "file": "shared/paths-73e0faed1f.json",
-    "bytes": 329385,
-    "paths": 176,
+    "bytes": 312667,
+    "paths": 175,
     "usedBy": 16
    },
    {
@@ -421,18 +418,11 @@
     "usedBy": 26
    },
    {
-    "name": "paths-7cbd77ceaf",
-    "file": "shared/paths-7cbd77ceaf.json",
-    "bytes": 13937,
-    "paths": 2,
-    "usedBy": 3
-   },
-   {
-    "name": "paths-93ff36b976",
-    "file": "shared/paths-93ff36b976.json",
+    "name": "paths-921db88161",
+    "file": "shared/paths-921db88161.json",
     "bytes": 291245,
     "paths": 1,
-    "usedBy": 12
+    "usedBy": 9
    },
    {
     "name": "paths-946be4a715",
@@ -440,6 +430,13 @@
     "bytes": 14762,
     "paths": 11,
     "usedBy": 25
+   },
+   {
+    "name": "paths-9a542450e4",
+    "file": "shared/paths-9a542450e4.json",
+    "bytes": 14923,
+    "paths": 4,
+    "usedBy": 2
    },
    {
     "name": "paths-a88adfc261",
@@ -458,9 +455,9 @@
    {
     "name": "paths-variants-forest-service-oval",
     "file": "shared/paths-variants-forest-service-oval.json",
-    "bytes": 4915,
-    "paths": 24,
-    "usedBy": 10
+    "bytes": 3270,
+    "paths": 21,
+    "usedBy": 9
    },
    {
     "name": "paths-variants-forest-service-parks-oval",
@@ -558,8 +555,8 @@
      "affiliation": "Forestry",
      "svg": "bc-forest-service/FO-fire-control.svg",
      "preview": "bc-forest-service/previews/FO-fire-control.webp",
-     "sha256": "8c7c5d42a9213e54c7f897a72326e2f08835789c47b09f43152973802a4eb320",
-     "bytes": 36052,
+     "sha256": "7dfe087442919959405b44bd23e5bd3fcc2c13bfee628b8169ef81bbf96d6733",
+     "bytes": 24256,
      "sourceUrl": "https://github.com/ahzs645/forestoval/blob/44ec88fc53cd2e4eb45e1f15ab094a98582a0fc2/shared-primitives/references/fire-control.jpg",
      "sightings": [
       {
@@ -568,25 +565,17 @@
       }
      ],
      "merged": [],
-     "limitations": "Rendered from PofBC's Forest Oval artwork (Internal Logos → Forests) by capture.mjs: the vendored Forest Oval engine's own recipe, theme and colours, laid out in a browser and with every letter outlined from the font the page used, so no font is needed. Forest Oval is itself a reference-based reconstruction, not authenticated issue artwork; typeface, thread colours and fine detail are interpreted. Fire Control ribbon and the historic conifer above a yellow understory and dark water, based on R11. Ribbon proportions are approximate.",
+     "limitations": "Rendered from PofBC's Forest Oval artwork (Internal Logos → Forests) by capture.mjs: the vendored Forest Oval engine's own recipe, theme and colours, laid out in a browser and with every letter outlined from the font the page used, so no font is needed. Forest Oval is itself a reference-based reconstruction, not authenticated issue artwork; typeface, thread colours and fine detail are interpreted. The Fire Control patch as sewn: its rocker, conifer, hills, reeds and water are measured from R11 and drawn upright and symmetric, not rendered from the Forest Oval artwork. The letter outlines are a substitute face.",
      "supplied": {
-      "svg": "supplied/pofbc-forest-ovals/forest-service/fire-control.svg"
+      "svg": "supplied/measured-patches/composed/FO-fire-control.svg"
      },
      "absorbs": [
       "R11-O01"
      ],
      "group": "forest-service-oval",
      "variant": "Fire Control",
-     "blocks": [
-      "block-45ef6e366a",
-      "block-898a7ec415",
-      "block-b1981ebd75",
-      "block-fc0df7b2a8"
-     ],
-     "bundles": [
-      "paths-7cbd77ceaf",
-      "paths-variants-forest-service-oval"
-     ]
+     "blocks": [],
+     "bundles": []
     },
     {
      "id": "FO-forest-service",
@@ -1354,13 +1343,10 @@
      "group": "forest-service-oval",
      "variant": "Wildfire Management",
      "blocks": [
-      "block-45ef6e366a",
-      "block-898a7ec415",
-      "block-b1981ebd75",
       "block-fc0df7b2a8"
      ],
      "bundles": [
-      "paths-7cbd77ceaf",
+      "paths-9a542450e4",
       "paths-variants-forest-service-oval"
      ]
     },
@@ -1400,7 +1386,7 @@
      ],
      "bundles": [
       "paths-1bc8c20315",
-      "paths-7cbd77ceaf",
+      "paths-9a542450e4",
       "paths-variants-forest-service-oval"
      ]
     },
@@ -1876,7 +1862,7 @@
       "plateforge-historical-arms-2d24b22bc5"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -1914,7 +1900,7 @@
       "plateforge-historical-arms-2d24b22bc5"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -1957,7 +1943,7 @@
       "plateforge-historical-arms-2d24b22bc5"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -1999,7 +1985,7 @@
       "plateforge-historical-arms-2d24b22bc5"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -2080,7 +2066,7 @@
       "plateforge-historical-arms-2d24b22bc5"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -2118,6 +2104,7 @@
       "uploaded-bc-modern-arms-da5d14bfd0"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -2157,6 +2144,7 @@
       "uploaded-bc-modern-arms-da5d14bfd0"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -2195,7 +2183,7 @@
       "plateforge-historical-arms-2d24b22bc5"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -2547,13 +2535,13 @@
      "label": "Parks — hikers, mountains and flowers triangle",
      "collection": "patches",
      "medium": "Cloth patch",
-     "quality": "Clean vector reconstruction",
+     "quality": "Measured from the patch",
      "family": "parks-hikers-triangle",
      "affiliation": "Parks",
      "svg": "bc-parks/S29-O03.svg",
      "preview": "bc-parks/previews/S29-O03.webp",
-     "sha256": "1c829838f20df0adc58c79d1a2ddd59426139fbc56d6e92675e7f7607d5000dc",
-     "bytes": 10667,
+     "sha256": "cd3926978b9700a3ae05642fe4d87e0cd56e5bcc7402b593dc67b27a85e29da8",
+     "bytes": 6016,
      "sourceUrl": "https://drive.google.com/file/d/1PCxnrSE3IXxEj5XL7paFiefSU-Kv07TM/view",
      "sightings": [
       {
@@ -2572,7 +2560,11 @@
      "merged": [
       "S56-O51"
      ],
-     "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry.",
+     "limitations": "Redrawn over the patch: the shield, its rules, PARKS and every part of the view. The shield is drawn symmetric. The letters are the atlas's slab outlines, and small figures are simplified; thread colours are approximate.",
+     "replaced": {
+      "svg": "supplied/measured-patches/composed/S29-O03.svg",
+      "atlasSha256": "1c829838f20df0adc58c79d1a2ddd59426139fbc56d6e92675e7f7607d5000dc"
+     },
      "blocks": [],
      "bundles": []
     },
@@ -2810,8 +2802,8 @@
      "affiliation": "Parks",
      "svg": "bc-parks/S31-O01.svg",
      "preview": "bc-parks/previews/S31-O01.webp",
-     "sha256": "e5c9bc7ff9a977c26255a4253ec793494aad97c8adab5522ef6b691c7fde157a",
-     "bytes": 24681,
+     "sha256": "32c7cb9429aa395da609e8e49d0757934e55039f47f486a5470cb4bcf793ba7a",
+     "bytes": 25687,
      "sourceUrl": "https://drive.google.com/file/d/1CXInb8CzinChs_jgPr_5vI2L7lIEko8y/view",
      "sightings": [
       {
@@ -2824,9 +2816,9 @@
       }
      ],
      "merged": [],
-     "limitations": "Independent layered reconstruction of the supplied historic embroidered patch photograph (BC Parks Recreation and Conservation vector package), lettering outlined. Not a recovered official original or a pixel-identical facsimile: the header uses Roboto Slab Bold and the body Liberation Sans Bold as visual substitutes, PARKS is newly constructed lettering, and the dogwood, frame and flat RGB colours are interpreted. See the package README.",
+     "limitations": "Independent layered reconstruction of the supplied historic embroidered patch photograph (BC Parks Recreation and Conservation vector package), lettering outlined. Not a recovered official original or a pixel-identical facsimile: the header uses Roboto Slab Bold and the body Liberation Sans Bold as visual substitutes, PARKS is newly constructed lettering, and the dogwood, frame and flat RGB colours are interpreted. The petals' black outline and the lines in the flower are drawn at their sewn width. See the package README.",
      "replaced": {
-      "svg": "supplied/bc-parks-recreation-conservation/vectors/bc-parks-recreation-conservation-outlined.svg",
+      "svg": "supplied/bc-parks-recreation-conservation/composed/S31-O01.svg",
       "atlasSha256": "fa3a76f68274e25235ac7e6cfd5d5757c64120518894cfc0719ac28bca2015c9"
      },
      "blocks": [],
@@ -3154,7 +3146,7 @@
      "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. The visible framed historical achievement uses the selected native historical component; tiny original crest details cannot be authenticated.",
      "blocks": [],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -3248,7 +3240,7 @@
       "plateforge-historical-arms-2e9276f1bc"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -3276,7 +3268,7 @@
       "plateforge-historical-arms-2e9276f1bc"
      ],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-921db88161"
      ]
     },
     {
@@ -3304,6 +3296,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -3312,13 +3305,13 @@
      "label": "Conservation Officer / British Columbia / Environment — earlier blazer emblem",
      "collection": "patches",
      "medium": "Cloth patch",
-     "quality": "Clean vector reconstruction",
+     "quality": "Measured from the patch",
      "family": "bc-co-blazer-historical-achievement-v1",
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC32-O01.svg",
      "preview": "conservation-officer-service/previews/MC32-O01.webp",
-     "sha256": "39e3854d8b04221b8855eb6c1e30d6c7b1f793bbb5e84b8c100126e194534918",
-     "bytes": 309133,
+     "sha256": "7adeff53825469730cce22403161726fb1c83e54bfbdd0407fe9d53410dd38ad",
+     "bytes": 166465,
      "sourceUrl": "https://moosecop.net/History/BC_Blazer01.jpg",
      "sightings": [
       {
@@ -3327,12 +3320,14 @@
       }
      ],
      "merged": [],
-     "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. The earlier achievement lacks the modern helmet and mantling. The selected historical Plateforge component is used in a gold ink interpretation; precise coloured thread panels and rope texture remain uncertain.",
-     "blocks": [
-      "conservation-officer-7c4e576644"
-     ],
+     "limitations": "Colours, the rope frame, scrolls and lettering are taken from the crest. The arms are the supplied colour reconstruction of the 1906 achievement, its parts fitted to the sewn ones, so their inner drawing is finer than the wire. Letter outlines are a substitute face; colours are approximate.",
+     "replaced": {
+      "svg": "supplied/bullion-crests/composed/MC32-O01.svg",
+      "atlasSha256": "39e3854d8b04221b8855eb6c1e30d6c7b1f793bbb5e84b8c100126e194534918"
+     },
+     "blocks": [],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-0d21da94b7"
      ]
     },
     {
@@ -3340,13 +3335,13 @@
      "label": "Conservation Officer / British Columbia — modern-achievement blazer emblem",
      "collection": "patches",
      "medium": "Cloth patch",
-     "quality": "Clean vector reconstruction",
+     "quality": "Measured from the patch",
      "family": "bc-co-blazer-modern-achievement-v1",
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC33-O01.svg",
      "preview": "conservation-officer-service/previews/MC33-O01.webp",
-     "sha256": "e7b725bdf4ab40fbb41ca12769ab331c68a5e46d09ca0c3983a643b51e458be6",
-     "bytes": 395594,
+     "sha256": "6882c9ceeb1a6f2eb285b38147c3cf93c11caf04aa7129b1f1734b80b062761b",
+     "bytes": 398152,
      "sourceUrl": "https://moosecop.net/History/BC_Blazer02.jpg",
      "sightings": [
       {
@@ -3355,11 +3350,12 @@
       }
      ],
      "merged": [],
-     "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. The photographed helmet/mantling and full modern achievement are kept distinct from the earlier blazer arms. The native uploaded modern arms are reused; fine gold stitch treatment is not an official embroidery master.",
-     "blocks": [
-      "conservation-officer-7c4e576644",
-      "uploaded-bc-modern-arms-8491a6243c"
-     ],
+     "limitations": "Colours, the rope frame and lettering are taken from the crest. The arms are the atlas's drawing of the modern achievement in this crest's threads, finer than the wire. Letter outlines are a substitute face; colours are approximate.",
+     "replaced": {
+      "svg": "supplied/bullion-crests/composed/MC33-O01.svg",
+      "atlasSha256": "e7b725bdf4ab40fbb41ca12769ab331c68a5e46d09ca0c3983a643b51e458be6"
+     },
+     "blocks": [],
      "bundles": [
       "paths-73e0faed1f"
      ]
@@ -3389,6 +3385,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -3397,13 +3394,13 @@
      "label": "Chief Conservation Officer / British Columbia — gold-trim shoulder",
      "collection": "patches",
      "medium": "Cloth patch",
-     "quality": "Clean vector reconstruction",
+     "quality": "Measured from the patch",
      "family": "conservation-concave-white",
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC36-O01.svg",
      "preview": "conservation-officer-service/previews/MC36-O01.webp",
-     "sha256": "cbd01a3e3855a3d51ff81b6033fbdd562d255264e9c70b3274b70c88351045a1",
-     "bytes": 400051,
+     "sha256": "dc8fe6f7386bb84b8fe6a243b65b524f40aa329a8c0a1a79e9cc03653526f223",
+     "bytes": 393762,
      "sourceUrl": "https://moosecop.net/History/Chief_CO_patch.jpg",
      "sightings": [
       {
@@ -3412,10 +3409,12 @@
       }
      ],
      "merged": [],
-     "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. Gold border and lettering are the chief palette variant of the existing shared 1993-family shoulder core. Fine stitch shape and exact gold thread colour are approximate.",
-     "blocks": [
-      "uploaded-bc-modern-arms-8491a6243c"
-     ],
+     "limitations": "The outline, the edge and both lines of lettering are measured from the patch, the outline averaged left and right. The arms are the atlas's colour drawing, fitted to the size of the sewn crest and finer than its stitches. The letter outlines are a substitute face; thread colours are approximate.",
+     "replaced": {
+      "svg": "supplied/measured-patches/composed/MC36-O01.svg",
+      "atlasSha256": "cbd01a3e3855a3d51ff81b6033fbdd562d255264e9c70b3274b70c88351045a1"
+     },
+     "blocks": [],
      "bundles": [
       "paths-73e0faed1f"
      ]
@@ -3577,6 +3576,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -4181,13 +4181,13 @@
      "label": "BC Fish & Game Branch — historical blazer embroidery",
      "collection": "patches",
      "medium": "Cloth embroidery",
-     "quality": "Clean vector reconstruction",
+     "quality": "Measured from the patch",
      "family": "bc-historical-blazer-crest",
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC24-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC24-O01.webp",
-     "sha256": "cebfdc539cb0738ce39070b484bc9467707dee73354c107ec970276a176a01d7",
-     "bytes": 303872,
+     "sha256": "8456a882648f8cd3606032b08f21207d03c0efecc13b7a50d46dcc19372ae0a0",
+     "bytes": 163130,
      "sourceUrl": "https://moosecop.net/History/BC_FG_Blazer.jpg",
      "sightings": [
       {
@@ -4196,10 +4196,15 @@
       }
      ],
      "merged": [],
-     "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components. The native Plateforge1917-late Type3 historical achievement is reused without a modern helmeted achievement. This is historical artwork reconstruction, not a verified production engraving. Fine red/green embroidered accents in the reference are simplified to gold achievement linework and a green branch ribbon; their tiny exact painted distribution is not recovered. The rectangular navy field is a presentation of the photographed blazer cloth; a separate rectangular patch cut is not asserted.",
+     "limitations": "Colours, scrolls and lettering are taken from the crest. The arms are the supplied colour reconstruction of the 1906 achievement, its parts fitted to the sewn ones, so their inner drawing is finer than the wire. Letter outlines are a substitute face; colours are approximate.",
+     "replaced": {
+      "svg": "supplied/bullion-crests/composed/MC24-O01.svg",
+      "atlasSha256": "cebfdc539cb0738ce39070b484bc9467707dee73354c107ec970276a176a01d7"
+     },
      "blocks": [],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-0d21da94b7",
+      "paths-123d0589f2"
      ]
     },
     {
@@ -4207,13 +4212,13 @@
      "label": "BC Fish & Wildlife Branch — historical oval blazer crest",
      "collection": "patches",
      "medium": "Cloth embroidery",
-     "quality": "Clean vector reconstruction",
+     "quality": "Measured from the patch",
      "family": "bc-historical-blazer-crest",
      "affiliation": "Conservation",
      "svg": "fish-and-wildlife-branch/MC25-O01.svg",
      "preview": "fish-and-wildlife-branch/previews/MC25-O01.webp",
-     "sha256": "7ee5a067997c256ae2fc78cf177c73cce3d76c3519e5f88d0dfb4ffe4792803c",
-     "bytes": 304235,
+     "sha256": "1605959c8e14026719992775237dd3c50d99e6315a33473bc208017afb8096e7",
+     "bytes": 163939,
      "sourceUrl": "https://moosecop.net/History/BC_FW_Blazer.jpg",
      "sightings": [
       {
@@ -4222,10 +4227,15 @@
       }
      ],
      "merged": [],
-     "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components. The native Plateforge1917-late Type3 historical achievement is reused without a modern helmeted achievement. This is historical artwork reconstruction, not a verified production engraving. Fine red/green embroidered accents in the reference are simplified to gold achievement linework and a green branch ribbon; their tiny exact painted distribution is not recovered.",
+     "limitations": "Drawn as the Fish & Game Branch crest in this crest's threads, with its own branch scroll and round cloth. The arms are the supplied colour reconstruction of the 1906 achievement, its parts fitted to the sewn ones, so their inner drawing is finer than the wire. Letter outlines are a substitute face; colours are approximate.",
+     "replaced": {
+      "svg": "supplied/bullion-crests/composed/MC25-O01.svg",
+      "atlasSha256": "7ee5a067997c256ae2fc78cf177c73cce3d76c3519e5f88d0dfb4ffe4792803c"
+     },
      "blocks": [],
      "bundles": [
-      "paths-93ff36b976"
+      "paths-0d21da94b7",
+      "paths-123d0589f2"
      ]
     },
     {
@@ -4379,6 +4389,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -4408,6 +4419,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -4437,6 +4449,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -4466,6 +4479,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -4495,6 +4509,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -4595,6 +4610,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -5134,6 +5150,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     }
@@ -5178,6 +5195,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     }
@@ -5318,6 +5336,7 @@
       "uploaded-bc-modern-arms-8491a6243c"
      ],
      "bundles": [
+      "paths-0d9d159573",
       "paths-73e0faed1f"
      ]
     },
@@ -5692,8 +5711,8 @@
      "affiliation": "Other",
      "svg": "ubc/S56-O57.svg",
      "preview": "ubc/previews/S56-O57.webp",
-     "sha256": "5f260de7b5acbe3cd970e848656df938f09bbd903af9b157af2abc890093c6e7",
-     "bytes": 17737,
+     "sha256": "1f462f16227cd26f258db96629fdc3516c48c6aee1168180cda496501e5c6eb8",
+     "bytes": 16796,
      "sourceUrl": "https://drive.google.com/file/d/1ptQyL4EWkBbEo74gaC7jHaIzm6NCXbwY/view",
      "sightings": [
       {

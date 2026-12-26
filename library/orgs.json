@@ -81,10 +81,10 @@
     },
     {
       "id": "S31-O01",
-      "svg": "supplied/bc-parks-recreation-conservation/vectors/bc-parks-recreation-conservation-outlined.svg",
+      "svg": "supplied/bc-parks-recreation-conservation/composed/S31-O01.svg",
       "preview": "supplied/bc-parks-recreation-conservation/preview.webp",
       "quality": "Supplied vector reconstruction",
-      "limitations": "Independent layered reconstruction of the supplied historic embroidered patch photograph (BC Parks Recreation and Conservation vector package), lettering outlined. Not a recovered official original or a pixel-identical facsimile: the header uses Roboto Slab Bold and the body Liberation Sans Bold as visual substitutes, PARKS is newly constructed lettering, and the dogwood, frame and flat RGB colours are interpreted. See the package README."
+      "limitations": "Independent layered reconstruction of the supplied historic embroidered patch photograph (BC Parks Recreation and Conservation vector package), lettering outlined. Not a recovered official original or a pixel-identical facsimile: the header uses Roboto Slab Bold and the body Liberation Sans Bold as visual substitutes, PARKS is newly constructed lettering, and the dogwood, frame and flat RGB colours are interpreted. The petals' black outline and the lines in the flower are drawn at their sewn width. See the package README."
     },
     {
       "id": "S30-O01",
@@ -303,6 +303,48 @@
       "preview": "supplied/uvic-campus-security/preview-S56-O59.webp",
       "quality": "Atlas shield with the University of Victoria's arms and corrected captions",
       "limitations": "The navy field, gold edge, CAMPUS and SECURITY are the atlas's reconstruction from a 78 × 62 collector-board crop. compose.mjs puts the University of Victoria's shield (cut from the full arms in its brand guidelines, as reproduced on the English Wikipedia; copyright the University of Victoria) in the centre, with UNIVERSITY OF VICTORIA curving under it and SERVICES across the bottom in outlined Roboto Condensed Bold. SERVICES is read from the blurred photograph. The embroidered alphabet, thread colours and the shield's stitched detail are interpreted."
+    },
+    {
+      "id": "MC36-O01",
+      "svg": "supplied/measured-patches/composed/MC36-O01.svg",
+      "preview": "supplied/measured-patches/preview-MC36-O01.webp",
+      "quality": "Measured from the patch",
+      "limitations": "The outline, the edge and both lines of lettering are measured from the patch, the outline averaged left and right. The arms are the atlas's colour drawing, fitted to the size of the sewn crest and finer than its stitches. The letter outlines are a substitute face; thread colours are approximate."
+    },
+    {
+      "id": "S29-O03",
+      "svg": "supplied/measured-patches/composed/S29-O03.svg",
+      "preview": "supplied/measured-patches/preview-S29-O03.webp",
+      "quality": "Measured from the patch",
+      "limitations": "Redrawn over the patch: the shield, its rules, PARKS and every part of the view. The shield is drawn symmetric. The letters are the atlas's slab outlines, and small figures are simplified; thread colours are approximate."
+    },
+    {
+      "id": "MC24-O01",
+      "svg": "supplied/bullion-crests/composed/MC24-O01.svg",
+      "preview": "supplied/bullion-crests/preview-MC24-O01.webp",
+      "quality": "Measured from the patch",
+      "limitations": "Colours, scrolls and lettering are taken from the crest. The arms are the supplied colour reconstruction of the 1906 achievement, its parts fitted to the sewn ones, so their inner drawing is finer than the wire. Letter outlines are a substitute face; colours are approximate."
+    },
+    {
+      "id": "MC25-O01",
+      "svg": "supplied/bullion-crests/composed/MC25-O01.svg",
+      "preview": "supplied/bullion-crests/preview-MC25-O01.webp",
+      "quality": "Measured from the patch",
+      "limitations": "Drawn as the Fish & Game Branch crest in this crest's threads, with its own branch scroll and round cloth. The arms are the supplied colour reconstruction of the 1906 achievement, its parts fitted to the sewn ones, so their inner drawing is finer than the wire. Letter outlines are a substitute face; colours are approximate."
+    },
+    {
+      "id": "MC32-O01",
+      "svg": "supplied/bullion-crests/composed/MC32-O01.svg",
+      "preview": "supplied/bullion-crests/preview-MC32-O01.webp",
+      "quality": "Measured from the patch",
+      "limitations": "Colours, the rope frame, scrolls and lettering are taken from the crest. The arms are the supplied colour reconstruction of the 1906 achievement, its parts fitted to the sewn ones, so their inner drawing is finer than the wire. Letter outlines are a substitute face; colours are approximate."
+    },
+    {
+      "id": "MC33-O01",
+      "svg": "supplied/bullion-crests/composed/MC33-O01.svg",
+      "preview": "supplied/bullion-crests/preview-MC33-O01.webp",
+      "quality": "Measured from the patch",
+      "limitations": "Colours, the rope frame and lettering are taken from the crest. The arms are the atlas's drawing of the modern achievement in this crest's threads, finer than the wire. Letter outlines are a substitute face; colours are approximate."
     }
   ],
   "variants": [
@@ -401,7 +443,7 @@
         { "id": "FO-forest-service-navy-gold", "name": "Navy & gold", "svg": "supplied/pofbc-forest-ovals/forest-service/navy-gold.svg", "preview": "supplied/pofbc-forest-ovals/forest-service/navy-gold.webp", "atlas": [], "note": "The Airtanker package's navy and gold applied to the standalone oval, a generated colourway." },
         { "id": "FO-wildfire-management", "name": "Wildfire Management", "svg": "supplied/pofbc-forest-ovals/forest-service/wildfire-management.svg", "preview": "supplied/pofbc-forest-ovals/forest-service/wildfire-management.webp", "atlas": ["R21-O01"], "note": "Upper Wildfire Management ribbon and the foothill, yellow-understory and lake scene visible on R21." },
         { "id": "FO-wildfire-management-black", "name": "Wildfire Management · black", "svg": "supplied/pofbc-forest-ovals/forest-service/wildfire-management-black.svg", "preview": "supplied/pofbc-forest-ovals/forest-service/wildfire-management-black.webp", "atlas": ["R20-O01"] },
-        { "id": "FO-fire-control", "name": "Fire Control", "svg": "supplied/pofbc-forest-ovals/forest-service/fire-control.svg", "preview": "supplied/pofbc-forest-ovals/forest-service/fire-control.webp", "atlas": ["R11-O01"], "note": "Fire Control ribbon and the historic conifer above a yellow understory and dark water, based on R11. Ribbon proportions are approximate." },
+        { "id": "FO-fire-control", "name": "Fire Control", "svg": "supplied/measured-patches/composed/FO-fire-control.svg", "preview": "supplied/measured-patches/preview-FO-fire-control.webp", "atlas": ["R11-O01"], "note": "The Fire Control patch as sewn: its rocker, conifer, hills, reeds and water are measured from R11 and drawn upright and symmetric, not rendered from the Forest Oval artwork. The letter outlines are a substitute face." },
         { "id": "FO-airtanker", "name": "Airtanker Operations", "svg": "supplied/pofbc-forest-ovals/forest-service/airtanker.svg", "preview": "supplied/pofbc-forest-ovals/forest-service/airtanker.webp", "atlas": ["R01-O01"], "note": "The Airtanker package's wings and band around the shared tree oval; its adoption date is unverified." }
       ]
     },

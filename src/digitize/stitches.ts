@@ -617,6 +617,9 @@ export function columnSatin(
   return { columns, leftover, end: pos };
 }
 
+/** The furthest a short stitch is pulled back from the edge. */
+const SHORT_STITCH_MAX_MM = 0.4;
+
 interface Rung { ax: number; ay: number; bx: number; by: number; len: number }
 
 function sewColumn(rungs: Rung[], o: ColumnOpts): Column {
@@ -657,7 +660,8 @@ function sewColumn(rungs: Rung[], o: ColumnOpts): Column {
   }
   // Short stitches: on the inside of a tight curve the rung ends bunch up.
   // There, skip the pull compensation and pull every other stitch back so
-  // the ends don't pile into one point (inkstitch's short-stitch inset).
+  // the ends don't pile into one point (inkstitch's short-stitch inset). The pull is a share of the
+  // stitch on lettering, and capped on a broad band, where that share would cut a notch in its edge.
   const n = order.length;
   const gap = (i: number, side: 0 | 1) => {
     const j = i > 0 ? i - 1 : Math.min(n - 1, 1);
@@ -672,7 +676,7 @@ function sewColumn(rungs: Rung[], o: ColumnOpts): Column {
     const off = (side: 0 | 1) => {
       const g = gap(i, side) / o.spacing;
       if (g >= 0.75) return -o.extend; // outward
-      return i & 1 ? Math.min(0.4, 0.6 * (1 - g)) * l : 0;
+      return i & 1 ? Math.min(Math.min(0.4, 0.6 * (1 - g)) * l, SHORT_STITCH_MAX_MM * o.ppm) : 0;
     };
     const oa = off(0), ob = off(1);
     return [r.ax + ux * oa, r.ay + uy * oa, r.bx - ux * ob, r.by - uy * ob];

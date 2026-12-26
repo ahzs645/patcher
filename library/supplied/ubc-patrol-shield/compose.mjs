@@ -112,9 +112,34 @@ function arched(text, spec) {
   return `<g data-caption="${text}">${body}</g>`;
 }
 
+/**
+ * The sun's rays as sewn: eleven wavy lines of satin, each a run of points in the supplied drawing's
+ * units, measured on the photograph with the shield's corners and foot as the reference. The supplied
+ * drawing has them as hairlines, which are too fine for a stitch and disappeared into the waves.
+ */
+const RAYS = [
+  [[73, 326], [88, 344], [120, 382]], [[76, 275], [95, 306], [106, 328], [134, 354]],
+  [[106, 250], [121, 277], [137, 313], [149, 346]], [[139, 219], [146, 257], [169, 295], [177, 332]],
+  [[179, 207], [189, 248], [200, 322]], [[235, 182], [226, 227], [233, 256], [225, 318]],
+  [[286, 216], [271, 263], [248, 322]], [[329, 211], [307, 252], [297, 285], [269, 330]],
+  [[371, 261], [335, 296], [290, 342]], [[385, 283], [349, 321], [325, 362]], [[382, 346], [349, 369], [326, 384]],
+];
+const RAY_WIDTH = 9.5;
+/** A smooth line through points. */
+const wavy = (p) => `M${p[0].join(' ')}` + p.slice(1).map((q, i) => {
+  const [a, b, d] = [p[i - 1] ?? p[i], p[i], p[i + 2] ?? q];
+  const c = [b[0] + (q[0] - a[0]) / 6, b[1] + (q[1] - a[1]) / 6, q[0] - (d[0] - b[0]) / 6, q[1] - (d[1] - b[1]) / 6];
+  return `C${c.map((v) => v.toFixed(1)).join(' ')} ${q.join(' ')}`;
+}).join('');
+const sewnRays = `<g id="sun-rays" fill="none" stroke="#D5AD50" stroke-width="${RAY_WIDTH}" stroke-linecap="round" stroke-linejoin="round">` +
+  `${RAYS.map((p, i) => `<path id="sun-ray-${String(i + 1).padStart(2, '0')}" d="${wavy(p)}"/>`).join('')}</g>`;
+
 // The shield: the supplied drawing's own groups, recoloured, prefixed, and fitted with a scale on each axis.
 const shieldSvg = readFileSync(join(HERE, fit.shield.source), 'utf8')
   .replace(/<(title|desc|metadata)\b[^>]*>[\s\S]*?<\/\1>/g, '')
+  // Its hairline rays give way to the sewn ones, drawn before the sun so its disc covers their roots.
+  .replace(/<path id="sun-ray-\d+"[^>]*\/>\s*/g, '')
+  .replace('<path id="sun-body"', `${sewnRays}<path id="sun-body"`)
   .replace(/\s+inkscape:[\w-]+="[^"]*"/g, '')
   .replace(/#172238/gi, NAVY)
   .replace(/#D5AD50/gi, GOLD);
@@ -133,7 +158,7 @@ const svg =
   '<desc>Navy patch with a gold merrowed edge, a circular top and a straight base: UNIVERSITY on an arc, OF, ' +
   'BRITISH COLUMBIA, the university’s arms as embroidered (open book, four wavy bars, rising sun) and PATROL. ' +
   'Measured from a 1588 × 1191 photograph of the patch (listed as “University of British Columbia patch - 1999”); ' +
-  'letter outlines are substitute faces and thread colours are approximate.</desc>' +
+  'letter outlines are substitute faces and the sun’s rays are drawn at their sewn width; thread colours are approximate.</desc>' +
   `<g data-component="patch-outline"><path d="${insetPath(fit.outline.spec, edge / 2)}" fill="${NAVY}" stroke="${GOLD}" ` +
   `stroke-width="${n(edge)}" stroke-linejoin="round"/></g>` +
   arched('UNIVERSITY', fit.captions.UNIVERSITY) +

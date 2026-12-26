@@ -132,6 +132,43 @@ export function along(f, text, { points, capHeight, fill, tracking = 0, centre, 
   return group(text, body);
 }
 
+/**
+ * One word along a polyline baseline, its letters stretched so it runs from `from` to `to`: distances
+ * along the baseline, or points, which are taken to the nearest place on it. `tracking` is the space
+ * kept between letters; `weight` thickens every stroke by that much, for letters sewn heavier than the
+ * face is cut. For lettering measured on a photograph, where each word's ends are known.
+ */
+export function fitted(f, text, { points, from, to, capHeight, fill, tracking = 0, weight = 0 }) {
+  const path = walker(points);
+  const place = (v) => {
+    if (typeof v === 'number') return v;
+    let nearest = 0;
+    let least = Infinity;
+    for (let i = 0; i <= 2000; i++) {
+      const d = (path.total * i) / 2000;
+      const p = path.at(d);
+      const away = Math.hypot(p.x - v[0], p.y - v[1]);
+      if (away < least) [least, nearest] = [away, d];
+    }
+    return nearest;
+  };
+  const [a, b] = [place(from), place(to)];
+  const gaps = tracking * ([...text].filter((c) => c !== ' ').length - 1);
+  const stretch = (b - a - gaps) / width(f, text, capHeight);
+  const word = along(f, text, { points, capHeight, fill, tracking: tracking / stretch, centre: (a + b) / 2, stretch });
+  if (!weight) return word;
+  // The stroke is drawn in font units: the letters' own scale takes it back to `weight`.
+  const units = weight / (unit(f, capHeight) * Math.sqrt(stretch));
+  return word.replace(/<path /g, `<path stroke="${fill}" stroke-width="${n(units)}" stroke-linejoin="round" `);
+}
+
+/** Points along an ellipse about (cx, cy), from one angle to another, in degrees clockwise from straight up. */
+export const ellipsePoints = (cx, cy, rx, ry, from, to, steps = 160) =>
+  Array.from({ length: steps + 1 }, (_, i) => {
+    const t = ((from + ((to - from) * i) / steps) * Math.PI) / 180;
+    return [cx + rx * Math.sin(t), cy - ry * Math.cos(t)];
+  });
+
 /** Sample quadratic Bézier segments [[x0,y0],[cx,cy],[x1,y1]] as one polyline. */
 export function sampleQuadratics(segments, steps = 48) {
   const out = [];

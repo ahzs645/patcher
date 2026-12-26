@@ -17,6 +17,7 @@ Node alone. Coordinates are in drawing units: the patch is 100 units wide and, a
 | Gold edge | A stroke 3.66 units wide along the middle of the band | The inward offset that best meets the navy field: 40.5 px |
 | UNIVERSITY | Each letter at its measured angle on an arc about the axis, scaled across to its measured width | Letter centres lie on the arc within 6.4 px (standard deviation) |
 | OF, BRITISH COLUMBIA, PATROL | Each letter, or group of touching letters (OF, I-T-I), scaled across to its measured span, on its line's measured baseline and cap height | Cap heights 5.15, 5.96 and 16.44 units |
+| Sun's rays | Eleven wavy strokes, drawn in `compose.mjs` in place of the supplied hairlines | Each ray's line and the width of its stitching |
 | Shield | `source/ubc-patrol-shield.svg`, fitted with a scale on each axis | Silhouette IoU 0.975, at 98.4 % of the drawing's height-to-width ratio |
 
 The photograph is turned 0.6° anticlockwise before measuring, which levels the patch's straight base
@@ -50,13 +51,13 @@ the thread of that colour, classified by hue:
 
 | Region | Previous gold | New gold | Previous white | New white |
 |---|---:|---:|---:|---:|
-| Whole patch | 0.283 | 0.517 | 0.061 | 0.599 |
-| Gold edge | 0.606 | 0.707 | | |
+| Whole patch | 0.280 | 0.512 | 0.062 | 0.628 |
+| Gold edge | 0.601 | 0.707 | | |
 | UNIVERSITY | 0.124 | 0.411 | | |
-| OF | 0.061 | 0.445 | | |
-| BRITISH COLUMBIA | 0.076 | 0.329 | | |
-| Shield | 0.083 | 0.315 | 0.062 | 0.599 |
-| PATROL | 0.102 | 0.362 | | |
+| OF | 0.069 | 0.445 | | |
+| BRITISH COLUMBIA | 0.075 | 0.329 | | |
+| Shield | 0.081 | 0.303 | 0.063 | 0.629 |
+| PATROL | 0.100 | 0.362 | | |
 | Silhouette | 0.968 | 0.988 | | |
 
 ![Previous and new, detail](review/details.webp)
@@ -74,8 +75,9 @@ What the overlay shows:
   drawing does fill.
 - **The supplied shield matches the embroidery closely.** Its outline overlaps the shield's silhouette at
   IoU 0.975 and is 1.6 % taller relative to its width than the stitched shield. The four white bands fall
-  within 0–5 px of the stitched ones, the book is in place, and the sun's top is 5 px high. The embroidered
-  rays are thicker than the drawn ones, which accounts for most of the shield's low gold score.
+  within 0–5 px of the stitched ones, the book is in place, and the sun's top is 5 px high. The rays
+  are drawn at their sewn width and cover their thread (gold recall 82 %). The shield is centred on the
+  patch where the sewn one sits 7 px left, which holds its gold precision down.
 - **Gold IoU is limited by letter weight.** The drawn letters are thinner than the satin stitches, so
   they cover 57–64 % of the upper lines' thread. A heavier face, or a stroke added to the captions, would
   raise that. Neither is a recovered alphabet, so this drawing leaves the weight as it is.

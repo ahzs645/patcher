@@ -32,6 +32,8 @@ Each `.webp` is its SVG rendered in Chromium, cropped to the drawing, and scaled
 These are reference-based reconstructions, not authenticated issue artwork. Colourways with no atlas entry
 are generated recolours; `orgs.json` says which.
 
+The library's Fire Control patch is now drawn in `../measured-patches`, from the patch itself. The version here is the artwork's colour specimen.
+
 The light-band, Fire Control and Wildfire Management colour specimens use the historic conifer and foothills from the atlas study `dist/assets/editable/F01-tree-light.svg`. The specimen scene step preserves the surrounding lettering and tabs.
 
 PofBC's yellow-sky oval was printed on Forest Service posters, not sewn, so it is no longer copied here;
