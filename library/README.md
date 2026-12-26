@@ -125,7 +125,9 @@ preview, quality line and limitations:
 | S01-O01 Junior Forest Warden | `supplied/junior-forest-warden/` corrects the material to metal and models the warm copper finish from source photograph S01. The alloy is unverified. |
 | S56-O23 Emergency Service / Expo 86 shield | `supplied/expo-emergency-service/`: corrected EMERGENCY and provisional SERVICE captions, a constructed shield, and the full stacked Expo logo already collected by PofBC (`compose.mjs`) |
 | S25-O01 Parks Branch elk roundel | `supplied/bc-parks-branch-elk-roundel/`: a supplied vector package, used whole |
-| S31-O01 Recreation and Conservation / Parks | `supplied/bc-parks-recreation-conservation/`: a supplied vector package, used whole |
+| S31-O01 Recreation and Conservation / Parks | `supplied/bc-parks-recreation-conservation/`: a supplied vector package, with the dogwood's black outline sewn at its real width (`compose.mjs`) |
+| MC36-O01 Conservation Officer, S29-O03 Parks hikers shield | `supplied/shoulder-shields/`: mirrored outlines, simple shapes and set type (`compose.mjs`) |
+| MC24-O01, MC25-O01, MC32-O01, MC33-O01 bullion crests | `supplied/bullion-crests/`: the arms, scrolls and frames in each crest's own colours (`compose.mjs`), from the shared arms in `supplied/provincial-arms/` |
 | S30-O04, S27-O04 scenic arch, Parks and Parks · Ranger | `supplied/bc-parks-scenic-arch/`: the atlas arch and lettering with a supplied landscape in the window (`compose.mjs`) |
 | S30-O01 BC Parks flag, rounded square | `supplied/bc-parks-flag-badge/`: PofBC's flag badge, whole (`compose.mjs`) |
 | S29-O01, S29-O02, S29-O04 Parks Branch semicircles; S30-O02 BC Parks flag semicircle; S56-O33, S56-O34 B.C.G.S. and S56-O37 BC Ferries gold arches | `supplied/bc-parks-semicircles/`: constructed geometry (a true semicircle, its field the exact inset, concentric arc lettering), with the atlas's letters or PofBC's flag badge (`compose.mjs`) |
@@ -144,7 +146,7 @@ preview, quality line and limitations:
 | S56-O36 Justice Institute / British Columbia roundel | `supplied/jibc-bridge-roundel/`: the atlas roundel with the fan-badge package's JIBC monogram in place of its schematic bridge, and JUSTICE INSTITUTE set over the top (`compose.mjs`) |
 | S56-O47 British Columbia / Police College roundel | `supplied/bc-police-college/`: a manual reconstruction from a supplied 500 × 666 photograph, with custom lower-case letter outlines and a two-colour centre emblem (`compose.py`, Python standard library only) |
 | S56-O48 Simon Fraser University / Security Services fan | `supplied/sfu-security-fan/`: the atlas fan with the university's supplied arms and its captions reset along the edges (`compose.mjs`) |
-| S56-O57 University / British Columbia / Patrol | `supplied/ubc-patrol-shield/`: measured from a 1588 × 1191 photograph of the patch (outline, edge, lettering positions), with a supplied redrawing of the embroidered arms (`review/fit_photo.py`, `compose.mjs`) |
+| S56-O57 University / British Columbia / Patrol | `supplied/ubc-patrol-shield/`: a constructed outline and set type sized from a 1588 × 1191 photograph of the patch, with a supplied redrawing of the embroidered arms and eleven even rays (`review/fit_photo.py`, `compose.mjs`) |
 | fish-culturist Fish Culturist / BC Environment | `supplied/bc-environment-fish-culturist/`: the BC Environment compact shield (MC30-O01) recoloured green and white, with the Fish Culturist heading and a sans-serif BC set from a supplied photograph (`compose.mjs`) |
 | Named outlines (56 drawings: 47 from the atlas, 9 supplied) | `supplied/outline-shapes/`: shields, rockers, flashes, tabs and title bars built from named measurements by `src/shapes.js`, applied through geometry profiles and compose scripts |
 | S56-O59 Campus Security / University of Victoria | `supplied/uvic-campus-security/`: the atlas shield with the UVic shield and its lower captions reset (`compose.mjs`) |

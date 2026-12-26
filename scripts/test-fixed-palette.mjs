@@ -50,9 +50,32 @@ try {
     assert.deepEqual(result.palette,expected);
     const blue=result.palette.indexOf('#8bb9c9');
     assert.ok(result.coverage[blue]>0.02);
-    assert.ok(result.blocks.some(b=>b.paletteIndex===blue&&b.kind==='fill'&&b.points.length>4));
+    // The blue bar is under 4 mm wide, so it is sewn as satin from edge to edge.
+    assert.ok(result.blocks.some(b=>b.paletteIndex===blue&&b.kind==='satin'&&b.points.length>4));
     assert.equal(result.clothIndex,ground==='cloth'?0:-1);
     assert.equal(result.borderColor,'#dbd9c0');
   }
-  console.log('Fixed palette regression checks passed (automatic/fixed, exact matches, edge colors, transparency, cloth and stitched blocks).');
+  // The edge takes the width of the band drawn round the patch, here 2 mm and then 4 mm.
+  const framed=(mm)=>make(w,h,(x,y)=>{const d=Math.min(x,y,w-1-x,h-1-y)-8;return d<0?null:d<mm*8?'#ffffff':'#202040';});
+  const edgeWidth=(mm,more={})=>{
+    const r=digitize({width:w,height:h,padPx:8,data:framed(mm)},{...DEFAULT_PARAMS,ground:'cloth',pxPerMm:8,...more});
+    const p=r.blocks.find(b=>b.kind==='border').points;
+    return Math.hypot(p[200]-p[202],p[201]-p[203]);
+  };
+  const narrow=edgeWidth(2),broad=edgeWidth(4);
+  assert.ok(broad-narrow>1.8,`${narrow} ${broad}`);
+  assert.ok(Math.abs(edgeWidth(4,{keepBorderWidth:true})-3.15)<0.1);
+  // An area given its own thread is sewn, even where its drawn colour is the cloth's.
+  const split=make(w,h,(x,y)=>{const d=Math.min(x,y,w-1-x,h-1-y)-8;return d<0?null:d<24||(x>116&&x<124)?'#ffffff':'#202040';});
+  const areas=digitize({width:w,height:h,padPx:8,data:split},{...DEFAULT_PARAMS,ground:'cloth',groundColor:'#202040',pxPerMm:8,areas:[{at:[0.25,0.5],color:'#884422',angle:90}]});
+  const own=areas.palette.indexOf('#884422');
+  assert.ok(own>=0&&areas.coverage[own]>0.1);
+  assert.ok(areas.blocks.some(b=>b.paletteIndex===own&&b.kind==='fill'));
+  assert.equal(areas.palette[areas.clothIndex],'#202040');
+  // Outlined, only the named colours change: the white bar inside the ring, not the cloth or the white edge.
+  const ringed=digitize({width:w,height:h,padPx:8,data:split},{...DEFAULT_PARAMS,ground:'cloth',groundColor:'#202040',pxPerMm:8,areas:[{within:[[0.3,0.2],[0.7,0.2],[0.7,0.8],[0.3,0.8]],from:['#ffffff'],color:'#884422'}]});
+  assert.ok(ringed.coverage[ringed.palette.indexOf('#884422')]>0.01);
+  assert.ok(ringed.coverage[ringed.palette.indexOf('#884422')]<ringed.coverage[ringed.palette.indexOf('#ffffff')]);
+  assert.equal(ringed.palette[ringed.clothIndex],'#202040');
+  console.log('Fixed palette regression checks passed (automatic/fixed, exact matches, edge colors, transparency, cloth and stitched blocks), edge width and area threads passed.');
 } finally { rmSync(out,{recursive:true,force:true}); }

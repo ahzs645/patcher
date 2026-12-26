@@ -8,7 +8,7 @@ import { writeExp } from './export/exp';
 import { machineStats, machineStitches } from './export/machine';
 import { buildPatchSvg } from './patchSvg';
 import { nearestThread } from './threadCharts';
-import { profileParams } from './profiles';
+import { profileOf, threadColor as sourceThread } from './profiles';
 import { createDigitizer, DEFAULT_PAD_MM } from './digitizer';
 import { LIBRARY, cardLabel, cardOf, collectionOrgs, findPatch, isCard, loadPatchSvg, orgsBySector, variantsOf, type ResolvedPatch } from './library';
 
@@ -129,10 +129,13 @@ function scheduleDigitize(delay = 200) {
   savePrefs();
 }
 
+/** What the source photograph shows about the open library patch; null for other artwork. */
+const openProfile = () => (state.source.startsWith(LIBRARY_SOURCE) ? profileOf(state.source.slice(LIBRARY_SOURCE.length)) : null);
+
 /** Library palette selection is per artwork, not a persisted global palette. */
 function artworkPaletteParams(): Partial<DigitizeParams> {
-  const profile = state.source.startsWith(LIBRARY_SOURCE) ? profileParams(state.source.slice(LIBRARY_SOURCE.length)) : {};
-  return profile.fixedPalette?.length ? profile : {};
+  const params = openProfile()?.params ?? {};
+  return params.fixedPalette?.length ? params : {};
 }
 
 async function runDigitize(id: number) {
@@ -143,11 +146,14 @@ async function runDigitize(id: number) {
     const raster = await rasterize(state.svg, state.params.widthMm, state.params.pxPerMm, PAD_MM);
     if (id !== jobId) return;
     const profile = state.useArtworkPalette ? artworkPaletteParams() : {};
+    const source = openProfile()?.params ?? {};
     const result = await digitizer.digitizeRaster(raster, {
       ...state.params,
       fixedPalette: profile.fixedPalette,
-      groundColor: profile.groundColor ?? state.params.groundColor,
-      borderColor: profile.borderColor ?? null,
+      groundColor: profile.groundColor ?? state.params.groundColor ?? source.groundColor ?? null,
+      borderColor: source.borderColor ?? null,
+      areas: source.areas,
+      fillAngles: { ...source.fillAngles, ...state.params.fillAngles },
     });
     if (id !== jobId) return;
     state.result = result;
@@ -178,8 +184,9 @@ const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r(null)))
 
 function threadColor(detected: string): string {
   if (state.overrides[detected]) return state.overrides[detected];
-  if (state.snap) return nearestThread(detected, state.chart)?.[0] ?? detected;
-  return detected;
+  const sewn = sourceThread(openProfile(), detected) ?? detected;
+  if (state.snap) return nearestThread(sewn, state.chart)?.[0] ?? sewn;
+  return sewn;
 }
 function colors(): string[] {
   return state.result ? state.result.palette.map(threadColor) : [];
@@ -210,6 +217,7 @@ function renderStitched(fast = false) {
     limit: state.simLimit ?? undefined,
     dropShadow: true,
     finish: state.finish,
+    cloth: openProfile()?.cloth,
   }, c);
   // The compare view shows the same pixels.
   const cmp = $<HTMLCanvasElement>('cmpCanvas');
@@ -1029,7 +1037,7 @@ function doExport(kind: string) {
   if (kind === 'png') {
     const c = renderTextured(r, {
       scale: Math.min(24, 6000 / Math.max(r.widthMm, r.heightMm)),
-      lightDeg: state.lightDeg, colors: colors(), borderColor: borderColor(), dropShadow: true, finish: state.finish,
+      lightDeg: state.lightDeg, colors: colors(), borderColor: borderColor(), dropShadow: true, finish: state.finish, cloth: openProfile()?.cloth,
     });
     const filename = `${fileBase()}-embroidered.png`;
     c.toBlob((b) => b && download(b, filename), 'image/png');

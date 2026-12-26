@@ -40,7 +40,10 @@ export interface DigitizeParams {
   /** Extend every row by this much into neighbouring areas so no fabric shows. */
   pullCompMm: number;
   border: BorderStyle;
+  /** Width of the edge. Where the drawing has an edge band of its own, the edge takes that width instead. */
   borderWidthMm: number;
+  /** Use borderWidthMm as given, whatever the drawing shows. */
+  keepBorderWidth?: boolean;
   /** null = pick automatically from the art's outer edge. */
   borderColor: string | null;
   /** Sew lettering (SVG <text>, or groups tagged data-live-text) raised: satin columns on top of the fill. */
@@ -62,6 +65,22 @@ export interface DigitizeParams {
    * read as water and rock; one angle rule for every colour does not.
    */
   fillAngles: Record<string, number>;
+  /**
+   * Areas sewn in another thread than their drawn colour: a mountain drawn in the colour of the cloth, say.
+   * Positions are shares of the patch's width and height from its top left corner.
+   */
+  areas?: AreaThread[];
+}
+
+export interface AreaThread {
+  /** A point well inside one area of one colour. */
+  at?: [number, number];
+  /** For a figure drawn in several pieces: an outline round it, and which drawn colours in it change. */
+  within?: [number, number][];
+  from?: string[];
+  color: string;
+  /** Fill direction in degrees; absent = automatic. */
+  angle?: number;
 }
 
 export const DEFAULT_PARAMS: DigitizeParams = {

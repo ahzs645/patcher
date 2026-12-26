@@ -9,6 +9,7 @@
 
 import raw from '../library/profiles.json';
 import { nearestIndex } from './digitize/quantize';
+import type { Cloth } from './render/textured';
 import type { DigitizeParams } from './types';
 
 export interface PatchProfile {
@@ -18,9 +19,11 @@ export interface PatchProfile {
   params?: Partial<DigitizeParams>;
   /** Thread colour corrections: the drawing's colour → the thread seen in the source. */
   threads?: Record<string, string>;
+  /** What the patch is sewn on, when it is not twill. */
+  cloth?: Cloth;
 }
 
-export const PROFILES = raw as Record<string, PatchProfile>;
+export const PROFILES = raw as unknown as Record<string, PatchProfile>;
 
 export const profileOf = (id: string): PatchProfile | null => PROFILES[id] ?? null;
 

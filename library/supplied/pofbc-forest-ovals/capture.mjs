@@ -3,15 +3,17 @@
 // with the lettering outlined, for the patch library.
 //
 //   1. In a PofBC checkout, run its dev server:  npx vite --port 5190
-//   2. node library/supplied/pofbc-forest-ovals/capture.mjs [http://localhost:5190] [path/to/PofBC]
+//   2. node library/supplied/pofbc-forest-ovals/capture.mjs [http://localhost:5190] [path/to/PofBC] [file …]
+//      (name files, such as forest-service/fire-control, to render only those)
 //
-// Each variant is rendered the way PofBC's Internal Logos view renders it (same engine, recipe
-// options, themes and colours; the Airtanker composition; the mountain lines on the single-colour
-// tree oval), in a real browser so the letters are laid out along their curves by the browser's
-// own text engine. Each letter's position and angle are then read back and the letter is drawn
-// from the same font file the page used (fontkit), so the result needs no font. Two variants set
-// wording the presets don't have, through the engine's own content fields: FIRE CONTROL on the
-// Wildfire Management ribbon, and "Ministry of Forests" on the long ministry oval.
+// PofBC draws each variant itself (src/internal/forestOval.js: the engine's recipe, options, themes and
+// colours; the Airtanker composition; the mountain lines; and the service options: the round-shouldered
+// banner, the lakeshore scene, dots and a sewn edge), in a real browser so the letters are laid out along
+// their curves by the browser's own text engine. Each letter's position and angle are then read back and
+// the letter is drawn from the same font file the page used (fontkit), so the result needs no font.
+//
+// The cloth editions, Fire Control and Wildfire Management, are PofBC's own versions, taken by id. One
+// more edition only changes the wording: "Ministry of Forests" on the long ministry oval.
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SERVER = process.argv[2] ?? 'http://localhost:5190';
 const POFBC = process.argv[3] ?? join(HERE, '../../../../PofBC');
+const ONLY = process.argv.slice(4);
 const require = createRequire(join(POFBC, 'package.json'));
 const fontkit = require('fontkit');
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
@@ -34,7 +37,7 @@ const oneInk = (foreground, background) => ({
   descriptor: foreground, strip: foreground, stripText: background,
 });
 
-/** The variants, as PofBC's forestLogos.js defines them, plus the two new wordings. */
+/** The variants, as PofBC's forestLogos.js defines them, plus one new wording. `version` is one of its own, by id. */
 export const VARIANTS = [
   { file: 'forest-service/colour', preset: 'forest-service' },
   { file: 'forest-service/black', preset: 'forest-service', theme: 'mono' },
@@ -42,9 +45,9 @@ export const VARIANTS = [
   { file: 'forest-service/reversed', preset: 'forest-service', theme: 'mono', colours: oneInk('#ffffff', '#008450') },
   { file: 'forest-service/black-gold', preset: 'forest-service', theme: 'mono', colours: oneInk('#FFCA05', '#000000') },
   { file: 'forest-service/navy-gold', preset: 'forest-service', theme: 'mono', colours: oneInk('#FFCA05', '#002950') },
-  { file: 'forest-service/wildfire-management', preset: 'wildfire-management' },
+  { file: 'forest-service/wildfire-management', version: 'wildfire-management-patch' },
   { file: 'forest-service/wildfire-management-black', preset: 'wildfire-management', theme: 'mono' },
-  { file: 'forest-service/fire-control', preset: 'wildfire-management', content: { service: 'FIRE CONTROL' } },
+  { file: 'forest-service/fire-control', version: 'fire-control-patch' },
   { file: 'forest-service/airtanker', preset: 'airtanker', composition: 'airtanker-package' },
   { file: 'forests/colour', preset: 'forests' },
   { file: 'forests/black', preset: 'forests', theme: 'mono' },
@@ -128,50 +131,16 @@ page.on('pageerror', (e) => console.error('page:', e.message));
 await page.goto(`${SERVER}/?view=internal&internal=forests`);
 await page.waitForTimeout(2000);
 
-for (const variant of VARIANTS) {
-  const captured = await page.evaluate(async (v) => {
-    const { loadLetteringRuntime } = await import('/vendor/forestoval/shared-primitives/live-lettering/src/runtime.ts');
-    const runtime = await loadLetteringRuntime();
-    const { P, E } = runtime;
-    const [kabel] = await E.ensureFonts(['kabel-black'], false);
-    const state = E.recipeState(v.preset, {
-      textFit: 'reference-calibrated',
-      treeLettering: kabel?.status === 'ready' ? 'kabel-black' : 'reference-v2',
-      autoProfile: true, separatorPlacement: 'follow-text', fanOut: true, centreInRing: true,
-    });
-    if (v.content) state.content = { ...state.content, ...v.content };
-    let result = await E.render({ ...state, ...(v.theme ? { theme: v.theme } : {}), ...(v.colours ? { colours: v.colours } : {}) });
-    if (v.composition === 'airtanker-package') {
-      const { AIRTANKER } = await import('/vendor/forestoval/shared-primitives/live-lettering/src/badges/airtanker.ts');
-      result = await AIRTANKER.compose(result, runtime, null);
-    }
-    const { svg } = result;
-    if (v.composition) {
-      const ids = new Set();
-      for (const el of svg.querySelectorAll('[id]')) { if (ids.has(el.id)) el.removeAttribute('id'); else ids.add(el.id); }
-    }
-    if (['forest-service', 'wildfire-management'].includes(v.preset) && v.theme === 'mono') {
-      // As InternalLogosView's addMountainLines: the supplied ridge and base lines behind the tree.
-      const ink = result.state.colours.ink ?? P.THEMES[result.state.theme].ink;
-      const parser = new DOMParser();
-      const source = parser.parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${E.ART.treeInner}</svg>`, 'image/svg+xml');
-      const mountain = source.querySelector('path[fill="#0091c4"]');
-      const target = [...svg.querySelectorAll('[data-layer="scene"] path, defs [data-primitive="scene-tree"] path')]
-        .find((p) => p.getAttribute('d') === mountain?.getAttribute('d'));
-      if (target) {
-        const raws = await Promise.all([
-          import('/vendor/forestoval/shared-primitives/bc-ministry-v5/scenes/tree-parts/mountain-ridge.svg?raw'),
-          import('/vendor/forestoval/shared-primitives/bc-ministry-v5/scenes/tree-parts/mountain-base.svg?raw'),
-        ]);
-        target.after(...raws.map(({ default: raw }) => {
-          const path = document.importNode(parser.parseFromString(raw, 'image/svg+xml').querySelector('path'), true);
-          path.removeAttribute('id');
-          path.setAttribute('stroke', ink);
-          path.setAttribute('data-primitive', 'mountain-line');
-          return path;
-        }));
-      }
-    }
+for (const variant of VARIANTS.filter(({ file }) => !ONLY.length || ONLY.includes(file))) {
+  const captured = await page.evaluate(async ([v, base]) => {
+    const { loadLetteringRuntime } = await import(`${base}/vendor/forestoval/shared-primitives/live-lettering/src/runtime.ts`);
+    const { drawForestOval } = await import(`${base}/src/internal/forestOval.js`);
+    const { FOREST_LOGOS, variantsFor } = await import(`${base}/src/internal/forestLogos.js`);
+    const version = v.version
+      ? FOREST_LOGOS.flatMap((logo) => variantsFor(logo).related ?? []).find(({ id }) => id === v.version)
+      : { ...v, recipe: v.preset };
+    if (!version) throw new Error(`PofBC has no version "${v.version}"`);
+    const { svg } = await drawForestOval(await loadLetteringRuntime(), version);
     svg.querySelectorAll('[data-live-text]').forEach((run) => { run.removeAttribute('tabindex'); run.removeAttribute('role'); });
     // Lay it out on the page, so the browser places every letter.
     const host = document.createElement('div');
@@ -205,7 +174,7 @@ for (const variant of VARIANTS) {
     const markup = new XMLSerializer().serializeToString(svg);
     host.remove();
     return { markup, runs };
-  }, variant);
+  }, [variant, new URL(SERVER).pathname.replace(/\/$/, '')]);
   const out = outline(captured.markup, captured.runs);
   if (/<text\b|textPath/.test(out)) throw new Error(`${variant.file}: text left in the output`);
   mkdirSync(join(HERE, dirname(variant.file)), { recursive: true });

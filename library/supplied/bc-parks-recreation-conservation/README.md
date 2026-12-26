@@ -6,6 +6,10 @@
 
 The design follows the supplied historic embroidered patch photograph. The layered arch / shoulder / frame construction and registered-component approach follow the supplied BC Parks scene package, but the proportions have been rebuilt for this Recreation and Conservation patch. The landscape scene itself is not part of this badge.
 
+## The drawing in the library
+
+`compose.mjs` takes the outlined master and draws the flower's black outline, and the centre and leaf lines, at the width they are sewn. The result, `composed/S31-O01.svg`, is what the library uses. The supplied files are unchanged.
+
 ## Included files
 
 - **Outlined SVG master** — six named top-level layers: outer edging/navy field, white interior frame, dogwood, arched header, department wording, and custom PARKS lettering.

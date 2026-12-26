@@ -42,7 +42,8 @@ cloth patches are made; `groundColor` picks another colour. The stitch count dro
 
 **Patch profiles:** `library/profiles.json` records what a source photograph shows about one patch that its drawing
 cannot: which colour is the cloth (`groundColor`), the edge (`borderColor`, `borderWidthMm`), the direction an area is
-sewn in (`fillAngles`, by colour), and thread colour corrections (`threads`). `profileParams(id)` gives the digitizing
+sewn in (`fillAngles`, by colour), an area sewn in another thread than its drawn colour (`areas`), felt instead of twill
+(`cloth`), and thread colour corrections (`threads`). `profileParams(id)` gives the digitizing
 settings and `threadColors(profile, palette)` the colours to render with. The drawings are not edited.
 
 **Fixed artwork palettes:** For flat, manually reconstructed artwork, pass `fixedPalette: ['#28316F', '#BAC0B8', '#DBD9C0', '#8BB9C9']` in the digitizer parameters or a patch profile. The supplied palette replaces automatic colour discovery and ignores `maxColors` and `colorTolerance`. Exact pixels retain their colour; blended edge pixels snap to the closest declared colour. Only used colours are returned, in declared order. The physical minimum stitch/region size still applies. Omit the palette or pass `[]` to retain automatic quantization for gradients and photographs. The standalone library viewer exposes a Preserve artwork colors switch for profiled designs. S56-O47 uses four reconstructed colours, not verified historical thread samples. `npm run test:palette` runs the focused regression checks locally.
@@ -96,6 +97,10 @@ const dst = writeDst(result, 'patch')                    // Uint8Array, Tajima .
    - raised regions (lettering, or threads set to raised) sewn last: the neighbouring fill is extended under them,
      then satin columns marched along each stroke (shortest chord through the centreline, short stitches on tight
      curves) over a centre-walk + zig-zag underlay, with a fixed-angle satin for junction corners,
-   - merrow / satin border along the traced cut edge.
-5. **Render** (`src/render/textured.ts`): pre-shaded thread sprites per stitch (ThreadText), matte finish that only
-   darkens (inkstitch realistic filter), randomised ply texture (dst-format), relief/AO from region distance, twill backing.
+   - petals, frames and other shapes up to 6.5 mm wide as satin from edge to edge; wider motifs filled across their own width,
+   - merrow / satin border, as wide as the edge band the drawing has, along the traced cut edge.
+5. **Render** (`src/render/textured.ts`): every stitch is a round thread laid into a height field. Each pixel keeps
+   the highest thread over it, its direction and where across the thread it falls, and one pass then lights the
+   lot. Threads are brightest lying across the light, satin arches between its needle holes, the merrow edge is a
+   roll with its needle bites and chain on the inside, and what stands up casts a shadow. Bare cloth is woven
+   twill, or `cloth: 'felt'`.

@@ -15,8 +15,9 @@ Node alone. Coordinates are in drawing units: the patch is 100 units wide and, a
 |---|---|---|
 | Outline | A circular top (radius 113.4 at the edge's centreline), straight sides narrowing downward, a straight base and four fillets, symmetric | Fitted to the patch's silhouette: IoU 0.992 |
 | Gold edge | A stroke 3.66 units wide along the middle of the band | The inward offset that best meets the navy field: 40.5 px |
-| UNIVERSITY | Each letter at its measured angle on an arc about the axis, scaled across to its measured width | Letter centres lie on the arc within 6.4 px (standard deviation) |
-| OF, BRITISH COLUMBIA, PATROL | Each letter, or group of touching letters (OF, I-T-I), scaled across to its measured span, on its line's measured baseline and cap height | Cap heights 5.15, 5.96 and 16.44 units |
+| UNIVERSITY | One evenly spaced line of type on an arc about the axis | The arc, cap height and length |
+| OF, BRITISH COLUMBIA, PATROL | One evenly spaced line of type each, centred on the axis | Baselines, lengths, and cap heights of 5.15, 5.96 and 16.44 units |
+| Sun's rays | One wavy ray turned to eleven even angles and mirrored, in place of the supplied hairlines | The count, and the width of the stitching |
 | Shield | `source/ubc-patrol-shield.svg`, fitted with a scale on each axis | Silhouette IoU 0.975, at 98.4 % of the drawing's height-to-width ratio |
 
 The photograph is turned 0.6° anticlockwise before measuring, which levels the patch's straight base
@@ -26,8 +27,8 @@ right, PATROL 3 px left, the shield 7.4 px left and UNIVERSITY 0.12° right. Tho
 offsets, not part of the design.
 
 The letter outlines are the atlas's caption faces from `../lettering/glyphs`: TeX Gyre Heros Regular for
-the upper lines and Roboto Condensed Bold for PATROL. They are placed letter by letter, so the spacing and
-widths are the patch's, but the letterforms and stroke weight are not a recovered embroidery alphabet.
+the upper lines and Roboto Condensed Bold for PATROL. The letterforms and stroke weight are not a recovered
+embroidery alphabet.
 The thread is heavier than Heros Regular.
 
 Colours are the atlas's navy `#162039` and gold `#c19a4f`. The supplied shield's own navy and gold are
@@ -35,6 +36,9 @@ set to those. The photograph's median thread colours (navy `#1e1f2f`, gold `#c7a
 uncalibrated and lit warm.
 
 ## Overlay analysis
+
+These figures are for the edition before the captions and rays were made even, which placed each letter where
+the thread put it. The outline, edge and shield have not changed since.
 
 `review/render_review.py` overlays both drawings on the straightened photograph and writes
 `review/measurements.json`, the figures below and `preview-S56-O57.webp`. The new drawing needs no
@@ -50,13 +54,13 @@ the thread of that colour, classified by hue:
 
 | Region | Previous gold | New gold | Previous white | New white |
 |---|---:|---:|---:|---:|
-| Whole patch | 0.283 | 0.517 | 0.061 | 0.599 |
-| Gold edge | 0.606 | 0.707 | | |
+| Whole patch | 0.280 | 0.512 | 0.062 | 0.628 |
+| Gold edge | 0.601 | 0.707 | | |
 | UNIVERSITY | 0.124 | 0.411 | | |
-| OF | 0.061 | 0.445 | | |
-| BRITISH COLUMBIA | 0.076 | 0.329 | | |
-| Shield | 0.083 | 0.315 | 0.062 | 0.599 |
-| PATROL | 0.102 | 0.362 | | |
+| OF | 0.069 | 0.445 | | |
+| BRITISH COLUMBIA | 0.075 | 0.329 | | |
+| Shield | 0.081 | 0.303 | 0.063 | 0.629 |
+| PATROL | 0.100 | 0.362 | | |
 | Silhouette | 0.968 | 0.988 | | |
 
 ![Previous and new, detail](review/details.webp)
@@ -74,8 +78,9 @@ What the overlay shows:
   drawing does fill.
 - **The supplied shield matches the embroidery closely.** Its outline overlaps the shield's silhouette at
   IoU 0.975 and is 1.6 % taller relative to its width than the stitched shield. The four white bands fall
-  within 0–5 px of the stitched ones, the book is in place, and the sun's top is 5 px high. The embroidered
-  rays are thicker than the drawn ones, which accounts for most of the shield's low gold score.
+  within 0–5 px of the stitched ones, the book is in place, and the sun's top is 5 px high. The rays
+  are drawn at their sewn width and cover their thread (gold recall 82 %). The shield is centred on the
+  patch where the sewn one sits 7 px left, which holds its gold precision down.
 - **Gold IoU is limited by letter weight.** The drawn letters are thinner than the satin stitches, so
   they cover 57–64 % of the upper lines' thread. A heavier face, or a stroke added to the captions, would
   raise that. Neither is a recovered alphabet, so this drawing leaves the weight as it is.

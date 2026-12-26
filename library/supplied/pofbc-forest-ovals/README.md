@@ -15,7 +15,7 @@ To rebuild, from the Patcher root:
 
 ```bash
 # capture.mjs: in a PofBC checkout, run `npx vite --port 5190`, then
-node library/supplied/pofbc-forest-ovals/capture.mjs http://localhost:5190 ../PofBC
+node library/supplied/pofbc-forest-ovals/capture.mjs http://localhost:5190 ../PofBC   # add file names to render only those
 node library/supplied/pofbc-forest-ovals/drawings.mjs ../PofBC
 python library/supplied/pofbc-forest-ovals/fit-specimen-scenes.py
 npm run library:import
@@ -32,7 +32,23 @@ Each `.webp` is its SVG rendered in Chromium, cropped to the drawing, and scaled
 These are reference-based reconstructions, not authenticated issue artwork. Colourways with no atlas entry
 are generated recolours; `orgs.json` says which.
 
-The light-band, Fire Control and Wildfire Management colour specimens use the historic conifer and foothills from the atlas study `dist/assets/editable/F01-tree-light.svg`. The specimen scene step preserves the surrounding lettering and tabs.
+## Service editions
+
+Fire Control and Wildfire Management are one drawing with different wording. They are versions in PofBC's
+`src/internal/forestLogos.js`, drawn by `src/internal/forestOval.js` from options any version can take:
+
+| Option | What it does |
+|---|---|
+| `banner: 'rocker'` | The service banner concentric with the oval, with round shoulders, in place of the square-cut ribbon |
+| `scene: 'lakeshore'` | The oval's own tree, hills and treeline over golden brush, a lake and its bank |
+| `marks: 'dots'` | Round marks between the upper and lower words |
+| `edge: 10` | A sewn edge around the oval and its banner together |
+| `content`, `roles`, `colours` | The wording, its typeface and size, and the threads |
+
+For another service's patch, add a version there with its wording, then capture it here.
+
+The light-band green-and-gold oval uses the historic conifer and foothills from the atlas study
+`dist/assets/editable/F01-tree-light.svg` (`fit-specimen-scenes.py`).
 
 PofBC's yellow-sky oval was printed on Forest Service posters, not sewn, so it is no longer copied here;
 its atlas photographs (S04, S05, S54) are excluded in `orgs.json`, and PofBC keeps the oval in Internal Logos.

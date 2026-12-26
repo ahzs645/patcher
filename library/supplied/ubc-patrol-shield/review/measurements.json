@@ -22,72 +22,72 @@
  "previous": {
   "svg": "review/previous-S56-O57.svg",
   "fit": {
-   "sx": 16.661080627557016,
-   "sy": 18.310039976889406,
-   "tx": 93.22335320362065,
-   "ty": 3.477570653484557
+   "sx": 16.64434840397753,
+   "sy": 18.31083075077309,
+   "tx": 93.05605900502295,
+   "ty": 3.643337020892287
   },
   "scores": {
    "whole patch": {
     "gold": {
-     "iou": 0.283,
-     "recall": 0.528,
-     "precision": 0.379
+     "iou": 0.28,
+     "recall": 0.525,
+     "precision": 0.376
     },
     "white": {
-     "iou": 0.061,
-     "recall": 0.087,
-     "precision": 0.17
+     "iou": 0.062,
+     "recall": 0.088,
+     "precision": 0.172
     }
    },
    "gold edge": {
     "gold": {
-     "iou": 0.606,
-     "recall": 0.783,
-     "precision": 0.729
+     "iou": 0.601,
+     "recall": 0.778,
+     "precision": 0.725
     }
    },
    "UNIVERSITY": {
     "gold": {
      "iou": 0.124,
      "recall": 0.225,
-     "precision": 0.217
+     "precision": 0.216
     }
    },
    "OF": {
     "gold": {
-     "iou": 0.061,
-     "recall": 0.169,
-     "precision": 0.087
+     "iou": 0.069,
+     "recall": 0.193,
+     "precision": 0.098
     }
    },
    "BRITISH COLUMBIA": {
     "gold": {
-     "iou": 0.076,
-     "recall": 0.11,
-     "precision": 0.193
+     "iou": 0.075,
+     "recall": 0.109,
+     "precision": 0.191
     }
    },
    "shield": {
     "gold": {
-     "iou": 0.083,
-     "recall": 0.198,
-     "precision": 0.125
+     "iou": 0.081,
+     "recall": 0.192,
+     "precision": 0.122
     },
     "white": {
-     "iou": 0.062,
+     "iou": 0.063,
      "recall": 0.088,
-     "precision": 0.177
+     "precision": 0.179
     }
    },
    "PATROL": {
     "gold": {
-     "iou": 0.102,
-     "recall": 0.271,
-     "precision": 0.14
+     "iou": 0.1,
+     "recall": 0.268,
+     "precision": 0.138
     }
    },
-   "silhouette IoU": 0.968
+   "silhouette IoU": 0.9679
   }
  },
  "new": {
@@ -95,14 +95,14 @@
   "scores": {
    "whole patch": {
     "gold": {
-     "iou": 0.517,
-     "recall": 0.86,
-     "precision": 0.565
+     "iou": 0.512,
+     "recall": 0.865,
+     "precision": 0.556
     },
     "white": {
-     "iou": 0.599,
-     "recall": 0.793,
-     "precision": 0.71
+     "iou": 0.628,
+     "recall": 0.79,
+     "precision": 0.754
     }
    },
    "gold edge": {
@@ -135,14 +135,14 @@
    },
    "shield": {
     "gold": {
-     "iou": 0.315,
-     "recall": 0.782,
-     "precision": 0.346
+     "iou": 0.303,
+     "recall": 0.818,
+     "precision": 0.325
     },
     "white": {
-     "iou": 0.599,
-     "recall": 0.794,
-     "precision": 0.71
+     "iou": 0.629,
+     "recall": 0.791,
+     "precision": 0.754
     }
    },
    "PATROL": {
