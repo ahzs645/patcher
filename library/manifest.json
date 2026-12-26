@@ -550,7 +550,7 @@
      "label": "Forest Service / British Columbia — tree oval · Fire Control",
      "collection": "patches",
      "medium": "Cloth patch",
-     "quality": "PofBC Forest Oval artwork",
+     "quality": "Measured from the patch",
      "family": "forest-tree-fire-control",
      "affiliation": "Forestry",
      "svg": "bc-forest-service/FO-fire-control.svg",
@@ -565,7 +565,7 @@
       }
      ],
      "merged": [],
-     "limitations": "Rendered from PofBC's Forest Oval artwork (Internal Logos → Forests) by capture.mjs: the vendored Forest Oval engine's own recipe, theme and colours, laid out in a browser and with every letter outlined from the font the page used, so no font is needed. Forest Oval is itself a reference-based reconstruction, not authenticated issue artwork; typeface, thread colours and fine detail are interpreted. The Fire Control patch as sewn: its rocker, conifer, hills, reeds and water are measured from R11 and drawn upright and symmetric, not rendered from the Forest Oval artwork. The letter outlines are a substitute face.",
+     "limitations": "The rocker, conifer, hills, reeds and water are measured from the patch and drawn upright and symmetric. The letter outlines are a substitute face; thread colours are approximate.",
      "supplied": {
       "svg": "supplied/measured-patches/composed/FO-fire-control.svg"
      },

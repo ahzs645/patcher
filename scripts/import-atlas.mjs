@@ -261,7 +261,8 @@ async function main() {
         label: variant.label ?? `${group.label} · ${variant.name}`,
         collection,
         medium: variant.medium ?? group.medium ?? like?.medium ?? null,
-        quality: group.quality,
+        // A variant drawn from its own patch says so, in place of what its group's artwork says.
+        quality: variant.quality ?? group.quality,
         family: like?.family ?? null,
         affiliation: like?.affiliation ?? null,
         svg: `${org.id}/${variant.id}.svg`,
@@ -271,7 +272,7 @@ async function main() {
         sourceUrl: own[0]?.originalSourceUrl ?? null,
         sightings: sightingsOf(occurrences),
         merged: [],
-        limitations: [group.limitations, variant.note].filter(Boolean).join(' ') || null,
+        limitations: [variant.limitations ?? group.limitations, variant.note].filter(Boolean).join(' ') || null,
         supplied: { svg: variant.svg },
         absorbs: variant.atlas ?? [],
       });
