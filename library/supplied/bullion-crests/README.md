@@ -6,7 +6,8 @@ gold. Here each has the scarlet, green, blue and silver that are worked into it.
 
 `compose.mjs` places the parts of `../provincial-arms` over the boxes they fill on each crest, and draws
 the scrolls, frames and lettering. The two branch crests share one function and differ in their colours,
-cloth and bottom scroll. Drawing units are pixels of the photograph crop.
+cloth and bottom scroll. Their scrolls are bands between two arcs, drawn once and mirrored, and every
+caption is one evenly spaced line of type centred on its baseline.
 
 - The arms are the clean reconstruction, not a trace of the hand-laid wire, so the animals stand a little
   differently from the ones on any single crest.

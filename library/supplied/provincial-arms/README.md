@@ -12,4 +12,4 @@ positions instead of having its own copy of the drawing.
 `research/identity/arms-variants-2026-11-14/reference/`, copied unchanged. It is a reconstruction, not
 an official drawing.
 
-Used by `../bullion-crests` and `../measured-patches`.
+Used by `../bullion-crests` and `../shoulder-shields`.

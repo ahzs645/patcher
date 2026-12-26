@@ -96,8 +96,12 @@
     "threads": {"#162039": "#162039", "#c19a4f": "#d9ab4c", "#ffffff": "#f3f1eb"}
   },
   "FO-fire-control": {
-    "evidence": "The drawing carries the thread colours, measured from the R11-O01 photograph.",
-    "params": {"fixedPalette": ["#1f5a40", "#ece7d8", "#6aa3d0", "#5cb850", "#e3d02c", "#3040a8", "#4c3122", "#174330"]}
+    "evidence": "The drawing carries the thread colours, read from the R11-O01 photograph.",
+    "params": {"fixedPalette": ["#1f5a40", "#ece7d8", "#6da9d4", "#5cb850", "#e3d02c", "#3040a8", "#4c3122"]}
+  },
+  "FO-wildfire-management": {
+    "evidence": "The Fire Control threads on white, as in the R21-O01 photograph.",
+    "params": {"fixedPalette": ["#1f5a40", "#ffffff", "#6da9d4", "#5cb850", "#e3d02c", "#3040a8", "#4c3122"]}
   },
   "FSP-no-backing": {
     "evidence": "Thread colours measured from the S26-O01 photograph.",

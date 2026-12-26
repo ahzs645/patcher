@@ -15,9 +15,9 @@ Node alone. Coordinates are in drawing units: the patch is 100 units wide and, a
 |---|---|---|
 | Outline | A circular top (radius 113.4 at the edge's centreline), straight sides narrowing downward, a straight base and four fillets, symmetric | Fitted to the patch's silhouette: IoU 0.992 |
 | Gold edge | A stroke 3.66 units wide along the middle of the band | The inward offset that best meets the navy field: 40.5 px |
-| UNIVERSITY | Each letter at its measured angle on an arc about the axis, scaled across to its measured width | Letter centres lie on the arc within 6.4 px (standard deviation) |
-| OF, BRITISH COLUMBIA, PATROL | Each letter, or group of touching letters (OF, I-T-I), scaled across to its measured span, on its line's measured baseline and cap height | Cap heights 5.15, 5.96 and 16.44 units |
-| Sun's rays | Eleven wavy strokes, drawn in `compose.mjs` in place of the supplied hairlines | Each ray's line and the width of its stitching |
+| UNIVERSITY | One evenly spaced line of type on an arc about the axis | The arc, cap height and length |
+| OF, BRITISH COLUMBIA, PATROL | One evenly spaced line of type each, centred on the axis | Baselines, lengths, and cap heights of 5.15, 5.96 and 16.44 units |
+| Sun's rays | One wavy ray turned to eleven even angles and mirrored, in place of the supplied hairlines | The count, and the width of the stitching |
 | Shield | `source/ubc-patrol-shield.svg`, fitted with a scale on each axis | Silhouette IoU 0.975, at 98.4 % of the drawing's height-to-width ratio |
 
 The photograph is turned 0.6° anticlockwise before measuring, which levels the patch's straight base
@@ -27,8 +27,8 @@ right, PATROL 3 px left, the shield 7.4 px left and UNIVERSITY 0.12° right. Tho
 offsets, not part of the design.
 
 The letter outlines are the atlas's caption faces from `../lettering/glyphs`: TeX Gyre Heros Regular for
-the upper lines and Roboto Condensed Bold for PATROL. They are placed letter by letter, so the spacing and
-widths are the patch's, but the letterforms and stroke weight are not a recovered embroidery alphabet.
+the upper lines and Roboto Condensed Bold for PATROL. The letterforms and stroke weight are not a recovered
+embroidery alphabet.
 The thread is heavier than Heros Regular.
 
 Colours are the atlas's navy `#162039` and gold `#c19a4f`. The supplied shield's own navy and gold are
@@ -36,6 +36,9 @@ set to those. The photograph's median thread colours (navy `#1e1f2f`, gold `#c7a
 uncalibrated and lit warm.
 
 ## Overlay analysis
+
+These figures are for the edition before the captions and rays were made even, which placed each letter where
+the thread put it. The outline, edge and shield have not changed since.
 
 `review/render_review.py` overlays both drawings on the straightened photograph and writes
 `review/measurements.json`, the figures below and `preview-S56-O57.webp`. The new drawing needs no
