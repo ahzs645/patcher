@@ -125,6 +125,8 @@ const GOLD = '#c09c60', SHADE = '#86693a', RED = '#cf2a2c', SILVER = '#dfe0e6', 
   patch('MC32-O01', 341, 409, 'Conservation Officer — earlier arms blazer crest',
     'Black cloth with the province’s arms of 1906 in gold bullion inside a rope frame: a scarlet and pearl crown, the flag in full colour, a blue line of water and a gold sun on a white shield, and SINE on blue.',
     path('M0 0H341V409H0Z', CLOTH) +
+    // The arms and their frame are one component, so PofBC can set another mark between the captions.
+    '<g data-component="crest">' +
     frame(165.5, 192.5, 145, 148, 3.1, GOLD, 19) +
     // The motto: two dark panels edged in gold wire, and a blue one between them.
     wired('M53 266Q86 270 121 268L122 288Q86 288 54 286Z', CLOTH, GOLD, 2) + wired('M215 270Q246 270 278 269L277 289Q246 290 215 290Z', CLOTH, GOLD, 2) +
@@ -142,6 +144,7 @@ const GOLD = '#c09c60', SHADE = '#86693a', RED = '#cf2a2c', SILVER = '#dfe0e6', 
     arms.part('crown', { box: [115, 122, 215, 190], paint: { ink: SHADE, gold: GOLD, red: RED, paper: SILVER, blue: BLUE } }) +
     arms.part('stag', { box: [40, 106, 126, 283], paint: { ink: SHADE, paper: GOLD } }) +
     arms.part('ram', { box: [206, 133, 290, 285], paint: { ink: SHADE, paper: GOLD } }) +
+    '</g>' +
     say('CONSERVATION', fitted(thin, 'CONSERVATION', { ...wire, points: flat(28, 22), from: 23, to: 194 })) +
     say('OFFICER', fitted(thin, 'OFFICER', { ...wire, points: flat(28, 20), from: 205, to: 302 })) +
     say('BRITISH', fitted(thin, 'BRITISH', { ...wire, capHeight: 15, points: flat(377, 368), from: 85, to: 150 })) +

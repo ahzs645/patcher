@@ -17,8 +17,8 @@
   "absorbed": 24,
   "orgs": 23,
   "unsorted": 0,
-  "sourceBytes": 28422072,
-  "storedBytes": 8751688,
+  "sourceBytes": 28422102,
+  "storedBytes": 8751718,
   "sharedBlocks": 49,
   "sharedPaths": 328
  },
@@ -3310,8 +3310,8 @@
      "affiliation": "Conservation",
      "svg": "conservation-officer-service/MC32-O01.svg",
      "preview": "conservation-officer-service/previews/MC32-O01.webp",
-     "sha256": "7adeff53825469730cce22403161726fb1c83e54bfbdd0407fe9d53410dd38ad",
-     "bytes": 166465,
+     "sha256": "9603e2ec3e614a5c1f0cebf35a42b9732b980040f841d59a58f1ad46469edf45",
+     "bytes": 166495,
      "sourceUrl": "https://moosecop.net/History/BC_Blazer01.jpg",
      "sightings": [
       {
