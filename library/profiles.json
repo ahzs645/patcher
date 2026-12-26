@@ -12,36 +12,215 @@
     "params": {"ground": "cloth", "groundColor": "#2e2a3a", "border": "merrow", "borderColor": "#e4e0db", "borderWidthMm": 1.7}
   },
   "S31-O01": {
-    "evidence": "Scan of the patch (moosecop.net, BC Parks display, Parks_002): slate-green twill ground, plain gold satin lettering, white merrow edge.",
-    "params": { "groundColor": "#102338", "borderColor": "#f4f2ec" },
-    "threads": { "#102338": "#364548", "#7f7236": "#e9be36", "#b09536": "#e9be36" }
+    "evidence": "Scan of the patch (moosecop.net, BC Parks display, Parks_002): slate-green twill ground, plain gold satin lettering, white merrow edge. Thread colours measured from the S31-O01 photograph.",
+    "params": {"groundColor": "#102338", "borderColor": "#f4f2ec"},
+    "threads": {"#102338": "#102338", "#ffffff": "#f3f1eb", "#e9be36": "#f5bc3c", "#97c969": "#add981", "#425260": "#3d4a57", "#7f7236": "#8d6b25", "#b09536": "#e2b552"}
   },
   "S25-O05": {
-    "evidence": "Scan of the patch (moosecop.net, BC Parks display, Parks_008): dark brown twill ground, white satin lettering and crest, white merrow edge.",
-    "params": { "groundColor": "#242130", "borderColor": "#f4f2ec" },
-    "threads": { "#242130": "#2a201e", "#bebbc0": "#f1eef0", "#89858e": "#f1eef0", "#5a5763": "#f1eef0" }
+    "evidence": "Scan of the patch (moosecop.net, BC Parks display, Parks_008): dark brown twill ground, white satin lettering and crest, white merrow edge. Thread colours measured from the S25-O05 photograph.",
+    "params": {"groundColor": "#242130", "borderColor": "#f4f2ec"},
+    "threads": {"#242130": "#110b16", "#f1eef0": "#dce4fb", "#bebbc0": "#dce4fb", "#89868f": "#9299b1", "#5a5762": "#6a718e"}
   },
   "S30-O04": {
-    "evidence": "Scan of the patch (moosecop.net, BC Parks display, Parks_013): dark olive twill ground, white merrow edge, periwinkle sky and water sewn in level rows.",
-    "params": { "groundColor": "#1b2b2a", "borderColor": "#f4f2ec", "fillAngles": { "#559feb": 0, "#f1eef0": 90 } },
-    "threads": { "#1b2b2a": "#363226", "#559feb": "#6e84b5", "#b6b9bb": "#f1eef0" }
+    "evidence": "Scan of the patch (moosecop.net, BC Parks display, Parks_013): dark olive twill ground, white merrow edge, periwinkle sky and water sewn in level rows. Thread colours measured from the S30-O04 photograph. The mountains are sewn in violet blue, upright.",
+    "params": {"groundColor": "#1b2b2a", "borderColor": "#f4f2ec", "fillAngles": {"#559feb": 0, "#f1eef0": 90}, "areas": [{"at": [0.4, 0.42], "color": "#4b4a7c", "angle": 90}]},
+    "threads": {"#1b2b2a": "#1b2b2a", "#f1eef0": "#f1eef0", "#e1bc59": "#edb548", "#559feb": "#519ed3", "#67b743": "#249c27", "#197b31": "#249c27", "#5d7a4f": "#29826c", "#b3b6b7": "#f3f1eb"}
   },
   "S27-O04": {
-    "evidence": "Source photograph S27-O04 (PofBC patch review crop): the scenic arch with a Ranger panel; white merrow edge, sky and water sewn in level rows. Ground colour is taken from the scan of the same design without the panel (S30-O04).",
-    "params": { "groundColor": "#1a2b29", "borderColor": "#f4f2ec", "fillAngles": { "#559feb": 0 } },
-    "threads": { "#1a2b29": "#363226", "#b6b9bb": "#f1eef0" }
+    "evidence": "Source photograph S27-O04 (PofBC patch review crop): the scenic arch with a Ranger panel; white merrow edge, sky and water sewn in level rows. Ground colour is taken from the scan of the same design without the panel (S30-O04). The mountains are sewn in blue, upright.",
+    "params": {"groundColor": "#1a2b29", "borderColor": "#f4f2ec", "fillAngles": {"#559feb": 0}, "areas": [{"at": [0.4, 0.38], "color": "#3f4585", "angle": 90}]},
+    "threads": {"#1b2b2a": "#1b2b2a", "#f1eef0": "#f1eef0", "#e1bc59": "#edb548", "#559feb": "#519ed3", "#67b743": "#249c27", "#197b31": "#249c27", "#5d7a4f": "#29826c", "#b3b6b7": "#f3f1eb"}
   },
   "S25-O01": {
     "evidence": "Source photograph S25-O01 (PofBC patch review crop): white twill ground showing in the scene, brown band and elk embroidered, white merrow edge.",
-    "params": { "groundColor": "#ffffff", "borderColor": "#f4f2ec" }
+    "params": {"groundColor": "#ffffff", "borderColor": "#f4f2ec"}
   },
   "S25-O02": {
     "evidence": "Source photograph S25-O02 (PofBC patch review crop): dark brown twill ground, white satin lettering, white merrow edge.",
-    "params": { "groundColor": "#242130", "borderColor": "#f4f2ec" },
-    "threads": { "#242130": "#2a201e", "#7d7a83": "#f1eef0", "#a5a2a8": "#f1eef0" }
+    "params": {"groundColor": "#242130", "borderColor": "#f4f2ec"},
+    "threads": {"#242130": "#2a201e", "#7d7a83": "#f1eef0", "#a5a2a8": "#f1eef0"}
   },
   "S56-O47": {
     "evidence": "Manual Police College reconstruction: preserve its four intentional artwork colors. Navy twill and ivory edge are simulation settings, not measured thread or construction evidence.",
-    "params": { "fixedPalette": ["#28316F", "#BAC0B8", "#DBD9C0", "#8BB9C9"], "groundColor": "#28316f", "borderColor": "#dbd9c0" }
+    "params": {"fixedPalette": ["#28316F", "#BAC0B8", "#DBD9C0", "#8BB9C9"], "groundColor": "#28316f", "borderColor": "#dbd9c0"}
+  },
+  "FO-airtanker": {
+    "evidence": "Thread colours measured from the airtanker-cloth-registered photograph.",
+    "threads": {"#002950": "#1e1b27", "#ffecc0": "#f0ddb9", "#ffca05": "#eed472", "#eb011b": "#8d2e26", "#bfbba4": "#f0ddb9", "#3f596c": "#1e1b27", "#808a88": "#2b1d11", "#7e782a": "#a7945b", "#caa814": "#eed472"}
+  },
+  "FO-long-ministry-wildfire": {
+    "evidence": "Thread colours measured from the S43-O01 photograph.",
+    "threads": {"#ffffff": "#f3f1eb", "#70c6ea": "#a3cbdc", "#000000": "#121212", "#15864a": "#1c7a4c", "#185192": "#23296e", "#478cca": "#83b3cc", "#94cfab": "#94b89f", "#5f4b3e": "#4a352a"}
+  },
+  "S48-O01": {
+    "evidence": "Thread colours measured from the S48-O01 photograph.",
+    "threads": {"#e6dcb0": "#e6dcb0", "#60a779": "#56985e", "#315b36": "#526743", "#111b12": "#111b12"}
+  },
+  "FSP-cream-backing": {
+    "evidence": "Thread colours measured from the R19-O01 photograph.",
+    "threads": {"#203e2c": "#3a5538", "#e9dfc5": "#f3f1eb", "#a9a8b8": "#a0a7c1", "#d2b253": "#e1c96b", "#3f6943": "#578467", "#544666": "#9596cb", "#aa9749": "#c9c789"}
+  },
+  "S25-O03": {
+    "evidence": "Thread colours measured from the S25-O03 photograph.",
+    "threads": {"#242130": "#242130", "#f1eef0": "#dee3f6", "#585460": "#454457", "#bfbcc1": "#dee3f6", "#7d7a84": "#9397aa"}
+  },
+  "S30-O03": {
+    "evidence": "Thread colours measured from the S30-O03 photograph.",
+    "threads": {"#242130": "#140a17", "#f1eef0": "#e6e9fd", "#8a878f": "#84859a", "#bebbc0": "#d4d9f7", "#585561": "#3f3c53"}
+  },
+  "MC27-O01": {
+    "evidence": "Thread colours measured from the MC27-O01 photograph.",
+    "threads": {"#17243a": "#4a4561", "#e3e0d8": "#f3f8fa", "#b0b1b0": "#c7ccce", "#4b5462": "#494a59", "#7d8289": "#767a7f"}
+  },
+  "MC34-O01": {
+    "evidence": "Thread colours measured from the MC34-O01 photograph.",
+    "threads": {"#252333": "#252333", "#e8e5dc": "#f3f1eb", "#c99732": "#d9b987", "#090809": "#211d2c", "#d10101": "#e64745", "#fac700": "#d9b987", "#01257d": "#6661aa", "#b7b5b5": "#f3f1eb", "#848285": "#abaaaa", "#a07928": "#d9b987"}
+  },
+  "MC40-O01": {
+    "evidence": "Thread colours measured from the MC40-O01 photograph.",
+    "threads": {"#252333": "#252333", "#c8ab59": "#be9b71", "#0f5ca9": "#414262", "#fefdfc": "#e3e2eb", "#08090a": "#262229", "#bd8d33": "#be9b71", "#ca272b": "#b2513a"}
+  },
+  "MC09-O01": {
+    "evidence": "Thread colours measured from the MC09-O01 photograph. Felt with a plain cut edge.",
+    "cloth": "felt",
+    "params": {"ground": "cloth", "border": "none"},
+    "threads": {"#183e29": "#263f25", "#d5b651": "#d5b651", "#948d43": "#ada44e", "#546435": "#344219"}
+  },
+  "MC20-O01": {
+    "evidence": "Thread colours measured from the MC20-O01 photograph.",
+    "threads": {"#65a8ad": "#65a8ad", "#cab063": "#c0a760", "#97ac88": "#9fab7f"}
+  },
+  "S56-O57": {
+    "evidence": "Thread colours measured from the SUPPLIED-UBC-1999 photograph.",
+    "threads": {"#162039": "#162039", "#c19a4f": "#d9ab4c", "#ffffff": "#f3f1eb", "#917848": "#b28f5d", "#584f41": "#634b32"}
+  },
+  "FO-fire-control": {
+    "evidence": "Thread colours measured from the R11-O01 photograph.",
+    "threads": {"#ffffff": "#f3f1eb", "#83bed3": "#6d9cc4", "#222020": "#2c5a40", "#294e41": "#2c5a40", "#7da653": "#819b3d", "#b8c865": "#c3d34d"}
+  },
+  "FSP-no-backing": {
+    "evidence": "Thread colours measured from the S26-O01 photograph.",
+    "threads": {"#203e2c": "#1e4d44", "#a9a8b8": "#c2c9e6", "#d2b253": "#e9c976", "#3f6943": "#449286", "#544666": "#525284", "#aa9749": "#e9c976"}
+  },
+  "S29-O04": {
+    "evidence": "Thread colours measured from the S29-O04 photograph.",
+    "threads": {"#30382e": "#464744", "#e9c858": "#fce67f", "#5e5c38": "#6d5d2e", "#bda54d": "#ddbd59", "#8d8042": "#b8a568"}
+  },
+  "MC28-O01": {
+    "evidence": "Thread colours measured from the MC28-O01 photograph.",
+    "threads": {"#18233a": "#3c3653", "#ebe9de": "#f4f8fd", "#b5b6b4": "#cdd3d6", "#81868c": "#aaa9b4", "#4c5462": "#4a465b"}
+  },
+  "MC36-O01": {
+    "evidence": "Thread colours measured from the MC36-O01 photograph. The stag is sewn in tan, not the gold of its antlers.",
+    "params": {"areas": [{"at": [0.344, 0.43], "color": "#b48f74"}]},
+    "threads": {"#131925": "#282430", "#c8ab59": "#f5d05c", "#fefefe": "#f3f1eb", "#d20000": "#ae2f35", "#fbc800": "#f5d05c", "#01257d": "#4b4276", "#00ca00": "#357a4c", "#b7b8ba": "#f3f1eb", "#d7ac01": "#f5d05c", "#9d7627": "#cc9c31", "#e3e3e3": "#f3f1eb"}
+  },
+  "MC05-O01": {
+    "evidence": "Thread colours measured from the MC05-O01 photograph. Felt with a plain cut edge.",
+    "cloth": "felt",
+    "params": {"ground": "cloth", "border": "none"},
+    "threads": {"#16462c": "#1f3e20", "#d3ac52": "#deb458", "#a69448": "#b2a053", "#74793e": "#616024"}
+  },
+  "MC09-O02": {
+    "evidence": "Thread colours measured from the MC09-O02 photograph. Felt with a plain cut edge.",
+    "cloth": "felt",
+    "params": {"ground": "cloth", "border": "none"},
+    "threads": {"#183e29": "#314b30", "#d5b651": "#e2c24c", "#767a3c": "#4a5318", "#a99a47": "#a99a47", "#475c32": "#385633"}
+  },
+  "MC17-O01": {
+    "evidence": "Thread colours measured from the MC17-O01 photograph.",
+    "threads": {"#21654e": "#31634b", "#d0bc5b": "#dece61", "#7a9154": "#7a9154"}
+  },
+  "MC22-O01": {
+    "evidence": "Thread colours measured from the MC22-O01 photograph.",
+    "threads": {"#33765b": "#4f7d5d", "#c7945c": "#d59b5e", "#7b845b": "#4f7d5d"}
+  },
+  "S49-O02": {
+    "evidence": "Thread colours measured from the S49-O02 photograph.",
+    "threads": {"#241d16": "#19100e", "#e7e0c7": "#e7e0c7", "#847d6d": "#96877c", "#544c41": "#605248", "#b5ae9a": "#ad9f93"}
+  },
+  "S29-O01": {
+    "evidence": "Thread colours measured from the S29-O01 photograph.",
+    "threads": {"#dfb670": "#e9ba7c", "#232b3d": "#232b3d", "#b19363": "#e9ba7c", "#807056": "#a3876d", "#4e4b48": "#4b4753"}
+  },
+  "S30-O01": {
+    "evidence": "Thread colours measured from the S30-O01 photograph.",
+    "threads": {"#ebeaf4": "#f3f1eb", "#164b47": "#27483c", "#497170": "#757b67"}
+  },
+  "MC29-O01": {
+    "evidence": "Thread colours measured from the MC29-O01 photograph.",
+    "threads": {"#18243a": "#3c3b52", "#e4e3da": "#f3f9fd", "#b2b5b3": "#c3c7ce", "#4b5462": "#404954", "#7c8288": "#91979e"}
+  },
+  "MC32-O01": {
+    "evidence": "Thread colours measured from the MC32-O01 photograph.",
+    "threads": {"#17131b": "#17131b", "#c7aa58": "#ba9f89", "#423829": "#423829", "#6d5d39": "#7d634f", "#9f874a": "#7d634f"}
+  },
+  "MC39-O01": {
+    "evidence": "Thread colours measured from the MC39-O01 photograph.",
+    "threads": {"#252333": "#3f3435", "#514576": "#555172", "#eae6dc": "#d1d0d7", "#0f5ca9": "#555172", "#08090a": "#3f3435", "#d6a832": "#b79f65", "#bb8b34": "#b79f65", "#ca272b": "#a44b2c"}
+  },
+  "MC41-O01": {
+    "evidence": "Thread colours measured from the MC41-O01 photograph.",
+    "threads": {"#252333": "#252333", "#fefefc": "#e8e8f1", "#0f5ca8": "#38395d", "#e9e1d3": "#e8e8f1", "#080909": "#28242e", "#d7a82f": "#9e7e59", "#bb8b32": "#9e7e59", "#ca272b": "#af4836", "#174c2b": "#3a4943", "#cac4b5": "#e8e8f1"}
+  },
+  "MC06-O01": {
+    "evidence": "Thread colours measured from the MC06-O01 photograph. Felt with a plain cut edge.",
+    "cloth": "felt",
+    "params": {"ground": "cloth", "border": "none"},
+    "threads": {"#183e29": "#254728", "#d5b751": "#ecc865", "#465b32": "#254728", "#a69846": "#c0a953", "#72773b": "#908a43"}
+  },
+  "MC18-O01": {
+    "evidence": "Thread colours measured from the MC18-O01 photograph.",
+    "threads": {"#16212e": "#26313a", "#c4ad5f": "#b2a04f", "#44463c": "#2d3a32", "#9c8d54": "#aea86e", "#706a48": "#493f23"}
+  },
+  "MC23-O01": {
+    "evidence": "Thread colours measured from the MC23-O01 photograph.",
+    "threads": {"#81b68b": "#99b97a", "#a98c52": "#a98c52", "#326c3c": "#6a925f"}
+  },
+  "UP01-O01": {
+    "evidence": "Thread colours measured from the UP01-O01 photograph.",
+    "threads": {"#090c10": "#18171a", "#eeeef0": "#eeeef0", "#e8bc19": "#d0ab1a", "#b09016": "#d0ab1a", "#403811": "#765514"}
+  },
+  "S25-O06": {
+    "evidence": "Thread colours measured from the S25-O06 photograph.",
+    "threads": {"#242130": "#242130", "#f1eef0": "#edf3fe", "#5a5662": "#6c6e81", "#bdbabf": "#dbdff3", "#8a878f": "#a8acbe"}
+  },
+  "S29-O02": {
+    "evidence": "Thread colours measured from the S29-O02 photograph.",
+    "threads": {"#e4b94f": "#f6ca65", "#242b3d": "#333651", "#b4954a": "#ca9c59", "#847245": "#8f6f4b", "#554f41": "#554f41"}
+  },
+  "S30-O02": {
+    "evidence": "Thread colours measured from the S30-O02 photograph.",
+    "threads": {"#ebeaf4": "#f3f1eb", "#164b47": "#164b47", "#859ea1": "#d7e8e4"}
+  },
+  "MC30-O01": {
+    "evidence": "Thread colours measured from the MC30-O01 photograph.",
+    "threads": {"#17233a": "#423e5c", "#e9e7dc": "#f6fafe", "#4b5462": "#424457", "#b4b6b3": "#c2c6cd", "#80858b": "#80858b"}
+  },
+  "MC33-O01": {
+    "evidence": "Thread colours measured from the MC33-O01 photograph.",
+    "threads": {"#17131b": "#201b20", "#c8ab59": "#b9a18e", "#fefefe": "#d4c4c2", "#d30000": "#ac3836", "#01247d": "#4c4453", "#00cc00": "#3f443d", "#b6b7b8": "#d4c4c2", "#98742b": "#7f6651", "#d7ac00": "#b9a18e", "#e3e3e4": "#d4c4c2"}
+  },
+  "S56-O39": {
+    "evidence": "Thread colours measured from the MC35-O01 photograph.",
+    "threads": {"#131925": "#42354c", "#e5e2d5": "#f3f1eb", "#fefefe": "#f3f1eb", "#ca9732": "#debf88", "#d20000": "#be2636", "#fbc800": "#debf88", "#01257d": "#42354c", "#00ca00": "#f3f1eb", "#b7b7b5": "#f3f1eb", "#9d7627": "#967543"}
+  },
+  "MC07-O01": {
+    "evidence": "Thread colours measured from the MC07-O01 photograph. Felt with a plain cut edge.",
+    "cloth": "felt",
+    "params": {"ground": "cloth", "border": "none"},
+    "threads": {"#183e29": "#284b2d", "#d5b751": "#e1bc5e", "#a89947": "#aa9e53", "#485c32": "#38491d", "#7b7d3d": "#aa9e53"}
+  },
+  "MC19-O01": {
+    "evidence": "Thread colours measured from the MC19-O01 photograph.",
+    "threads": {"#246850": "#306862", "#d2b74e": "#e0d268", "#9b9e4e": "#a99b48", "#5d824f": "#6e8549"}
+  },
+  "S56-O41": {
+    "evidence": "Thread colours measured from the MC26-O02 photograph.",
+    "threads": {"#20252b": "#37334f", "#e9e7d8": "#f4f6f9", "#b5b5ab": "#d4d3da", "#82847f": "#938f9b", "#535657": "#414652"}
+  },
+  "FO-green-gold-light-band": {
+    "evidence": "S46-O01 photograph: a dark green edge around the white band.",
+    "params": {"borderColor": "#1f4a3c"}
   }
 }

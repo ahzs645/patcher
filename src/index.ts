@@ -13,7 +13,7 @@ export * from './types';
 export { createDigitizer, DEFAULT_PAD_MM, type Digitizer, type DigitizeOptions } from './digitizer';
 export { loadSvg, rasterize, type LoadedSvg } from './svg';
 export { digitize } from './digitize';
-export { renderTextured, blockColor, type TexturedOptions, type Finish } from './render/textured';
+export { renderTextured, blockColor, type TexturedOptions, type Finish, type Cloth } from './render/textured';
 export { renderPlan } from './render/plan';
 export { writeDst } from './export/dst';
 export { writeExp } from './export/exp';

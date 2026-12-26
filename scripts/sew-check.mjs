@@ -83,7 +83,7 @@ for (const id of ids) {
       }
       let png = null;
       if (wantPng) {
-        png = P.renderTextured(res, { scale: 10, lightDeg: 225, colors: P.threadColors(profile, res.palette), borderColor: P.threadColor(profile, res.borderColor), dropShadow: true, finish: 'matte' }).toDataURL('image/png');
+        png = P.renderTextured(res, { scale: 10, lightDeg: 225, colors: P.threadColors(profile, res.palette), borderColor: P.threadColor(profile, res.borderColor), dropShadow: true, finish: 'matte', cloth: profile?.cloth }).toDataURL('image/png');
       }
       return {
         ms, stitches: res.stitchCount, threads: res.palette.length, kinds,

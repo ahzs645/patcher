@@ -203,7 +203,8 @@ function walkSections(
   }
 }
 
-const STAGGER = [0, 0.5, 0.25, 0.75];
+/** Offsets of successive rows. No two neighbours are close, and no short pattern repeats, so no lines of holes form. */
+const STAGGER = [0, 0.5, 0.21, 0.71, 0.36, 0.86, 0.09, 0.59, 0.29, 0.79, 0.44, 0.93];
 
 export function tatami(
   rows: Row[], f: Frame, stitchLen: number, minLen: number, start: [number, number], connectorMax: number,

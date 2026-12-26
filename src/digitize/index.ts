@@ -7,12 +7,20 @@ import {
   HOLE, absorbSmall, chaikinClosed, components, markHoles, regionDistance, resampleClosed,
   silhouetteDistance, simplifyClosed, traceBoundary, traceOutlines, type Comp,
 } from './regions';
-import { border, columnSatin, contourSatin, frame, meanRunLength, satin, scanRows, tatami } from './stitches';
+import { border, columnSatin, contourSatin, frame, meanRunLength, satin, scanRows, tatami, type CompBox } from './stitches';
 
 /** Fill angle offsets per colour rank so adjacent colours catch light differently. */
 const ANGLE_OFFSETS = [0, 90, -35, 55, 25, -65, 70, -15];
 /** Raised areas up to this wide are sewn as satin columns (wider satin snags). */
 const RAISED_COLUMN_MAX_MM = 7;
+/** Flat shapes up to this wide (petals, frames, figures) are sewn edge to edge too, where columns can cover them. */
+const BROAD_SATIN_MAX_MM = 6.5;
+/** Area over the square of the half width: a disc is 3, a petal 5, a frame 50 and up. */
+const BROAD_SATIN_LONG = 14;
+/** Where the columns would miss more than this share of a long shape, it is sewn in parallel rows. */
+const BROAD_SATIN_MISS = 0.22;
+/** A single motif up to this wide is filled across its own width. */
+const MOTIF_MAX_MM = 14;
 /** Raised satin spacing relative to the flat satin spacing. */
 const RAISED_DENSITY = 0.7;
 
@@ -62,6 +70,25 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
     ({ comp, comps } = components(labels, w, h));
     if (pass >= 3 || !absorbSmall(labels, comp, comps, w, h, minArea)) break;
   }
+  // Areas the caller gives a thread of their own become a colour of their own.
+  const areaAngles = new Map<number, number>();
+  if (params.areas?.length) {
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (const c of comps) {
+      if (c.label === HOLE) continue;
+      x0 = Math.min(x0, c.minX); y0 = Math.min(y0, c.minY); x1 = Math.max(x1, c.maxX); y1 = Math.max(y1, c.maxY);
+    }
+    for (const area of params.areas) {
+      const x = Math.round(x0 + (x1 - x0) * area.at[0]), y = Math.round(y0 + (y1 - y0) * area.at[1]);
+      const id = comp[y * w + x];
+      if (id === undefined || id < 0 || comps[id].label === HOLE) continue;
+      let label = palette.indexOf(area.color.toLowerCase());
+      if (label < 0) label = palette.push(area.color.toLowerCase()) - 1;
+      comps[id].label = label;
+      for (let i = 0; i < w * h; i++) if (comp[i] === id) labels[i] = label;
+      if (area.angle !== undefined) areaAngles.set(label, area.angle);
+    }
+  }
   const dist = regionDistance(comp, comps, w, h);
   const silDist = silhouetteDistance(labels, w, h);
   lap('regions');
@@ -78,7 +105,29 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
   const colorRank = palette.map((_, i) => i).sort((a, b) => coverage[b] - coverage[a]);
   const rankOf = new Map(colorRank.map((l, r) => [l, r]));
 
-  const angleOf = new Map<number, number>();
+  // ---- the edge: where the drawing has its own edge band, the overlock is as wide as that band. Sewn at
+  // a fixed width it left a second line of the edge's colour, or a sliver of cloth, just inside it.
+  let borderMm = params.borderWidthMm;
+  if (params.border !== 'none' && !params.keepBorderWidth) {
+    // How much of each depth from the cut edge has each colour, in steps of a quarter millimetre.
+    const step = 0.25 * ppm, depths = Math.ceil((params.borderWidthMm * 2 * ppm) / step);
+    const at = Array.from({ length: depths }, () => new Array(palette.length).fill(0));
+    for (let i = 0; i < w * h; i++) {
+      const k = Math.floor(silDist[i] / step);
+      if (silDist[i] > 0 && k < depths && labels[i] < palette.length) at[k][labels[i]]++;
+    }
+    const share = (k: number, l: number) => at[k][l] / Math.max(1, at[k].reduce((s, v) => s + v, 0));
+    const edge = at[3].indexOf(Math.max(...at[3]));
+    const given = params.borderColor ? nearestIndex(palette, params.borderColor) : edge;
+    if (given === edge && share(3, edge) > 0.85) {
+      let k = 3;
+      while (k < depths && share(k, edge) > 0.5) k++;
+      const band = (k * step) / ppm;
+      if (k < depths && band > params.borderWidthMm * 0.55) borderMm = (band + 0.15) / (params.border === 'merrow' ? 0.8 : 1);
+    }
+  }
+
+  const angleOf = new Map<number, number>(areaAngles);
   for (const [hex, deg] of Object.entries(params.fillAngles ?? {})) {
     const l = nearestIndex(palette, hex);
     if (l >= 0 && Number.isFinite(deg)) angleOf.set(l, deg);
@@ -95,7 +144,7 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
       // just inside the border (past a drawn rim line, which is satin-thin),
       // not necessarily the one covering the most area: a roundel's white
       // scene can outweigh the band of cloth around it.
-      const from = (params.border === 'none' ? 0 : params.borderWidthMm * 0.8) * ppm + 0.5 * ppm;
+      const from = (params.border === 'none' ? 0 : borderMm * 0.8) * ppm + 0.5 * ppm;
       const to = from + 5 * ppm;
       const inBand = new Array(palette.length).fill(0);
       for (let i = 0; i < w * h; i++) {
@@ -175,6 +224,9 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
     if (y < b.minY) b.minY = y;
     if (y > b.maxY) b.maxY = y;
   }
+  // A shape that lettering stands on is a ground, and grounds are filled.
+  const carries = new Uint8Array(comps.length);
+  for (const i of queue) if (compUnder[i] !== comp[i] && compUnder[i] >= 0) carries[compUnder[i]] = 1;
   const distUnder = queue.length ? regionDistance(compUnder, comps.map((c) => ({ ...c, maxDist: 0 })), w, h) : dist;
   lap('relief regions');
 
@@ -227,6 +279,19 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
     }
     return todo.splice(bi, 1)[0];
   };
+  /** The direction in which the pixels `accept` passes are narrowest, in radians. */
+  const across = (ids: Int32Array, box: CompBox, accept?: (i: number) => boolean) => {
+    let best = 0, bestLen = Infinity;
+    for (let k = 0; k < 12; k++) {
+      const a = (k * Math.PI) / 12;
+      const len = meanRunLength(scanRows(ids, w, h, box, frame(a), Math.max(1.5, ppm * 0.5), 0, accept));
+      if (len < bestLen) { bestLen = len; best = a; }
+    }
+    return best;
+  };
+  /** A petal or a tree is filled across its own width; a ground (or a wide area) keeps its colour's direction. */
+  const acrossMotif = (c: Comp, ids: Int32Array, box: CompBox) =>
+    carries[c.id] || c.maxDist * 2 > MOTIF_MAX_MM * ppm ? undefined : (across(ids, box) * 180) / Math.PI;
   const fillRegion = (c: Comp, isRaised: boolean) => {
     const label = c.label;
     // Flat fills run on under any raised lettering they surround.
@@ -234,7 +299,7 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
     const box = isRaised ? c : underBox[c.id];
     const dField = isRaised ? dist : distUnder;
     const travel = travelIn(ids, c.id);
-    const deg = angleOf.get(label) ?? params.fillAngleDeg + (params.varyAngles ? ANGLE_OFFSETS[rankOf.get(label)! % ANGLE_OFFSETS.length] : 0);
+    const deg = angleOf.get(label) ?? acrossMotif(c, ids, box) ?? params.fillAngleDeg + (params.varyAngles ? ANGLE_OFFSETS[rankOf.get(label)! % ANGLE_OFFSETS.length] : 0);
     const f = frame((deg * Math.PI) / 180);
     if (params.underlay) {
       // inkstitch-style fill underlay: fill angle + 90°, sparse rows,
@@ -249,16 +314,46 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
     const p = tatami(rows, f, params.fillStitchMm * ppm, 0.6 * ppm, needle, 3 * ppm, travel);
     pushBlock(palette[label], label, 'fill', p.pts, p.jumps, isRaised);
   };
-  /** Fixed-angle satin across the shortest direction of the pixels `accept` passes. */
-  const fixedSatin = (c: Comp, label: number, accept: ((i: number) => boolean) | undefined, isRaised: boolean) => {
-    let bestAng = 0, bestLen = Infinity;
-    for (let k = 0; k < 12; k++) {
-      const a = (k * Math.PI) / 12;
-      const len = meanRunLength(scanRows(comp, w, h, c, frame(a), Math.max(1.5, ppm * 0.5), 0, accept));
-      if (len < bestLen) { bestLen = len; bestAng = a; }
+  const sewnBroad = new Uint8Array(comps.length);
+  /** Sew a broad flat shape as satin columns from edge to edge; false if it is too wide, or a ground. */
+  const broadSatin = (c: Comp): boolean => {
+    // A direction set by hand, for water or a rock face, is a fill's.
+    if (carries[c.id] || angleOf.has(c.label) || c.maxDist * 2 > BROAD_SATIN_MAX_MM * ppm) return false;
+    // A long shape (a frame, a ribbon) is sewn along its middle; a compact one (a petal, a leaf) in
+    // parallel rows across it.
+    if (c.area / (c.maxDist * c.maxDist) > BROAD_SATIN_LONG) {
+      const res = columnSatin(comp, dist, w, h, c, needle, {
+        spacing: params.satinSpacingMm * 0.85 * ppm,
+        maxWidth: BROAD_SATIN_MAX_MM * 1.25 * ppm,
+        extend: params.pullCompMm * ppm,
+        maxStitch: params.satinMaxStitchMm * ppm,
+        underlay: params.underlay,
+        ppm,
+      });
+      let missed = 0;
+      for (let y = c.minY; y <= c.maxY; y++) for (let x = c.minX; x <= c.maxX; x++) missed += res.leftover[y * w + x];
+      // Many short columns are a broken-up shape, such as a tree's boughs, not a ribbon.
+      const run = res.columns.reduce((s, col) => s + col.top.length / 2, 0) * params.satinSpacingMm * 0.85 * ppm / Math.max(1, res.columns.length);
+      if (run >= c.maxDist * 2 * 2.5 && missed <= c.area * BROAD_SATIN_MISS) {
+        const keep = keepLarge(res.leftover, w, h, c, (0.35 * ppm) ** 2);
+        // The corners go down first, so the columns cover where they meet.
+        if (keep) fixedSatin(c, c.label, (i) => keep[i] === 1, false);
+        for (const col of res.columns) {
+          if (col.under.length >= 4) pushBlock(palette[c.label], c.label, 'underlay', col.under, [0]);
+          pushBlock(palette[c.label], c.label, 'satin', col.top, [0]);
+        }
+        sewnBroad[c.id] = 1;
+        return true;
+      }
     }
-    const f = frame(bestAng);
-    const rows = scanRows(comp, w, h, c, f, params.satinSpacingMm * ppm, (params.pullCompMm + 0.05) * ppm, accept);
+    fixedSatin(c, c.label, undefined, false, 0.85);
+    sewnBroad[c.id] = 1;
+    return true;
+  };
+  /** Fixed-angle satin across the shortest direction of the pixels `accept` passes. */
+  const fixedSatin = (c: Comp, label: number, accept: ((i: number) => boolean) | undefined, isRaised: boolean, density = 1) => {
+    const f = frame(across(comp, c, accept));
+    const rows = scanRows(comp, w, h, c, f, params.satinSpacingMm * density * ppm, (params.pullCompMm + 0.05) * ppm, accept);
     const p = satin(rows, f, params.satinMaxStitchMm * ppm, needle, 2 * ppm, accept ? undefined : travelIn(comp, c.id));
     pushBlock(palette[label], label, 'satin', p.pts, p.jumps, isRaised);
   };
@@ -283,7 +378,7 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
       const todo = regions.filter((c) => c.label === label && !raised[c.id] && !isCloth(c) && (pass === 'satin') === isSatin(c));
       while (todo.length) {
         const c = nearest(todo);
-        if (pass === 'fill') { fillRegion(c, false); continue; }
+        if (pass === 'fill') { if (!broadSatin(c)) fillRegion(c, false); continue; }
         // Preferred: rungs that follow the stroke around curves.
         let sx = c.minX;
         while (sx <= c.maxX && comp[c.minY * w + sx] !== c.id) sx++;
@@ -319,14 +414,14 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
         underlay: params.underlay,
         ppm,
       });
+      // Corners and tips no column reached: keep the pieces big enough to
+      // sew, and lay a fixed-angle satin there first, so the columns finish clean over it.
+      const keep = keepLarge(res.leftover, w, h, c, leftoverMin);
+      if (keep) fixedSatin(c, label, (i) => keep[i] === 1, true);
       for (const col of res.columns) {
         if (col.under.length >= 4) pushBlock(palette[label], label, 'underlay', col.under, [0], true);
         pushBlock(palette[label], label, 'satin', col.top, [0], true);
       }
-      // Corners and tips no column reached: keep the pieces big enough to
-      // sew, and cover them with a fixed-angle satin.
-      const keep = keepLarge(res.leftover, w, h, c, leftoverMin);
-      if (keep) fixedSatin(c, label, (i) => keep[i] === 1, true);
     }
   }
   lap('stitches');
@@ -335,8 +430,8 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
   const outlinesPx = traceOutlines(labels, w, h, minArea * 20).map((o) => chaikinClosed(simplifyClosed(o, 0.7), 2, 0.6 * ppm));
   let borderColor: string | null = null;
   if (params.border !== 'none' && outlinesPx.length) {
-    const inner = params.borderWidthMm * ppm * (params.border === 'merrow' ? 0.8 : 1);
-    const outer = params.border === 'merrow' ? params.borderWidthMm * ppm * 0.25 : 0.1 * ppm;
+    const inner = borderMm * ppm * (params.border === 'merrow' ? 0.8 : 1);
+    const outer = params.border === 'merrow' ? borderMm * ppm * 0.25 : 0.1 * ppm;
     const spacing = (params.border === 'merrow' ? 0.5 : 0.4) * ppm;
     const labelAt = (x: number, y: number) => {
       const xi = Math.floor(x), yi = Math.floor(y);
@@ -379,7 +474,7 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
   // ---- relief height map ---------------------------------------------------
   const height = new Float32Array(w * h);
   const fillRamp = 1.1 * ppm;
-  const bandIn = params.border === 'none' ? 0 : params.borderWidthMm * ppm * (params.border === 'merrow' ? 0.8 : 1);
+  const bandIn = params.border === 'none' ? 0 : borderMm * ppm * (params.border === 'merrow' ? 0.8 : 1);
   for (let i = 0; i < w * h; i++) {
     const ci = comp[i];
     if (ci < 0) continue;
@@ -393,7 +488,7 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
       // Satin over underlay on top of the fill: the highest thread on the patch.
       const u = Math.min(1, d / Math.max(1, Math.min(c.maxDist, 1.4 * ppm)));
       v = 0.6 + 0.4 * Math.sqrt(1 - (1 - u) * (1 - u));
-    } else if (isSatin(c)) {
+    } else if (isSatin(c) || sewnBroad[ci]) {
       const u = Math.min(1, d / Math.max(1, c.maxDist));
       v = 0.35 + 0.55 * Math.sqrt(1 - (1 - u) * (1 - u));
     } else {

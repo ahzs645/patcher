@@ -1,12 +1,11 @@
-// Photoreal-ish embroidery render on a 2D canvas.
+// Embroidery render: every stitch is a round thread lying in space, lit by one light.
 //
-// Each stitch is stamped as a pre-shaded thread sprite (the approach used by
-// ThreadText), picked from a handful of brightness variants based on the
-// stitch angle relative to the light — that anisotropic sheen is what makes
-// fills at different angles read as distinct areas on a real patch. Stitches
-// cast a small offset shadow on what was sewn before them (like the layered
-// passes in bastidor's realistic mode), and a relief map from the digitizer
-// puffs satin columns and the merrow border up off the twill backing.
+// The stitches are drawn into a height field (z-buffer): each pixel keeps the highest thread over it,
+// which way that thread runs and where across its width the pixel falls. Satin arches between its needle
+// holes, fills lie on the relief map from the digitizer, and the merrow edge wraps over the cut edge as a
+// roll. One pass then shades the lot: a thread is brightest where it lies across the light, dark where it
+// dives into the cloth, and casts a shadow on what it stands above. The look follows from the geometry, so
+// a satin letter, a fill and the edge catch the light the way they do on the photographed patches.
 
 import type { DigitizeResult, StitchKind } from '../types';
 
@@ -22,195 +21,32 @@ export interface TexturedOptions {
   limit?: number;
   /** Include drop shadow under the patch. */
   dropShadow: boolean;
-  /** 'matte' = cotton/poly patch thread; 'glossy' = rayon satin sheen. */
+  /** 'matte' = the soft sheen of patch thread; 'glossy' = bright rayon. */
   finish: Finish;
+  /** What bare cloth is: 'twill' (the usual) or 'felt', as on early cut-edge tabs. */
+  cloth?: Cloth;
 }
 
 export type Finish = 'matte' | 'glossy';
+export type Cloth = 'twill' | 'felt';
 
-const THREAD_WIDTH_MM: Record<StitchKind, number> = { underlay: 0.35, fill: 0.5, satin: 0.42, border: 0.85 };
-const VARIANTS = 12;
+/** Thread diameter as it lies on the patch, a little flattened. */
+const THREAD_MM: Record<StitchKind, number> = { underlay: 0.32, fill: 0.46, satin: 0.42, border: 0.78 };
+
+/** How each finish answers the light. */
+const FINISH = {
+  matte: { sheen: 0.3, power: 14 },
+  glossy: { sheen: 0.72, power: 26 },
+};
+
+/** Height of the light above the cloth. */
+const ELEVATION = (50 * Math.PI) / 180;
+/** Spacing of the twill's yarns. */
+const YARN_MM = 0.27;
 
 function hexToRgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function shade([r, g, b]: [number, number, number], k: number): string {
-  const f = (v: number) => Math.max(0, Math.min(255, Math.round(k >= 1 ? v + (255 - v) * (k - 1) * 0.9 : v * k)));
-  return `rgb(${f(r)},${f(g)},${f(b)})`;
-}
-
-/** Length/width ratios pre-rendered for matte sprites, so fibres are never visibly stretched. */
-const ASPECTS = [1.5, 2.5, 4, 6.5, 10, 16];
-const INSTANCES = 3;
-
-type SpritePick = (variant: number, aspect: number, r: number) => HTMLCanvasElement;
-const spriteCache = new Map<string, SpritePick>();
-
-function capsule(g: CanvasRenderingContext2D, W: number, H: number) {
-  const r = H / 2;
-  g.beginPath();
-  g.moveTo(r, 0);
-  g.lineTo(W - r, 0);
-  g.arc(W - r, r, r, -Math.PI / 2, Math.PI / 2);
-  g.lineTo(r, H);
-  g.arc(r, r, r, Math.PI / 2, (3 * Math.PI) / 2);
-  g.closePath();
-}
-
-/**
- * Matte thread (cotton/poly, as on a real patch). Following inkstitch's
- * realistic filter and ThreadText, shading only ever *darkens* the thread
- * colour — a broad diffuse lobe, never a highlight lerped toward white, which
- * is what reads as glossy satin. Ply twist is drawn at a fixed pitch, with
- * several random instances so neighbouring stitches never line up (the
- * random UV offset trick from dst-format).
- */
-function matteSprite(rgb: [number, number, number], b: number, aspect: number, border: boolean, seed: number, softEnds: boolean) {
-  const H = border ? 18 : 12;
-  const W = Math.round(H * aspect);
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const g = c.getContext('2d')!;
-  const rnd = mulberry32(seed);
-  const grad = g.createLinearGradient(0, 0, 0, H);
-  // The flanks fall off fast and the crest is broad, so a stitch averages
-  // ~90% of its thread colour: white thread reads white, not silver.
-  grad.addColorStop(0, shade(rgb, 0.6 * b));
-  grad.addColorStop(0.16, shade(rgb, 0.9 * b));
-  grad.addColorStop(0.45, shade(rgb, 1.0 * b));
-  grad.addColorStop(0.8, shade(rgb, 0.93 * b));
-  grad.addColorStop(1, shade(rgb, 0.58 * b));
-  g.fillStyle = grad;
-  capsule(g, W, H);
-  g.fill();
-
-  g.save();
-  g.globalCompositeOperation = 'source-atop';
-  // Ply grooves: dark diagonal valleys between the twisted plies.
-  const pitch = H * 0.42;
-  const slant = H * 0.8;
-  const off = rnd() * pitch;
-  g.lineCap = 'round';
-  for (let x = -slant - pitch + off; x < W + pitch; x += pitch) {
-    g.strokeStyle = `rgba(0,0,0,${0.16 + rnd() * 0.08})`;
-    g.lineWidth = H * 0.09;
-    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + slant, H); g.stroke();
-    // Soft lit crest of each ply, a darkening-free lift of at most ~6%.
-    g.strokeStyle = `rgba(255,255,255,${0.03 + rnd() * 0.04})`;
-    g.lineWidth = H * 0.12;
-    g.beginPath(); g.moveTo(x + pitch * 0.5, 0); g.lineTo(x + pitch * 0.5 + slant, H); g.stroke();
-  }
-  // Loose fibres / fuzz.
-  const fibres = Math.round(W * H * 0.035);
-  for (let k = 0; k < fibres; k++) {
-    const x = rnd() * W, y = rnd() * H, len = H * (0.2 + rnd() * 0.5);
-    g.strokeStyle = rnd() < 0.55 ? `rgba(0,0,0,${0.06 + rnd() * 0.1})` : `rgba(255,255,255,${0.03 + rnd() * 0.05})`;
-    g.lineWidth = 0.5 + rnd() * 0.6;
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x + len * 0.6, y + len * 0.8); g.stroke();
-  }
-  // Thread tucks into the needle hole at each end.
-  const ends = g.createLinearGradient(0, 0, W, 0);
-  const e = Math.min(0.3, (H * 0.6) / W);
-  // Satin stitches lie side by side and hide their holes; fill stitches
-  // end in a visible needle hole.
-  const endA = softEnds ? 0.18 : 0.32;
-  ends.addColorStop(0, `rgba(0,0,0,${endA})`);
-  ends.addColorStop(e, 'rgba(0,0,0,0)');
-  ends.addColorStop(1 - e, 'rgba(0,0,0,0)');
-  ends.addColorStop(1, `rgba(0,0,0,${endA})`);
-  g.fillStyle = ends;
-  g.fillRect(0, 0, W, H);
-  g.restore();
-  return c;
-}
-
-/** Glossy rayon: bright specular band and fine regular twist. */
-function glossySprite(rgb: [number, number, number], b: number, border: boolean) {
-  const W = 64, H = border ? 20 : 14;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const g = c.getContext('2d')!;
-  const grad = g.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, shade(rgb, 0.38 * b));
-  grad.addColorStop(0.3, shade(rgb, 0.95 * b));
-  grad.addColorStop(0.42, shade(rgb, 1.12 * b));
-  grad.addColorStop(0.6, shade(rgb, 0.9 * b));
-  grad.addColorStop(1, shade(rgb, 0.35 * b));
-  g.fillStyle = grad;
-  capsule(g, W, H);
-  g.fill();
-  g.save();
-  g.globalCompositeOperation = 'source-atop';
-  g.lineWidth = 1;
-  for (let x = -H; x < W + H; x += border ? 4 : 3.2) {
-    g.strokeStyle = 'rgba(255,255,255,0.10)';
-    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + H * 0.7, H); g.stroke();
-    g.strokeStyle = 'rgba(0,0,0,0.12)';
-    g.beginPath(); g.moveTo(x + 1.4, 0); g.lineTo(x + 1.4 + H * 0.7, H); g.stroke();
-  }
-  const ends = g.createLinearGradient(0, 0, W, 0);
-  ends.addColorStop(0, 'rgba(0,0,0,0.45)');
-  ends.addColorStop(0.1, 'rgba(0,0,0,0)');
-  ends.addColorStop(0.9, 'rgba(0,0,0,0)');
-  ends.addColorStop(1, 'rgba(0,0,0,0.45)');
-  g.fillStyle = ends;
-  g.fillRect(0, 0, W, H);
-  g.restore();
-  return c;
-}
-
-/** Sprite picker for one thread colour: (brightness variant, stitch aspect, random) → canvas. */
-function threadSprites(hex: string, border: boolean, finish: Finish, softEnds = false): SpritePick {
-  const key = `${hex}:${border ? 'b' : 's'}:${softEnds ? 'soft' : 'hole'}:${finish}`;
-  const hit = spriteCache.get(key);
-  if (hit) return hit;
-  const rgb = hexToRgb(hex);
-  let pick: SpritePick;
-  if (finish === 'matte') {
-    const table: HTMLCanvasElement[][][] = [];
-    for (let v = 0; v < VARIANTS; v++) {
-      const bright = 0.88 + (v / (VARIANTS - 1)) * 0.14;
-      table.push(ASPECTS.map((a, ai) =>
-        Array.from({ length: INSTANCES }, (_, k) => matteSprite(rgb, bright, a, border, v * 131 + ai * 17 + k * 7 + 1, softEnds))));
-    }
-    pick = (v, aspect, r) => {
-      let ai = 0;
-      while (ai < ASPECTS.length - 1 && aspect > (ASPECTS[ai] + ASPECTS[ai + 1]) / 2) ai++;
-      return table[v][ai][Math.floor(r * INSTANCES) % INSTANCES];
-    };
-  } else {
-    const list = Array.from({ length: VARIANTS }, (_, v) => glossySprite(rgb, 0.62 + (v / (VARIANTS - 1)) * 0.62, border));
-    pick = (v) => list[v];
-  }
-  spriteCache.set(key, pick);
-  return pick;
-}
-
-/**
- * Twill backing. `bare` is cloth meant to be seen (a patch sewn on a twill
- * ground): its own colour with a finer, clearer diagonal rib. Otherwise it
- * only shows through gaps in the stitching and is kept darker.
- */
-function twillPattern(ctx: CanvasRenderingContext2D, hex: string, scale: number, bare: boolean): CanvasPattern {
-  const s = Math.max(4, Math.round(scale * (bare ? 0.55 : 0.8)));
-  const c = document.createElement('canvas');
-  c.width = c.height = s;
-  const g = c.getContext('2d')!;
-  const rgb = hexToRgb(hex);
-  g.fillStyle = shade(rgb, bare ? 1.06 : 0.9);
-  g.fillRect(0, 0, s, s);
-  g.strokeStyle = shade(rgb, bare ? 0.74 : 0.7);
-  g.lineWidth = s / 3;
-  g.beginPath();
-  g.moveTo(-s, s * 2); g.lineTo(s * 2, -s);
-  g.moveTo(0, s * 2); g.lineTo(s * 2, 0);
-  g.moveTo(-s, s); g.lineTo(s, -s);
-  g.stroke();
-  return ctx.createPattern(c, 'repeat')!;
 }
 
 function outlinePath(result: DigitizeResult, scale: number): Path2D {
@@ -241,6 +77,185 @@ export function blockColor(result: DigitizeResult, opts: { colors: string[]; bor
   return b.paletteIndex >= 0 ? opts.colors[b.paletteIndex] ?? b.color : b.color;
 }
 
+/** What the shading pass needs to know about each pixel. */
+interface Field {
+  w: number;
+  h: number;
+  /** Height above the cloth, mm; -1 where there is nothing. */
+  z: Float32Array;
+  /** Index into the colour table. */
+  color: Uint8Array;
+  /** Surface normal, x and y, -127..127. */
+  nx: Int8Array;
+  ny: Int8Array;
+  /** Thread direction (half turn in 255 steps), or 255 for cloth. */
+  dir: Uint8Array;
+  /** Brightness of this thread, 128 = its own colour. */
+  tone: Uint8Array;
+}
+
+const CHAIN = new Float32Array(4);
+const FILAMENT = new Float32Array(8);
+const CLOTH = 255;
+const DIRS = 255;
+
+/**
+ * Lay one thread from (x0, y0) to (x1, y1), in px. `lift(t)` is the height of its underside in mm along the
+ * way and `slope(t)` how steeply it climbs there (rise over run).
+ */
+function layThread(
+  f: Field, x0: number, y0: number, x1: number, y1: number, radius: number, mmPerPx: number,
+  color: number, tone: number, lift: Float32Array, twist: number,
+  /** Width at the start as a share of the full width, and how far it takes to open out (px). */
+  tip = 0.7, tipPx = radius * 1.6,
+) {
+  const dx = x1 - x0, dy = y1 - y0;
+  const len = Math.hypot(dx, dy);
+  if (len < 0.2) return;
+  const c = dx / len, s = dy / len;
+  const N = lift.length - 1;
+  const total = len + radius;          // the thread runs half a radius past each needle hole
+  const start = -radius * 0.5;
+  const thick = radius * mmPerPx * 0.9;
+  let turn = Math.atan2(s, c);
+  if (turn < 0) turn += Math.PI;
+  const dir = Math.min(DIRS - 1, Math.floor((turn / Math.PI) * DIRS));
+  const mmLen = len * mmPerPx;
+  const yMin = Math.max(0, Math.floor(Math.min(y0, y1) - radius)), yMax = Math.min(f.h - 1, Math.ceil(Math.max(y0, y1) + radius));
+  const xMin = Math.max(0, Math.floor(Math.min(x0, x1) - radius)), xMax = Math.min(f.w - 1, Math.ceil(Math.max(x0, x1) + radius));
+  const rampPx = Math.min(radius * 1.6, total / 2);
+  const openPx = Math.min(tipPx, total / 2);
+  // The filaments of a thread each catch a little more or less light.
+  const seed = Math.floor(twist * 1e4);
+  for (let k = 0; k < 8; k++) FILAMENT[k] = ((Math.imul(seed + k * 7919, 2654435761) >>> 24) / 255 - 0.5) * 24;
+  // Two plies, twisted together: a slow wave in the surface, about a turn every 0.8 mm.
+  const wave = (2 * Math.PI * mmPerPx) / 0.8;
+  for (let y = yMin; y <= yMax; y++) {
+    // Only the pixels of this row inside the thread's strip.
+    let a = xMin, b = xMax;
+    if (Math.abs(s) > 1e-3) {
+      const mid = x0 + ((y + 0.5 - y0) * c) / s, half = radius / Math.abs(s);
+      a = Math.max(a, Math.floor(mid - half - 0.5));
+      b = Math.min(b, Math.ceil(mid + half - 0.5));
+    }
+    for (let x = a; x <= b; x++) {
+      const px = x + 0.5 - x0, py = y + 0.5 - y0;
+      const along = px * c + py * s - start;
+      if (along < 0 || along > total) continue;
+      const across = -px * s + py * c;
+      // Drawn in where it goes down through the cloth.
+      const left = total - along;
+      let r = radius;
+      if (along < openPx) r *= tip + (1 - tip) * Math.sqrt(along / openPx);
+      else if (left < rampPx) r *= 0.7 + 0.3 * Math.sqrt(left / rampPx);
+      const u = across / r;
+      if (u <= -1 || u >= 1) continue;
+      const pos = (along / total) * N;
+      const k = pos >= N ? N - 1 : pos | 0;
+      const up = Math.sqrt(1 - u * u);
+      const z = lift[k] + (lift[k + 1] - lift[k]) * (pos - k) + thick * up;
+      const i = y * f.w + x;
+      if (z <= f.z[i]) continue;
+      f.z[i] = z;
+      f.color[i] = color;
+      f.dir[i] = dir;
+      const climb = ((lift[k + 1] - lift[k]) * N) / mmLen;
+      const ply = 0.16 * Math.sin(along * wave + twist - u * 1.7);
+      const e = -climb * 0.8 + ply;
+      const side = u * 0.54;            // patch thread lies flattened, not round
+      let n1 = c * e - s * side, n2 = s * e + c * side;
+      const n0 = 1 / Math.sqrt(1 + e * e);
+      n1 *= n0; n2 *= n0;
+      f.nx[i] = Math.max(-127, Math.min(127, n1 * 127));
+      f.ny[i] = Math.max(-127, Math.min(127, n2 * 127));
+      f.tone[i] = tone + FILAMENT[((u + 1) * 3.99) | 0];
+    }
+  }
+}
+
+/**
+ * Twill: each upright yarn passes over two and under one, a step further along on every yarn, so the floats
+ * line up into diagonal ribs with a dark furrow between them.
+ */
+function weaveCloth(f: Field, mask: Uint8ClampedArray, scale: number, color: number) {
+  const p = YARN_MM * scale;
+  // A weave finer than the pixels would only make bands, so it fades out at small sizes.
+  const seen = Math.max(0, Math.min(1, (p - 1.6) / 2.2));
+  for (let y = 0; y < f.h; y++) {
+    for (let x = 0; x < f.w; x++) {
+      const i = y * f.w + x;
+      if (mask[i * 4 + 3] < 128) continue;
+      const col = x / p, ci = Math.floor(col), u = (col - ci) * 2 - 1;
+      // Two yarns up, one down, a yarn's width further along each time.
+      const run = (y / p + ci * 0.92) / 2.1, r = run - Math.floor(run);
+      const vary = ((Math.imul(ci + Math.floor(run) * 31, 2654435761) >>> 24) / 255 - 0.5) * 12;
+      f.color[i] = color;
+      f.dir[i] = CLOTH;
+      if (r < 0.72) {
+        const q = r / 0.36 - 1;
+        f.z[i] = 0.09 * seen * Math.sqrt(Math.max(0, 1 - q * q * 0.9)) * (1 - 0.3 * u * u);
+        f.nx[i] = u * 46 * seen;
+        f.ny[i] = q * 66 * seen;
+        f.tone[i] = 128 + (10 + vary) * seen;
+      } else {
+        f.z[i] = 0;
+        f.nx[i] = 0;
+        f.ny[i] = 0;
+        f.tone[i] = 128 + (vary - 32) * seen;
+      }
+    }
+  }
+}
+
+/** Felt: pressed wool, with no weave, only a soft unevenness and short fibres lying every way. */
+function pressFelt(f: Field, mask: Uint8ClampedArray, scale: number, color: number) {
+  const rnd = mulberry32(77);
+  const n = 128, bumps = new Float32Array(n * n);
+  for (let i = 0; i < bumps.length; i++) bumps[i] = rnd() - 0.5;
+  const at = (x: number, y: number) => {
+    const xi = Math.floor(x), yi = Math.floor(y), a = x - xi, b = y - yi;
+    const g = (u: number, v: number) => bumps[(((yi + v) & (n - 1)) * n) + ((xi + u) & (n - 1))];
+    return (g(0, 0) * (1 - a) + g(1, 0) * a) * (1 - b) + (g(0, 1) * (1 - a) + g(1, 1) * a) * b;
+  };
+  for (let y = 0; y < f.h; y++) {
+    for (let x = 0; x < f.w; x++) {
+      const i = y * f.w + x;
+      if (mask[i * 4 + 3] < 128) continue;
+      const X = x / scale, Y = y / scale;
+      const soft = at(X * 1.6, Y * 1.6), fine = at(X * 7 + 11, Y * 7 + 5);
+      f.color[i] = color;
+      f.dir[i] = CLOTH;
+      f.z[i] = 0.05 + soft * 0.05;
+      f.nx[i] = (at(X * 7 + 40, Y * 7) + soft) * 34;
+      f.ny[i] = (at(X * 7, Y * 7 + 40) + soft) * 34;
+      f.tone[i] = 126 + soft * 14 + fine * 22;
+    }
+  }
+}
+
+/** Box blur, into a new array. Pixels with nothing there count as cloth level. */
+function blur(src: Float32Array, w: number, h: number, r: number): Float32Array {
+  const tmp = new Float32Array(w * h), out = new Float32Array(w * h);
+  const k = 1 / (2 * r + 1);
+  const at = (v: number) => (v > 0 ? v : 0);
+  for (let y = 0; y < h; y++) {
+    const o = y * w;
+    let acc = 0;
+    for (let x = -r; x <= r; x++) acc += at(src[o + Math.min(w - 1, Math.max(0, x))]);
+    for (let x = 0; x < w; x++) {
+      tmp[o + x] = acc * k;
+      acc += at(src[o + Math.min(w - 1, x + r + 1)]) - at(src[o + Math.max(0, x - r)]);
+    }
+  }
+  const acc = new Float32Array(w);
+  for (let y = -r; y <= r; y++) { const o = Math.min(h - 1, Math.max(0, y)) * w; for (let x = 0; x < w; x++) acc[x] += tmp[o + x]; }
+  for (let y = 0; y < h; y++) {
+    const o = y * w, add = Math.min(h - 1, y + r + 1) * w, sub = Math.max(0, y - r) * w;
+    for (let x = 0; x < w; x++) { out[o + x] = acc[x] * k; acc[x] += tmp[add + x] - tmp[sub + x]; }
+  }
+  return out;
+}
+
 export function renderTextured(result: DigitizeResult, opts: TexturedOptions, target?: HTMLCanvasElement): HTMLCanvasElement {
   const { scale } = opts;
   const W = Math.round(result.widthMm * scale), H = Math.round(result.heightMm * scale);
@@ -251,97 +266,148 @@ export function renderTextured(result: DigitizeResult, opts: TexturedOptions, ta
   const patch = document.createElement('canvas');
   patch.width = W;
   patch.height = H;
-  const ctx = patch.getContext('2d')!;
-  const outline = outlinePath(result, scale);
+  const ctx = patch.getContext('2d', { willReadFrequently: true })!;
+  const n = W * H;
+  const f: Field = {
+    w: W, h: H, z: new Float32Array(n).fill(-1), color: new Uint8Array(n),
+    nx: new Int8Array(n), ny: new Int8Array(n), dir: new Uint8Array(n), tone: new Uint8Array(n),
+  };
 
-  // Twill backing, visible only where nothing is stitched.
+  // Colour table: the cloth first, then one entry per thread.
   const main = result.clothIndex >= 0 ? result.clothIndex : result.coverage.indexOf(Math.max(...result.coverage));
-  ctx.fillStyle = twillPattern(ctx, opts.colors[main] ?? '#777777', scale, result.clothIndex >= 0);
-  ctx.fill(outline);
+  const table: [number, number, number][] = [hexToRgb(opts.colors[main] ?? '#777777')];
+  const tableOf = new Map<string, number>();
+  const colorIndex = (hex: string) => {
+    let i = tableOf.get(hex);
+    if (i === undefined) { i = table.length; table.push(hexToRgb(hex)); tableOf.set(hex, i); }
+    return i;
+  };
 
-  const la = (opts.lightDeg * Math.PI) / 180;
-  const shadowOff = 0.14 * scale;
-  const sx = -Math.cos(la) * shadowOff, sy = -Math.sin(la) * shadowOff;
+  ctx.fillStyle = '#000';
+  ctx.fill(outlinePath(result, scale));
+  (opts.cloth === 'felt' ? pressFelt : weaveCloth)(f, ctx.getImageData(0, 0, W, H).data, scale, 0);
+
   const rnd = mulberry32(1234);
+  const mm = 1 / scale;
+  const flat = new Float32Array(17);
+  const { height, rasterW: rw, rasterH: rh, pxPerMm } = result;
+  /** The digitizer's relief at a point in mm: fills are low at their edges and full in the middle. */
+  const relief = (x: number, y: number) => {
+    const xi = Math.floor(x * pxPerMm), yi = Math.floor(y * pxPerMm);
+    return xi < 0 || yi < 0 || xi >= rw || yi >= rh ? 0 : height[yi * rw + xi];
+  };
   let budget = opts.limit ?? Infinity;
-  const matte = opts.finish === 'matte';
 
   for (let bi = 0; bi < result.blocks.length && budget > 0; bi++) {
     const b = result.blocks[bi];
-    const hex = blockColor(result, opts, bi);
-    const isSatin = b.kind === 'satin';
-    const sprites = threadSprites(hex, b.kind === 'border', opts.finish, isSatin);
-    const tw = (b.raised && b.kind === 'satin' ? 0.5 : THREAD_WIDTH_MM[b.kind]) * scale;
+    const color = colorIndex(blockColor(result, opts, bi));
     const pts = b.points;
-    const n = Math.min(pts.length / 2, budget);
-    budget -= n;
-    const jumpSet = new Set(b.jumps);
+    const count = Math.min(pts.length / 2, budget);
+    budget -= count;
+    const jumps = new Set(b.jumps);
+    const width = THREAD_MM[b.kind];
 
-    // Shadow cast by this block onto everything sewn before it. Raised
-    // satin stands higher off the fill, so its shadow falls further and
-    // softer.
-    if (b.kind !== 'underlay') {
-      const k = b.raised ? 2.4 : 1;
-      const shadow = new Path2D();
-      for (let i = 1; i < n; i++) {
-        if (jumpSet.has(i)) continue;
-        shadow.moveTo(pts[i * 2 - 2] * scale + sx * k, pts[i * 2 - 1] * scale + sy * k);
-        shadow.lineTo(pts[i * 2] * scale + sx * k, pts[i * 2 + 1] * scale + sy * k);
+    if (b.kind === 'border') {
+      // The zig-zag's way back runs under the edge, so what shows is one wrap per pair of needle points,
+      // laid side by side over the roll.
+      let slack = 0, px = NaN, py = NaN;
+      for (let i = 1; i < count; i += 2) {
+        const ix = pts[i * 2 - 2], iy = pts[i * 2 - 1], ox = pts[i * 2], oy = pts[i * 2 + 1];
+        const across = Math.hypot(ox - ix, oy - iy);
+        const nx = (ox - ix) / across, ny = (oy - iy) / across;
+        slack = slack * 0.7 + (rnd() - 0.5) * 0.3;
+        const roll = Math.min(0.85, across * 0.27) * (1 + slack * 0.1);
+        for (let k = 0; k < flat.length; k++) {
+          const t = (2 * k) / (flat.length - 1) - 1;
+          // Steep where the needle goes in, round over the top, down past the cut edge.
+          flat[k] = 0.05 + roll * Math.sqrt(Math.max(0, 1 - Math.abs(t) ** 2.1)) + (rnd() - 0.5) * 0.02;
+        }
+        // No two needle holes are quite in line.
+        const j = (rnd() - 0.5) * 0.14;
+        const inX = ix + nx * (0.34 + j), inY = iy + ny * (0.34 + j);
+        layThread(f, inX * scale, inY * scale, ox * scale, oy * scale,
+          width * 0.5 * (1 + (rnd() - 0.5) * 0.12) * scale, mm, color, 128 + (rnd() - 0.5) * 11, flat, rnd() * 6.28,
+          0.3, across * 0.42 * scale);
+        // The overlock's looper thread runs along the inside as a small chain.
+        const cx = ix + nx * 0.12, cy = iy + ny * 0.12;
+        if (!Number.isNaN(px) && Math.hypot(cx - px, cy - py) < 1.2) {
+          CHAIN.fill(0.2); CHAIN[1] = CHAIN[2] = 0.34;
+          const lean = 0.06;
+          layThread(f, (px + nx * lean) * scale, (py + ny * lean) * scale, (cx - nx * lean) * scale, (cy - ny * lean) * scale,
+            0.17 * scale, mm, color, 124 + (rnd() - 0.5) * 12, CHAIN, rnd() * 6.28);
+        }
+        px = cx; py = cy;
       }
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = b.kind === 'border' ? 'rgba(0,0,0,0.45)' : b.raised ? 'rgba(0,0,0,0.22)' : 'rgba(0,0,0,0.3)';
-      ctx.lineWidth = tw * (b.raised ? 1.6 : 1.15);
-      if (b.raised) ctx.filter = `blur(${Math.max(0.5, 0.06 * scale)}px)`;
-      ctx.stroke(shadow);
-      ctx.restore();
+      continue;
     }
 
-    for (let i = 1; i < n; i++) {
-      if (jumpSet.has(i)) continue;
-      const x0 = pts[i * 2 - 2] * scale, y0 = pts[i * 2 - 1] * scale;
-      const x1 = pts[i * 2] * scale, y1 = pts[i * 2 + 1] * scale;
-      const dx = x1 - x0, dy = y1 - y0;
-      const len = Math.hypot(dx, dy);
-      if (len < 0.3) continue;
-      const ang = Math.atan2(dy, dx);
-      // Sheen: brightest when the thread lies across the light.
-      const sheen = Math.abs(Math.sin(ang - la));
-      // Matte: angle matters less, random per-stitch variation (±~9%) more.
-      // Satin columns are smoother and catch the light more evenly than fill.
-      let v = matte
-        ? isSatin
-          ? Math.round((0.3 + 0.55 * sheen) * (VARIANTS - 1) + (rnd() - 0.5) * 1.6)
-          : Math.round((0.35 + 0.4 * sheen) * (VARIANTS - 1) + (rnd() - 0.5) * 4)
-        : Math.round((0.15 + 0.8 * sheen) * (VARIANTS - 1) + (rnd() - 0.5) * 2.2);
-      v = v < 0 ? 0 : v >= VARIANTS ? VARIANTS - 1 : v;
-      const c = dx / len, s = dy / len;
-      // Glossy: overlap neighbours. Matte: stop just short of each needle
-      // hole (inkstitch trims 0.2 mm) so the fill reads as individual stitches.
-      // Satin: tuck the rounded caps inside the column so its edge reads as
-      // a clean line of wrapped thread rather than a row of beads.
-      const ext = isSatin ? -tw * 0.3 : matte ? tw * 0.12 - Math.min(0.06 * scale, len * 0.15) : tw * 0.35;
-      const drawLen = len + ext * 2;
-      ctx.setTransform(c, s, -s, c, x0 - c * ext, y0 - s * ext);
-      ctx.drawImage(sprites(v, drawLen / tw, rnd()), 0, -tw / 2, drawLen, tw);
+    for (let i = 1; i < count; i++) {
+      if (jumps.has(i)) continue;
+      let x0 = pts[i * 2 - 2], y0 = pts[i * 2 - 1], x1 = pts[i * 2], y1 = pts[i * 2 + 1];
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      if (b.kind === 'satin') {
+        // A satin's zig and zag share their needle holes on the plan. On cloth the thread spreads until
+        // they lie side by side, so each end moves a quarter of the way to the next hole on its rail.
+        if (i + 1 < count && !jumps.has(i + 1)) {
+          const ex = pts[i * 2 + 2] - x0, ey = pts[i * 2 + 3] - y0;
+          if (ex * ex + ey * ey < 1) { x0 += ex / 4; y0 += ey / 4; }
+        }
+        if (i > 1 && !jumps.has(i - 1)) {
+          const ex = pts[i * 2 - 4] - x1, ey = pts[i * 2 - 3] - y1;
+          if (ex * ex + ey * ey < 1) { x1 += ex / 4; y1 += ey / 4; }
+        }
+      }
+      const last = flat.length - 1;
+      const loose = rnd() - 0.5;
+      if (b.kind === 'satin') {
+        // Satin stands up in proportion to its reach, over an underlay when it is raised.
+        const rise = Math.min(0.5, 0.1 + len * 0.13) * (1 + loose * 0.22);
+        const floor = b.raised ? 0.42 : 0.3;
+        for (let k = 0; k <= last; k++) {
+          const t = (2 * k) / last - 1;
+          flat[k] = floor + rise * Math.sqrt(Math.max(0, 1 - Math.abs(t) ** 2.6)) - (k === 0 || k === last ? 0.05 : 0) + loose * 0.05;
+        }
+      } else if (b.kind === 'fill') {
+        for (let k = 0; k <= last; k++) {
+          const t = k / last;
+          const dip = 0.05 * Math.max(0, 1 - Math.min(t, 1 - t) * len * 2.2);
+          // The map holds the finished surface; a fill that runs on under lettering stays down at its own height.
+          const lie = Math.min(b.raised ? 1 : 0.45, relief(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t));
+          flat[k] = 0.06 + lie * (b.raised ? 0.44 : 0.33) - dip + loose * 0.1;
+        }
+      } else {
+        flat.fill(b.raised ? 0.2 : 0.02);
+      }
+      if (b.kind === 'satin') {
+        // Needle holes along a satin edge are never in a perfect line.
+        const e0 = (rnd() - 0.35) * 0.16 / len, e1 = (rnd() - 0.35) * 0.16 / len;
+        const ex = x1 - x0, ey = y1 - y0;
+        x0 -= ex * e0; y0 -= ey * e0; x1 += ex * e1; y1 += ey * e1;
+      }
+      const radius = width * 0.5 * (1 + (rnd() - 0.5) * 0.16) * scale;
+      // The thread never lies perfectly straight between two holes.
+      const sway = b.kind === 'fill' ? 0.05 : 0.025;
+      layThread(f, (x0 + (rnd() - 0.5) * sway) * scale, (y0 + (rnd() - 0.5) * sway) * scale,
+        (x1 + (rnd() - 0.5) * sway) * scale, (y1 + (rnd() - 0.5) * sway) * scale,
+        radius, mm, color, 128 + (rnd() - 0.5) * (b.kind === 'fill' ? 20 : 22), flat, rnd() * 6.28);
     }
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
 
-  // The relief map describes the finished patch; during a partial sew-out it
-  // would emboss areas that aren't stitched yet.
-  if (opts.limit === undefined) applyRelief(ctx, result, opts, W, H);
-  if (opts.finish === 'matte') applyGrain(ctx, W, H, scale);
+  ctx.putImageData(shadeField(f, table, opts, scale), 0, 0);
 
+  const la = (opts.lightDeg * Math.PI) / 180;
   const out = canvas.getContext('2d')!;
   out.clearRect(0, 0, W, H);
   if (opts.dropShadow) {
     out.save();
-    out.shadowColor = 'rgba(0,0,0,0.45)';
-    out.shadowBlur = 1.6 * scale;
-    out.shadowOffsetX = -Math.cos(la) * 0.7 * scale;
-    out.shadowOffsetY = -Math.sin(la) * 0.7 * scale;
-    out.drawImage(patch, 0, 0);
+    // A tight shadow under the edge and a wide soft one round the patch.
+    for (const [alpha, soft, off] of [[0.34, 0.5, 0.35], [0.26, 2.4, 1]]) {
+      out.shadowColor = `rgba(20,16,12,${alpha})`;
+      out.shadowBlur = soft * scale;
+      out.shadowOffsetX = -Math.cos(la) * off * scale;
+      out.shadowOffsetY = -Math.sin(la) * off * scale;
+      out.drawImage(patch, 0, 0);
+    }
     out.restore();
   } else {
     out.drawImage(patch, 0, 0);
@@ -349,98 +415,96 @@ export function renderTextured(result: DigitizeResult, opts: TexturedOptions, ta
   return canvas;
 }
 
-/** Light the relief map and lay it over the stitched pixels only. */
-function applyRelief(ctx: CanvasRenderingContext2D, result: DigitizeResult, opts: TexturedOptions, W: number, H: number) {
-  const { rasterW: rw, rasterH: rh, height } = result;
-  // Light blur so steps between regions read as soft puffs, not hard lines.
-  const hb = new Float32Array(rw * rh);
-  const tmp = new Float32Array(rw * rh);
-  const R = Math.max(1, Math.round(result.pxPerMm * 0.25));
-  for (let y = 0; y < rh; y++) {
-    let acc = 0;
-    for (let x = -R; x <= R; x++) acc += height[y * rw + Math.min(rw - 1, Math.max(0, x))];
-    for (let x = 0; x < rw; x++) {
-      tmp[y * rw + x] = acc / (2 * R + 1);
-      acc += height[y * rw + Math.min(rw - 1, x + R + 1)] - height[y * rw + Math.max(0, x - R)];
-    }
-  }
-  for (let x = 0; x < rw; x++) {
-    let acc = 0;
-    for (let y = -R; y <= R; y++) acc += tmp[Math.min(rh - 1, Math.max(0, y)) * rw + x];
-    for (let y = 0; y < rh; y++) {
-      hb[y * rw + x] = acc / (2 * R + 1);
-      acc += tmp[Math.min(rh - 1, y + R + 1) * rw + x] - tmp[Math.max(0, y - R) * rw + x];
-    }
-  }
-
-  const la = (opts.lightDeg * Math.PI) / 180;
-  // Light comes *from* lightDeg, so surfaces facing that way brighten.
-  const lx = Math.cos(la), ly = Math.sin(la);
-  const img = new ImageData(rw, rh);
+/** Light the field: sheen along the threads, shade in the valleys, shadows behind what stands up. */
+function shadeField(f: Field, table: [number, number, number][], opts: TexturedOptions, scale: number): ImageData {
+  const { w, h, z } = f;
+  const img = new ImageData(w, h);
   const d = img.data;
-  const k = result.pxPerMm * (opts.finish === 'matte' ? 1.2 : 1.6);
-  // Matte thread scatters light: raised areas lighten much less.
-  const hiK = opts.finish === 'matte' ? 0.3 : 1;
-  // ...and their far sides darken less too. At full strength the side of a
-  // white merrow edge facing away from the light went mid-grey, and white
-  // lettering read as silver.
-  const loK = opts.finish === 'matte' ? 0.55 : 1;
-  for (let y = 1; y < rh - 1; y++) {
-    for (let x = 1; x < rw - 1; x++) {
-      const i = y * rw + x;
-      const gx = (hb[i + 1] - hb[i - 1]) * 0.5 * k;
-      const gy = (hb[i + rw] - hb[i - rw]) * 0.5 * k;
-      // Surface normal ≈ (-gx, -gy, 1); dot with light (lx, ly, ~0.7).
-      let s = -(gx * lx + gy * ly) / Math.sqrt(1 + gx * gx + gy * gy);
-      // Ambient occlusion in the valleys between areas.
-      // (Bare cloth, at height 0, is the floor itself and is not a valley.)
-      if (height[i] > 0) s -= Math.max(0, 0.3 - hb[i]) * 1.2;
-      const o = i * 4;
-      if (s >= 0) { d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = Math.min(150, s * 170 * hiK); }
-      else { d[o + 3] = Math.min(190, -s * 230) * loK; }
-    }
-  }
-  const rc = document.createElement('canvas');
-  rc.width = rw;
-  rc.height = rh;
-  rc.getContext('2d')!.putImageData(img, 0, 0);
-  ctx.save();
-  ctx.globalCompositeOperation = 'source-atop';
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(rc, 0, 0, W, H);
-  ctx.restore();
-}
+  const la = (opts.lightDeg * Math.PI) / 180;
+  const flatL = Math.cos(ELEVATION), lz = Math.sin(ELEVATION);
+  const lx = Math.cos(la) * flatL, ly = Math.sin(la) * flatL;
+  const { sheen, power } = FINISH[opts.finish];
 
-/**
- * Fine fibre grain over the stitched area: low-contrast value noise at thread
- * scale. Real patch thread is fuzzy; this kills the last of the CG smoothness.
- */
-const grainCache = new Map<number, HTMLCanvasElement>();
-function applyGrain(ctx: CanvasRenderingContext2D, W: number, H: number, scale: number) {
-  const tile = 256;
-  let c = grainCache.get(tile);
-  if (!c) {
-    c = document.createElement('canvas');
-    c.width = c.height = tile;
-    const g = c.getContext('2d')!;
-    const img = g.createImageData(tile, tile);
-    const rnd = mulberry32(99);
-    for (let i = 0; i < tile * tile; i++) {
-      const v = rnd();
-      const o = i * 4;
-      const light = v > 0.5;
-      img.data[o] = img.data[o + 1] = img.data[o + 2] = light ? 255 : 0;
-      img.data[o + 3] = Math.round(Math.abs(v - 0.5) * 2 * (light ? 26 : 40));
-    }
-    g.putImageData(img, 0, 0);
-    grainCache.set(tile, c);
+  // Thread sheen by direction: the highlight runs round a thread, so it shows on threads lying across
+  // the light and fades on those pointing at it.
+  const hl = Math.hypot(lx, ly, lz + 1);
+  const acrossLight = new Float32Array(DIRS), tx = new Float32Array(DIRS), ty = new Float32Array(DIRS);
+  for (let k = 0; k < DIRS; k++) {
+    const a = ((k + 0.5) / DIRS) * Math.PI;
+    tx[k] = Math.cos(a); ty[k] = Math.sin(a);
+    const t = tx[k] * lx + ty[k] * ly;
+    acrossLight[k] = Math.sqrt(1 - t * t);
   }
-  ctx.save();
-  ctx.globalCompositeOperation = 'source-atop';
-  // Grain roughly one fibre (~0.08 mm) per noise texel.
-  const k = Math.max(1, scale * 0.08);
-  ctx.scale(k, k);
-  ctx.fillStyle = ctx.createPattern(c, 'repeat')!;
-  ctx.fillRect(0, 0, W / k, H / k);
-  ctx.restore();
+
+  // Valleys: how far a pixel lies below its surroundings, close by and further out.
+  const near = blur(z, w, h, Math.max(1, Math.round(0.22 * scale)));
+  const wide = blur(z, w, h, Math.max(2, Math.round(0.9 * scale)));
+  // Shadow: look towards the light and see whether anything stands in the way.
+  const steps = [0.18, 0.36, 0.62, 0.95].map((mm) => ({
+    o: Math.round((lx / flatL) * mm * scale) + Math.round((ly / flatL) * mm * scale) * w, rise: (mm * lz) / flatL * 0.62,
+  }));
+  const pad = Math.ceil(scale) + 1;
+  const grain = mulberry32(99);
+  const noise = new Int8Array(65536);
+  for (let i = 0; i < noise.length; i++) noise[i] = (grain() + grain() - 1) * 127;
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const zi = z[i];
+      if (zi < 0) continue;
+      const nx = f.nx[i] / 127, ny = f.ny[i] / 127;
+      const nz = Math.sqrt(Math.max(0.02, 1 - nx * nx - ny * ny));
+      const cloth = f.dir[i] === CLOTH;
+      let lit = nx * lx + ny * ly + nz * lz;
+      if (lit < 0) lit = 0;
+
+      let shadow = 0;
+      if (x > pad && y > pad && x < w - pad && y < h - pad) {
+        for (let k = 0; k < 4; k++) {
+          const over = z[i + steps[k].o] - zi - steps[k].rise;
+          if (over > 0) { const v = over * 5; if (v > shadow) shadow = v; }
+        }
+        if (shadow > 1) shadow = 1;
+      }
+      let hollow = (near[i] - zi) * 1.1 + (wide[i] - zi) * 0.35;
+      hollow = hollow < 0 ? 0 : hollow > 0.62 ? 0.62 : hollow;
+
+      let shade: number, shine = 0;
+      if (cloth) {
+        shade = 0.42 + 0.7 * lit;
+        // Smooth yarn shows a little light of its own, which is what makes dark twill readable.
+        shine = 0.09 * lit ** 6;
+      } else {
+        const k = f.dir[i];
+        shade = 0.39 + 0.52 * lit * (0.6 + 0.4 * acrossLight[k]) + 0.17 * acrossLight[k];
+        // Highlight: thread direction against the half vector, narrowed to the thread's crown.
+        const th = (tx[k] * lx + ty[k] * ly) / hl;
+        const nh = (nx * lx + ny * ly + nz * (lz + 1)) / hl;
+        if (nh > 0) shine = sheen * (1 - th * th) ** 6 * nh ** power;
+      }
+      shade *= (1 - 0.42 * shadow) * (1 - hollow) * (f.tone[i] / 128);
+      shade += (noise[(x * 7919 + y * 104729) & 65535] / 127) * 0.035;
+      shine *= 1 - 0.8 * shadow;
+
+      const [r, g, b] = table[f.color[i]];
+      const top = Math.max(r, g, b, 1);
+      const o = i * 4;
+      // Light bounces between threads of one colour, so shade deepens the colour instead of greying it.
+      const deep = shade < 1 ? (1 - shade) * 0.55 : 0;
+      const put = (v: number) => {
+        const own = v * shade * (1 - deep + deep * (v / top));
+        return own + (255 - own) * shine * 0.5 + v * shine * 0.35;
+      };
+      d[o] = put(r); d[o + 1] = put(g); d[o + 2] = put(b);
+      // Soften the outside edge by the share of neighbours that are part of the patch.
+      let here = 9;
+      if (x > 0 && y > 0 && x < w - 1 && y < h - 1) {
+        here = 0;
+        for (let v = -w; v <= w; v += w) here += +(z[i + v - 1] >= 0) + +(z[i + v] >= 0) + +(z[i + v + 1] >= 0);
+      }
+      d[o + 3] = here === 9 ? 255 : (here / 9) * 255;
+    }
+  }
+  return img;
 }
