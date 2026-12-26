@@ -67,13 +67,17 @@ export interface DigitizeParams {
   fillAngles: Record<string, number>;
   /**
    * Areas sewn in another thread than their drawn colour: a mountain drawn in the colour of the cloth, say.
-   * `at` is a point inside the area, as shares of the patch's width and height from its top left corner.
+   * Positions are shares of the patch's width and height from its top left corner.
    */
   areas?: AreaThread[];
 }
 
 export interface AreaThread {
-  at: [number, number];
+  /** A point well inside one area of one colour. */
+  at?: [number, number];
+  /** For a figure drawn in several pieces: an outline round it, and which drawn colours in it change. */
+  within?: [number, number][];
+  from?: string[];
   color: string;
   /** Fill direction in degrees; absent = automatic. */
   angle?: number;

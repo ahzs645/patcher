@@ -78,15 +78,40 @@ export function digitize(raster: RasterInput, params: DigitizeParams): DigitizeR
       if (c.label === HOLE) continue;
       x0 = Math.min(x0, c.minX); y0 = Math.min(y0, c.minY); x1 = Math.max(x1, c.maxX); y1 = Math.max(y1, c.maxY);
     }
+    let recoloured = false;
     for (const area of params.areas) {
-      const x = Math.round(x0 + (x1 - x0) * area.at[0]), y = Math.round(y0 + (y1 - y0) * area.at[1]);
-      const id = comp[y * w + x];
-      if (id === undefined || id < 0 || comps[id].label === HOLE) continue;
       let label = palette.indexOf(area.color.toLowerCase());
       if (label < 0) label = palette.push(area.color.toLowerCase()) - 1;
-      comps[id].label = label;
-      for (let i = 0; i < w * h; i++) if (comp[i] === id) labels[i] = label;
       if (area.angle !== undefined) areaAngles.set(label, area.angle);
+      const px = ([x, y]: [number, number]) => [x0 + (x1 - x0) * x, y0 + (y1 - y0) * y];
+      if (area.within) {
+        // Merging shades moves a colour by a unit or two from one size to the next, so near is the same.
+        const near = (a: string, b: string) => [1, 3, 5].every((i) => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= 12);
+        const from = new Set(palette.flatMap((c, i) => ((area.from ?? []).some((f) => near(c, f)) ? [i] : [])));
+        const ring = area.within.map(px);
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            if (labels[y * w + x] === HOLE || !from.has(labels[y * w + x])) continue;
+            let inside = false;
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+              const [ax, ay] = ring[i], [bx, by] = ring[j];
+              if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
+            }
+            if (inside) { labels[y * w + x] = label; recoloured = true; }
+          }
+        }
+      } else if (area.at) {
+        const [x, y] = px(area.at).map(Math.round);
+        const id = comp[y * w + x];
+        if (id === undefined || id < 0 || comps[id].label === HOLE) continue;
+        comps[id].label = label;
+        for (let i = 0; i < w * h; i++) if (comp[i] === id) labels[i] = label;
+      }
+    }
+    if (recoloured) {
+      // The pieces of the figure join up, and slivers left along the outline go to what is beside them.
+      ({ comp, comps } = components(labels, w, h));
+      if (absorbSmall(labels, comp, comps, w, h, minArea)) ({ comp, comps } = components(labels, w, h));
     }
   }
   const dist = regionDistance(comp, comps, w, h);

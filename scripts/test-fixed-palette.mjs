@@ -72,5 +72,10 @@ try {
   assert.ok(own>=0&&areas.coverage[own]>0.1);
   assert.ok(areas.blocks.some(b=>b.paletteIndex===own&&b.kind==='fill'));
   assert.equal(areas.palette[areas.clothIndex],'#202040');
+  // Outlined, only the named colours change: the white bar inside the ring, not the cloth or the white edge.
+  const ringed=digitize({width:w,height:h,padPx:8,data:split},{...DEFAULT_PARAMS,ground:'cloth',groundColor:'#202040',pxPerMm:8,areas:[{within:[[0.3,0.2],[0.7,0.2],[0.7,0.8],[0.3,0.8]],from:['#ffffff'],color:'#884422'}]});
+  assert.ok(ringed.coverage[ringed.palette.indexOf('#884422')]>0.01);
+  assert.ok(ringed.coverage[ringed.palette.indexOf('#884422')]<ringed.coverage[ringed.palette.indexOf('#ffffff')]);
+  assert.equal(ringed.palette[ringed.clothIndex],'#202040');
   console.log('Fixed palette regression checks passed (automatic/fixed, exact matches, edge colors, transparency, cloth and stitched blocks), edge width and area threads passed.');
 } finally { rmSync(out,{recursive:true,force:true}); }
