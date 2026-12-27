@@ -48,14 +48,14 @@ export function joinedPatches(library = LIBRARY) {
 }
 
 /**
- * @param {{ source?: { index: object, get: (url: string) => Uint8Array | null } }} [opts]
+ * @param {{ source?: { index: object, sources: Map<string, string | null>, get: (url: string) => Uint8Array | null } }} [opts]
  * @returns {string[]} what is wrong, empty when everything matches
  */
 export function verifyLibrary({ source, library = LIBRARY } = {}) {
   const problems = [];
-  const { manifest: catalogue, patches } = joinedPatches(library);
+  const { manifest, patches } = joinedPatches(library);
   try {
-    resolveTemplateFamilies(catalogue, JSON.parse(readFileSync(join(library, 'template-families.json'), 'utf8')));
+    resolveTemplateFamilies(manifest, JSON.parse(readFileSync(join(library, 'template-families.json'), 'utf8')));
   } catch (error) {
     problems.push(`Template families: ${error.message}`);
   }
@@ -67,7 +67,16 @@ export function verifyLibrary({ source, library = LIBRARY } = {}) {
   }
   if (source) {
     const byId = new Map(patches.map((p) => [p.id, p]));
-    const { manifest } = joinedPatches(library);
+    for (const org of manifest.orgs) {
+      for (const patch of org.patches) {
+        for (const { id, sourceUrl } of patch.sightings) {
+          const photo = id.replace(/-O\d+$/, '');
+          if (!source.sources.has(photo) || sourceUrl !== source.sources.get(photo)) {
+            problems.push('Source mismatch for ' + id + ' on ' + patch.id);
+          }
+        }
+      }
+    }
     const excluded = new Set((manifest.excluded ?? []).map((e) => e.id));
     const mergedInto = new Map((manifest.merged ?? []).map((m) => [m.id, m.into]));
     const absorbedInto = new Map((manifest.absorbed ?? []).map((a) => [a.id, a.into]));

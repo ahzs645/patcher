@@ -131,7 +131,9 @@ input[type=url], select {
 #libraryNote { margin: 6px 0 8px; }
 #libraryNote:empty { display: none; }
 #libraryVariants { margin-top: 8px; }
-#libraryVariants[hidden] { display: none; }
+#libraryVariants[hidden], #libraryPhotos:empty { display: none; }
+#libraryPhotos { margin: 8px 0 0; line-height: 1.8; }
+#libraryPhotos a { color: var(--accent); text-underline-offset: 2px; white-space: nowrap; }
 /* Some organizations have dozens of patches; scroll them rather than push the settings off the panel. */
 .samples.library { max-height: 300px; overflow-y: auto; margin-top: 8px; padding: 1px; }
 

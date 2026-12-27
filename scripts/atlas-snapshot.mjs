@@ -49,6 +49,16 @@ export async function download(id) {
 /** The snapshot to use: --zip if given, else the Drive file (downloaded once into .cache/). */
 export const snapshotPath = (opts) => (opts.zip ? Promise.resolve(resolve(opts.zip)) : download(driveId(opts.drive ?? DEFAULT_DRIVE_ID)));
 
+// A single photograph can document several patches. Keep its archive link when
+// one exists, otherwise use the publisher's link recorded against that image.
+function photoLink({ driveUrl, originalSourceUrl }) {
+  for (const value of [driveUrl, originalSourceUrl]) {
+    const url = typeof value === 'string' ? value.trim() : '';
+    if (/^https?:\/\//i.test(url) && URL.canParse(url)) return url;
+  }
+  return null;
+}
+
 /** The atlas paths are dist/assets/…; tolerate a ZIP that wraps them in one more folder. */
 export function readSnapshot(zipPath) {
   const zip = readFileSync(zipPath);
@@ -65,8 +75,8 @@ export function readSnapshot(zipPath) {
   return {
     index: JSON.parse(strFromU8(files[indexPath])),
     snapshot: snapshotFile ? JSON.parse(strFromU8(files[snapshotFile])) : null,
-    /** Each source photograph's Drive link, by source id (S27, MC39, …). */
-    sources: new Map((catalogue ? JSON.parse(strFromU8(catalogue)).sources : []).map((s) => [s.sourceId, s.driveUrl ?? null])),
+    /** Each source photograph's Drive link or original URL, by source id (S27, MC39, …). */
+    sources: new Map((catalogue ? JSON.parse(strFromU8(catalogue)).sources : []).map((s) => [s.sourceId, photoLink(s)])),
     /** A file by its atlas URL (assets/…, query string ignored). */
     get: (url) => files[prefix + url.split('?')[0]] ?? null,
   };

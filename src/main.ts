@@ -808,7 +808,10 @@ function openSvgText(text: string, name: string, source = '') {
   state.source = source;
   state.useArtworkPalette = true;
   syncArtworkPalette();
-  if (!source.startsWith(LIBRARY_SOURCE)) $('libraryVariants').hidden = true;
+  if (!source.startsWith(LIBRARY_SOURCE)) {
+    $('libraryVariants').hidden = true;
+    $('libraryPhotos').replaceChildren();
+  }
   state.result = null;
   state.overrides = {};
   state.simLimit = null;
@@ -928,7 +931,7 @@ async function openPatch(p: ResolvedPatch, reveal = true) {
     text: await loadPatchSvg(p),
     name: p.variant ? `${cardLabel(p)} — ${p.variant}` : p.label,
     source: LIBRARY_SOURCE + p.id,
-  }), () => showLibraryVariants(p));
+  }), () => showLibraryDetails(p));
 }
 
 function showLibraryOrg(orgId: string) {
@@ -956,14 +959,33 @@ function showLibraryOrg(orgId: string) {
     b.onclick = () => openPatch(p);
     return b;
   }));
-  if (current) showLibraryVariants(current);
+  if (current) showLibraryDetails(current);
   savePrefs();
 }
 
-/** The open patch's variants, as chips under the library grid; hidden when it has none. */
-function showLibraryVariants(p: ResolvedPatch) {
+/** Show each photograph just once, including entries with multiple occurrences. */
+function showLibraryDetails(p: ResolvedPatch) {
+  const visible = state.libraryCollection === p.collection && state.libraryOrg === p.orgId;
+  const photos = $('libraryPhotos');
+  photos.replaceChildren();
+  if (visible) {
+    const urls = new Set(p.sightings.map((s) => s.sourceUrl));
+    if (p.sourceUrl) urls.add(p.sourceUrl);
+    let index = 0;
+    for (const url of urls) {
+      if (!url || !/^https?:\/\//i.test(url)) continue;
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Reference ' + ++index;
+      link.setAttribute('aria-label', link.textContent + ' for ' + p.label + ' (opens in a new tab)');
+      if (index > 1) photos.append(' · ');
+      photos.append(link);
+    }
+  }
   const row = $('libraryVariants');
-  const variants = state.libraryCollection === p.collection && state.libraryOrg === p.orgId ? variantsOf(p) : null;
+  const variants = visible ? variantsOf(p) : null;
   row.hidden = !variants;
   if (!variants) return row.replaceChildren();
   row.replaceChildren(...variants.members.map((m) => {

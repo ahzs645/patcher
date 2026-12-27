@@ -44,7 +44,7 @@ export interface LibraryPatch {
   /** Shared blocks and path bundles the stored file needs, directly or through other blocks. */
   blocks: string[];
   bundles: string[];
-  /** Where the source photograph or document lives (Google Drive). */
+  /** The primary photograph or document, when available. */
   sourceUrl: string | null;
   /** Every photograph the design was seen in (atlas occurrence ids, S27-O01 being photo S27), with its link. */
   sightings: { id: string; sourceUrl: string | null }[];

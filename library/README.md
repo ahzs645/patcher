@@ -22,15 +22,16 @@ hand, because the next import replaces it.
 
 The **BC Forestry Patch Atlas** snapshot: the atlas site's own "Entire codebase" ZIP, shared on
 [Google Drive](https://drive.google.com/file/d/1FttYbiCfmrQW4TbvcDD7lpVG9Y-gRzs4/view). The import reads its
-277 reconstructions (`dist/assets/reconstructions.json` plus each SVG and WebP preview) and nothing else.
-`orgs.json` keeps 169 of them. 27 of those give way to supplied drawings of the same designs (below): 25
-Forest Service and Wildfire Service ovals to PofBC's, and the two Forest Service / Parks ovals; 5 draw the
-same design as another. With the 31 supplied variants, that leaves 154 patches and 14 badges. It leaves out
-108, which `manifest.json` lists under `excluded` with the reason for each: the Province's identity (ministry
+277 reconstructions (`dist/assets/reconstructions.json` plus each SVG and WebP preview) and looks up
+photograph links by source ID in `dist/assets/catalogue.json`. It keeps a Drive link when available,
+then tries the original web address. The viewer lists each distinct reference once per design.
+
+Of the 166 atlas entries kept, 24 are represented by supplied drawings and 5 draw the same design
+as another. With the 29 supplied variants, that leaves 152 patches and 14 badges. It leaves out
+111, which `manifest.json` lists under `excluded` with the reason for each: the Province's identity (ministry
 lockups, arms, programme marks), BC Timber Sales, the corporate logos of BC Hydro, BC Transit and ICBC,
 the atlas's signs, decals, prevention cards, printed emblems and seals, and two fragments too small to
-identify. It
-does not read the source photographs, the template library or the registers. `manifest.json` records the
+identify. It does not read the source photographs, the template library or the registers. `manifest.json` records the
 snapshot's SHA-256, and every patch keeps its atlas id, medium, quality, limitations and a link to its
 source photograph.
 
